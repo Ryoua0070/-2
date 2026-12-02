@@ -1,0 +1,48 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.pa.npc_skins": {
+      "arrays": {
+        "textures": {
+          "Array.pa_skins": [
+            "Texture.pa_cook",
+            "Texture.pa_farmer",
+            "Texture.npc_3",
+            "Texture.pa_kakao",
+            "Texture.pa_mushroom_chef",
+            "Texture.pa_miner",
+            "Texture.pa_witch",
+            "Texture.pa_pink",
+            "Texture.pa_ddyuta",
+            "Texture.pa_citizen",
+            "Texture.pa_nordic_voyager"
+          ]
+        },
+        "geometries": {
+          "Array.pa_models": [
+            "Geometry.pa_cook",
+            "Geometry.pa_farmer",
+            "Geometry.default",
+            "Geometry.pa_kakao",
+            "Geometry.pa_mushroom_chef",
+            "Geometry.pa_miner",
+            "Geometry.pa_witch",
+            "Geometry.pa_pink",
+            "Geometry.pa_ddyuta",
+            "Geometry.pa_citizen",
+            "Geometry.pa_nordic_voyager"
+          ]
+        }
+      },
+      "geometry": "Array.pa_models[query.variant == 60 ? 9 : (query.variant == 61 ? 10 : query.variant)]",
+      "materials": [
+        {
+          "*": "Material.pa_skin"
+        }
+      ],
+      "textures": [
+        "Array.pa_skins[query.variant == 60 ? 9 : (query.variant == 61 ? 10 : query.variant)]"
+      ]
+    }
+  }
+}

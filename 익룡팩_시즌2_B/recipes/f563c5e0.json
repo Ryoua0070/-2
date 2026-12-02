@@ -1,0 +1,36 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "elytra_7cd3a9e4"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "A A",
+      "BCB",
+      "B B"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:breeze_rod",
+        "data": 0
+      },
+      "B": {
+        "item": "pa:end_feathers_bundle",
+        "data": 0
+      },
+      "C": {
+        "item": "pa:levitaion_stone",
+        "data": 0
+      }
+    },
+    "result": [
+      {
+        "item": "minecraft:elytra",
+        "count": 1
+      }
+    ]
+  }
+}

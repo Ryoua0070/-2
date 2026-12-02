@@ -1,0 +1,1213 @@
+{
+  "namespace": "pa_exchange",
+
+  "exchange_root": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 4,
+    "controls": [
+      {
+        "dim_bg": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.48,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "exchange_window@pa_exchange.exchange_window": {
+          "layer": 2
+        }
+      }
+    ]
+  },
+
+  "exchange_window": {
+    "type": "panel",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "size": [
+      "60%",
+      "100%c"
+    ],
+    "max_size": [
+      "92%",
+      "85%"
+    ],
+    "min_size": [
+      260,
+      120
+    ],
+    "controls": [
+      {
+        "frame_bg": {
+          "type": "image",
+          "texture": "textures/ui/pa_exchange/frame_bg",
+          "size": [
+            "100%",
+            "100%sm"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "inner_layout": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "100% - 16px",
+            "100%c"
+          ],
+          "layer": 2,
+          "controls": [
+            {
+              "top_pad": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  8
+                ]
+              }
+            },
+            {
+              "qty_reader_host": {
+                "type": "stack_panel",
+                "orientation": "vertical",
+                "size": [
+                  1,
+                  0
+                ],
+                "collection_name": "custom_form",
+                "controls": [
+                  {
+                    "qty_reader_slot": {
+                      "type": "panel",
+                      "collection_index": 1,
+                      "size": [
+                        1,
+                        1
+                      ],
+                      "controls": [
+                        {
+                          "qty_state_reader": {
+                            "type": "panel",
+                            "visible": true,
+                            "size": [
+                              1,
+                              1
+                            ],
+                            "property_bag": {
+                              "#qty_key": "q001|",
+                              "#is_custom": false
+                            },
+                            "bindings": [
+                              {
+                                "binding_name": "#dropdown_option_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "custom_form",
+                                "binding_condition": "always"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "('%.5s' * #dropdown_option_text)",
+                                "target_property_name": "#qty_key",
+                                "binding_condition": "always"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#qty_key = 'qcus|')",
+                                "target_property_name": "#is_custom",
+                                "binding_condition": "always"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "generated_contents@pa_exchange.exchange_generated_contents": {}
+            },
+            {
+              "submit_row@pa_exchange.exchange_submit_row": {}
+            },
+            {
+              "bottom_pad": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  8
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "exchange_generated_contents": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "dropdown": "@pa_exchange.exchange_dropdown_router",
+        "label": "@server_form.custom_label",
+        "input": "@pa_exchange.exchange_direct_input",
+        "toggle": "@server_form.custom_toggle",
+        "slider": "@server_form.custom_slider",
+        "step_slider": "@server_form.custom_step_slider",
+        "header": "@server_form.custom_header",
+        "divider": "@settings_common.option_group_section_divider"
+      }
+    },
+    "collection_name": "custom_form",
+    "bindings": [
+      {
+        "binding_name": "#custom_form_length",
+        "binding_name_override": "#collection_length",
+        "binding_condition": "always"
+      }
+    ]
+  },
+
+  "exchange_dropdown_router": {
+    "type": "collection_panel",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "factory": {
+      "name": "dropdown_kind",
+      "control_ids": {
+        "mode": "@pa_exchange.mode_dropdown_section",
+        "qty": "@pa_exchange.qty_dropdown_section"
+      }
+    },
+    "property_bag": {
+      "#dd___bal__|": [
+        "mode"
+      ],
+      "#dd___qty__|": [
+        "qty"
+      ]
+    },
+    "bindings": [
+      {
+        "binding_name": "#custom_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_form",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('#dd_' + ('%.8s' * #custom_text))",
+        "target_property_name": "#collection_length",
+        "binding_condition": "always"
+      }
+    ]
+  },
+
+  "mode_dropdown_section": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "mode_state_reader": {
+          "type": "panel",
+          "visible": true,
+          "size": [
+            1,
+            1
+          ],
+          "property_bag": {
+            "#mode_key": "m0|",
+            "#is_m0": true,
+            "#is_m1": false,
+            "#is_m2": false
+          },
+          "bindings": [
+            {
+              "binding_name": "#dropdown_option_text",
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('%.3s' * #dropdown_option_text)",
+              "target_property_name": "#mode_key",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#mode_key = 'm1|')",
+              "target_property_name": "#is_m1",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#mode_key = 'm2|')",
+              "target_property_name": "#is_m2",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#is_m1 or #is_m2))",
+              "target_property_name": "#is_m0",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "header_bar@pa_exchange.exchange_header_bar": {}
+      },
+      {
+        "gap_after_header": {
+          "type": "panel",
+          "size": [
+            "100%",
+            5
+          ]
+        }
+      },
+      {
+        "mode_tabs_group@pa_exchange.mode_tabs_radio_group": {}
+      },
+      {
+        "gap_after_tabs": {
+          "type": "panel",
+          "size": [
+            "100%",
+            5
+          ]
+        }
+      },
+      {
+        "rate_banner_box@pa_exchange.exchange_rate_banner": {}
+      },
+      {
+        "gap_after_banner": {
+          "type": "panel",
+          "size": [
+            "100%",
+            5
+          ]
+        }
+      }
+    ]
+  },
+
+  "exchange_header_bar": {
+    "type": "panel",
+    "size": [
+      "100%",
+      22
+    ],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/ui/pa_exchange/header_bar",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "content": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "100% - 10px",
+            16
+          ],
+          "layer": 2,
+          "controls": [
+            {
+              "title_wrap": {
+                "type": "panel",
+                "size": [
+                  "100%c",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "title_label": {
+                      "type": "label",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
+                      "text": "§l릴리의 환전소",
+                      "color": [
+                        0.99,
+                        0.83,
+                        0.3,
+                        1
+                      ],
+                      "shadow": true,
+                      "font_scale_factor": 0.95
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "spacer": {
+                "type": "panel",
+                "size": [
+                  "fill",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "coin_icon_wrap": {
+                "type": "panel",
+                "size": [
+                  13,
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "coin_icon": {
+                      "type": "image",
+                      "texture": "textures/items/pamobile/pa_coin",
+                      "size": [
+                        11,
+                        11
+                      ],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "balance_wrap": {
+                "type": "panel",
+                "size": [
+                  "100%c",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "balance_label": {
+                      "type": "label",
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle",
+                      "text": "#balance_text",
+                      "color": [
+                        1,
+                        1,
+                        1,
+                        1
+                      ],
+                      "shadow": true,
+                      "font_scale_factor": 0.85,
+                      "bindings": [
+                        {
+                          "binding_name": "#custom_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "custom_form",
+                          "binding_condition": "always"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#custom_text - '__bal__|')",
+                          "target_property_name": "#balance_text",
+                          "binding_condition": "always"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "close_gap": {
+                "type": "panel",
+                "size": [
+                  6,
+                  "100%"
+                ]
+              }
+            },
+            {
+              "close_button@common.button": {
+                "$pressed_button_name": "button.menu_exit",
+                "$focus_enabled": false,
+                "focus_enabled": false,
+                "size": [
+                  15,
+                  15
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_exchange/close_idle",
+                      "size": [
+                        15,
+                        15
+                      ]
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_exchange/close_hover",
+                      "size": [
+                        15,
+                        15
+                      ]
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_exchange/close_hover",
+                      "size": [
+                        15,
+                        15
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "mode_tabs_radio_group": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      "100%",
+      24
+    ],
+    "collection_name": "custom_dropdown",
+    "factory": {
+      "name": "buttons",
+      "control_name": "pa_exchange.mode_tab_item"
+    },
+    "bindings": [
+      {
+        "binding_name": "#custom_dropdown_length",
+        "binding_type": "collection",
+        "binding_name_override": "#collection_length",
+        "binding_collection_name": "custom_form",
+        "binding_condition": "always"
+      }
+    ]
+  },
+
+  "mode_tab_item": {
+    "type": "panel",
+    "size": [
+      "fill",
+      24
+    ],
+    "controls": [
+      {
+        "tab_toggle@common.toggle": {
+          "size": [
+            "100% - 3px",
+            24
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$radio_toggle_group": true,
+          "$toggle_name": "custom_dropdown_radio_toggle",
+          "$toggle_state_binding_name": "#custom_radio_toggled",
+          "$toggle_binding_type": "collection",
+          "$toggle_grid_collection_name": "custom_dropdown",
+          "$toggle_collection_details_type": "collection_details",
+          "$toggle_focus_enabled": false,
+          "$focus_enabled": false,
+          "focus_enabled": false,
+          "$unchecked_control": "pa_exchange.mode_tab_idle",
+          "$unchecked_hover_control": "pa_exchange.mode_tab_hover",
+          "$checked_control": "pa_exchange.mode_tab_selected",
+          "$checked_hover_control": "pa_exchange.mode_tab_selected_hover",
+          "$unchecked_locked_control": "pa_exchange.mode_tab_idle",
+          "$unchecked_locked_hover_control": "pa_exchange.mode_tab_idle",
+          "$checked_locked_control": "pa_exchange.mode_tab_selected",
+          "$checked_locked_hover_control": "pa_exchange.mode_tab_selected"
+        }
+      }
+    ]
+  },
+
+  "mode_tab_visual": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "$tab_bg|default": "textures/ui/pa_exchange/tab_idle",
+    "$tab_text_color|default": [
+      0.84,
+      0.82,
+      0.8,
+      1
+    ],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "$tab_bg",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "row": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "100%c",
+            14
+          ],
+          "layer": 2,
+          "controls": [
+            {
+              "icon_m0": {
+                "type": "image",
+                "texture": "textures/items/pamobile/pa_coin",
+                "size": [
+                  12,
+                  12
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#custom_radio_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "custom_dropdown"
+                  },
+                  {
+                    "binding_type": "collection_details"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(('%.3s' * #custom_radio_text) = 'm0|')",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "icon_m1": {
+                "type": "image",
+                "texture": "textures/ui/pa_exchange/icon_gold",
+                "size": [
+                  12,
+                  12
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#custom_radio_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "custom_dropdown"
+                  },
+                  {
+                    "binding_type": "collection_details"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(('%.3s' * #custom_radio_text) = 'm1|')",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "icon_m2": {
+                "type": "image",
+                "texture": "textures/ui/pa_exchange/icon_gem",
+                "size": [
+                  12,
+                  12
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#custom_radio_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "custom_dropdown"
+                  },
+                  {
+                    "binding_type": "collection_details"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(('%.3s' * #custom_radio_text) = 'm2|')",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "icon_gap": {
+                "type": "panel",
+                "size": [
+                  4,
+                  12
+                ]
+              }
+            },
+            {
+              "label_wrap": {
+                "type": "panel",
+                "size": [
+                  "100%c",
+                  14
+                ],
+                "controls": [
+                  {
+                    "tab_label": {
+                      "type": "label",
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "text": "#clean_tab_text",
+                      "color": "$tab_text_color",
+                      "shadow": true,
+                      "font_scale_factor": 0.88,
+                      "bindings": [
+                        {
+                          "binding_name": "#custom_radio_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "custom_dropdown"
+                        },
+                        {
+                          "binding_type": "collection_details"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#custom_radio_text - 'm0|' - 'm1|' - 'm2|')",
+                          "target_property_name": "#clean_tab_text"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "mode_tab_idle@pa_exchange.mode_tab_visual": {
+    "$tab_bg": "textures/ui/pa_exchange/tab_idle",
+    "$tab_text_color": [
+      0.84,
+      0.82,
+      0.8,
+      1
+    ]
+  },
+  "mode_tab_hover@pa_exchange.mode_tab_visual": {
+    "$tab_bg": "textures/ui/pa_exchange/tab_hover",
+    "$tab_text_color": [
+      1,
+      0.95,
+      0.78,
+      1
+    ]
+  },
+  "mode_tab_selected@pa_exchange.mode_tab_visual": {
+    "$tab_bg": "textures/ui/pa_exchange/tab_selected",
+    "$tab_text_color": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "mode_tab_selected_hover@pa_exchange.mode_tab_visual": {
+    "$tab_bg": "textures/ui/pa_exchange/tab_selected_hover",
+    "$tab_text_color": [
+      1,
+      0.98,
+      0.86,
+      1
+    ]
+  },
+
+  "rate_banner_row": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "size": [
+      "100%c",
+      18
+    ],
+    "layer": 2,
+    "$from_icon|default": "textures/items/pamobile/pa_coin",
+    "$to_icon|default": "textures/ui/pa_exchange/icon_gold",
+    "$rate_label|default": "",
+    "controls": [
+      {
+        "from_img": {
+          "type": "image",
+          "texture": "$from_icon",
+          "size": [
+            16,
+            16
+          ]
+        }
+      },
+      {
+        "g1": {
+          "type": "panel",
+          "size": [
+            6,
+            16
+          ]
+        }
+      },
+      {
+        "text_wrap": {
+          "type": "panel",
+          "size": [
+            "100%c",
+            16
+          ],
+          "controls": [
+            {
+              "rate_text": {
+                "type": "label",
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "text": "$rate_label",
+                "shadow": true,
+                "font_scale_factor": 0.9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "g2": {
+          "type": "panel",
+          "size": [
+            6,
+            16
+          ]
+        }
+      },
+      {
+        "to_img": {
+          "type": "image",
+          "texture": "$to_icon",
+          "size": [
+            16,
+            16
+          ]
+        }
+      }
+    ]
+  },
+
+  "exchange_rate_banner": {
+    "type": "panel",
+    "size": [
+      "100%",
+      30
+    ],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/ui/pa_exchange/header_bar",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "banner_m0@pa_exchange.rate_banner_row": {
+          "$from_icon": "textures/items/pamobile/pa_coin",
+          "$to_icon": "textures/ui/pa_exchange/icon_gold",
+          "$rate_label": "§e코인 1개  §6━━▶  §f1,000 골드",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "mode_state_reader",
+              "source_property_name": "#is_m0",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "banner_m1@pa_exchange.rate_banner_row": {
+          "$from_icon": "textures/ui/pa_exchange/icon_gold",
+          "$to_icon": "textures/items/pamobile/pa_coin",
+          "$rate_label": "§f1,000 골드  §6━━▶  §e코인 1개",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "mode_state_reader",
+              "source_property_name": "#is_m1",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
+      {
+        "banner_m2@pa_exchange.rate_banner_row": {
+          "$from_icon": "textures/ui/pa_exchange/icon_gem",
+          "$to_icon": "textures/ui/pa_exchange/icon_gold",
+          "$rate_label": "§a젬 10개  §6━━▶  §f1,000 골드",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "mode_state_reader",
+              "source_property_name": "#is_m2",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "qty_dropdown_section": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "qty_buttons_group@pa_exchange.qty_radio_group": {}
+      },
+      {
+        "gap_after_qty": {
+          "type": "panel",
+          "size": [
+            "100%",
+            6
+          ]
+        }
+      }
+    ]
+  },
+
+  "qty_radio_group": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      "100%",
+      28
+    ],
+    "collection_name": "custom_dropdown",
+    "factory": {
+      "name": "buttons",
+      "control_name": "pa_exchange.qty_tab_item"
+    },
+    "bindings": [
+      {
+        "binding_name": "#custom_dropdown_length",
+        "binding_type": "collection",
+        "binding_name_override": "#collection_length",
+        "binding_collection_name": "custom_form",
+        "binding_condition": "always"
+      }
+    ]
+  },
+
+  "qty_tab_item": {
+    "type": "panel",
+    "size": [
+      "fill",
+      28
+    ],
+    "controls": [
+      {
+        "qty_toggle@common.toggle": {
+          "size": [
+            "100% - 3px",
+            28
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$radio_toggle_group": true,
+          "$toggle_name": "custom_dropdown_radio_toggle",
+          "$toggle_state_binding_name": "#custom_radio_toggled",
+          "$toggle_binding_type": "collection",
+          "$toggle_grid_collection_name": "custom_dropdown",
+          "$toggle_collection_details_type": "collection_details",
+          "$toggle_focus_enabled": false,
+          "$focus_enabled": false,
+          "focus_enabled": false,
+          "$unchecked_control": "pa_exchange.qty_btn_idle",
+          "$unchecked_hover_control": "pa_exchange.qty_btn_hover",
+          "$checked_control": "pa_exchange.qty_btn_selected",
+          "$checked_hover_control": "pa_exchange.qty_btn_selected_hover",
+          "$unchecked_locked_control": "pa_exchange.qty_btn_idle",
+          "$unchecked_locked_hover_control": "pa_exchange.qty_btn_idle",
+          "$checked_locked_control": "pa_exchange.qty_btn_selected",
+          "$checked_locked_hover_control": "pa_exchange.qty_btn_selected"
+        }
+      }
+    ]
+  },
+
+  "qty_btn_visual": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "$q_bg|default": "textures/ui/pa_exchange/tab_idle",
+    "$q_color|default": [
+      0.9,
+      0.88,
+      0.85,
+      1
+    ],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "$q_bg",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "qty_label": {
+          "type": "label",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "text_alignment": "center",
+          "text": "#clean_qty_text",
+          "color": "$q_color",
+          "shadow": true,
+          "font_scale_factor": 0.85,
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#custom_radio_text",
+              "binding_type": "collection",
+              "binding_collection_name": "custom_dropdown"
+            },
+            {
+              "binding_type": "collection_details"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#custom_radio_text - 'q001|' - 'q010|' - 'qmax|' - 'qcus|')",
+              "target_property_name": "#clean_qty_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "qty_btn_idle@pa_exchange.qty_btn_visual": {
+    "$q_bg": "textures/ui/pa_exchange/tab_idle",
+    "$q_color": [
+      0.88,
+      0.86,
+      0.84,
+      1
+    ]
+  },
+  "qty_btn_hover@pa_exchange.qty_btn_visual": {
+    "$q_bg": "textures/ui/pa_exchange/tab_hover",
+    "$q_color": [
+      1,
+      0.95,
+      0.78,
+      1
+    ]
+  },
+  "qty_btn_selected@pa_exchange.qty_btn_visual": {
+    "$q_bg": "textures/ui/pa_exchange/tab_selected",
+    "$q_color": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "qty_btn_selected_hover@pa_exchange.qty_btn_visual": {
+    "$q_bg": "textures/ui/pa_exchange/tab_selected_hover",
+    "$q_color": [
+      1,
+      0.98,
+      0.86,
+      1
+    ]
+  },
+
+  "exchange_direct_input": {
+    "type": "panel",
+    "visible": true,
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "direct_input_payload": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "visible": false,
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "qty_state_reader",
+              "source_property_name": "#is_custom",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "controls": [
+            {
+              "input_box@server_form.custom_input": {
+                "$text_background_default": "pa_exchange.input_bg_image",
+                "$text_background_hover": "pa_exchange.input_bg_hover_image"
+              }
+            },
+            {
+              "gap_after_input": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  6
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "input_bg_image": {
+    "type": "image",
+    "texture": "textures/ui/pa_exchange/input_bg"
+  },
+
+  "input_bg_hover_image": {
+    "type": "image",
+    "texture": "textures/ui/pa_exchange/tab_hover"
+  },
+
+  "exchange_submit_row": {
+    "type": "panel",
+    "size": [
+      "100%",
+      24
+    ],
+    "controls": [
+      {
+        "submit_button@common_buttons.light_text_button": {
+          "$pressed_button_name": "button.submit_custom_form",
+          "$focus_enabled": false,
+          "focus_enabled": false,
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "100%",
+            24
+          ],
+          "$button_text": "#submit_text",
+          "$button_text_binding_type": "global",
+          "$button_binding_condition": "once",
+          "$default_button_texture": "textures/ui/pa_exchange/btn_primary",
+          "$hover_button_texture": "textures/ui/pa_exchange/btn_primary_hover",
+          "$pressed_button_texture": "textures/ui/pa_exchange/btn_primary_pressed",
+          "$locked_button_texture": "textures/ui/pa_exchange/tab_idle",
+          "$default_text_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "$hover_text_color": [
+            1,
+            0.98,
+            0.85,
+            1
+          ],
+          "$pressed_text_color": [
+            0.95,
+            0.9,
+            0.8,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_name": "#submit_button_visible",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

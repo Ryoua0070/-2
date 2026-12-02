@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:artifact01",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pa:artifact01",
+      "minecraft:display_name": {
+        "value": "§e가공된 화염석 반지"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:use_modifiers": {
+        "use_duration": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pa.elytra_preview.rotate": {
+      "loop": true,
+      "animation_length": 20,
+      "bones": {
+        "left_wing": {
+          "rotation": [
+            15,
+            0,
+            -25
+          ]
+        },
+        "right_wing": {
+          "rotation": [
+            15,
+            0,
+            25
+          ]
+        },
+        "pa_elytra_preview_root": {
+          "rotation": [
+            0,
+            "query.anim_time * 18.0",
+            0
+          ]
+        },
+        "pa_elytra_stand_root": {
+          "rotation": [
+            0,
+            "query.anim_time * 18.0",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pa.elytra_preview.golden_clock_rotate": {
+      "loop": true,
+      "animation_length": 20,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "query.anim_time * 18.0",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

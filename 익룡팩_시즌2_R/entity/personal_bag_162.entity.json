@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "custom:personal_bag_162",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/adventure_backpack_textures"
+      },
+      "geometry": {
+        "default": "geometry.adventure_backpack"
+      },
+      "render_controllers": [
+        "controller.render.estex.virtual_bag"
+      ]
+    }
+  }
+}

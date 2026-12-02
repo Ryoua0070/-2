@@ -1,0 +1,59 @@
+{
+  "format_version": "1.8.0",
+  "geometry.pa.trim.helmet:geometry.player.armor.helmet": {
+    "bones": [
+      {
+        "name": "head",
+        "inflate": 1.025
+      },
+      {
+        "name": "hat",
+        "inflate": 1.525
+      }
+    ]
+  },
+  "geometry.pa.trim.chestplate:geometry.player.armor.chestplate": {
+    "bones": [
+      {
+        "name": "body",
+        "inflate": 1.035
+      },
+      {
+        "name": "rightArm",
+        "inflate": 1.025
+      },
+      {
+        "name": "leftArm",
+        "inflate": 1.025
+      }
+    ]
+  },
+  "geometry.pa.trim.leggings:geometry.player.armor.leggings": {
+    "bones": [
+      {
+        "name": "body",
+        "inflate": 0.525
+      },
+      {
+        "name": "rightLeg",
+        "inflate": 0.515
+      },
+      {
+        "name": "leftLeg",
+        "inflate": 0.515
+      }
+    ]
+  },
+  "geometry.pa.trim.boots:geometry.player.armor.boots": {
+    "bones": [
+      {
+        "name": "rightLeg",
+        "inflate": 1.025
+      },
+      {
+        "name": "leftLeg",
+        "inflate": 1.025
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "frame": {
+    "texture": "textures/assets/quest_book/frame",
+    "nineslice": 4,
+    "source": "textures/assets/job_info/mainpanel",
+    "sha256": "0ec4813bcf547e139e79ccc1301504c7347c594c33491abb14a7b3356317be80"
+  },
+  "parchment": {
+    "texture": "textures/assets/quest_book/parchment",
+    "nineslice": 8,
+    "source": "textures/assets/job_info/rightpanel",
+    "sha256": "55ff3a0fd273776f3e81098e6e6b839f719e2a1ccdd666b01cea96d0cee0746e"
+  },
+  "paper": {
+    "texture": "textures/assets/quest_book/paper",
+    "nineslice": 7,
+    "source": "textures/assets/job_info/levelinfo",
+    "sha256": "8ec7dfced917d4f7c9323112d9417a4868be209427f91286c99ca4fe94cf736b"
+  },
+  "olive": {
+    "texture": "textures/assets/quest_book/olive",
+    "nineslice": 7,
+    "source": "textures/assets/job_info/title",
+    "sha256": "e2f24eaf99446f638a5698c2ddbc7565049847007a7cc54b7a9603c12b4621cd"
+  },
+  "inset": {
+    "texture": "textures/assets/quest_book/inset",
+    "nineslice": 7,
+    "source": "textures/assets/job_info/rightpanel(2)",
+    "sha256": "a731d98d57ec4bd062bec987f050a2c1fffa78d941244d798e21b520ac204728"
+  },
+  "close": {
+    "texture": "textures/assets/quest_book/close",
+    "nineslice": 0,
+    "source": "textures/assets/job_info/x",
+    "sha256": "34477a1fc9ff09e49db4aec0292fd065d27c13443d0a6651b98c9f6127d19c1e"
+  },
+  "olive_gray": {
+    "texture": "textures/assets/quest_book/olive_gray",
+    "nineslice": 7,
+    "source": "textures/assets/job_info/title",
+    "saturation": 0,
+    "sha256": "78db28bdb22988c359dd640eaf2970ef0d73dde1c76ca4a30a1b34a4dae70f06"
+  }
+}

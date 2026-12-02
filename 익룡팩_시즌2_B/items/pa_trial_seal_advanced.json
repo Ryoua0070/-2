@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:trial_seal_advanced",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:icon": "pa:trial_seal_advanced",
+      "minecraft:display_name": { "value": "상급 시험의 인장" },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

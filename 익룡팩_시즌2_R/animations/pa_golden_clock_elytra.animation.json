@@ -1,0 +1,48 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.lost_explorer.clock.tick": {
+      "loop": true,
+      "animation_length": 43200,
+      "bones": {
+        "clock_root": {
+          "rotation": ["query.is_gliding ? -30.0 : 0.0", 0, 0],
+          "position": [0, 0, "query.is_gliding ? 3.0 : 0.0"]
+        },
+        "hour_hand": {
+          "rotation": [
+            0,
+            0,
+            "(query.has_property('pa:clock_kst_seconds') ? query.property('pa:clock_kst_seconds') : 0) / 120.0"
+          ]
+        },
+        "minute_hand": {
+          "rotation": [
+            0,
+            0,
+            "math.mod((query.has_property('pa:clock_kst_seconds') ? query.property('pa:clock_kst_seconds') : 0), 3600.0) / 10.0"
+          ]
+        },
+        "second_hand": {
+          "rotation": [
+            0,
+            0,
+            "math.mod((query.has_property('pa:clock_kst_seconds') ? query.property('pa:clock_kst_seconds') : 0), 60.0) * 6.0"
+          ]
+        }
+      }
+    },
+    "animation.pa.clock.boost": {
+      "loop": true,
+      "bones": {
+        "golden_clock_outer_ring": {
+          "rotation": [
+            0,
+            0,
+            "variable.clock_boost_angle"
+          ]
+        }
+      }
+    }
+  }
+}

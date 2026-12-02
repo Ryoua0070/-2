@@ -1,0 +1,789 @@
+{
+  "namespace": "hud",
+  "hud_screen": {
+    "always_accepts_input": true
+  },
+  "hud_title_text": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "replace",
+        "control_name": "title_frame",
+        "value": {
+          "title_frame": {
+            "type": "panel",
+            "size": [
+              "100%",
+              "100%cm"
+            ],
+            "$dhud_icon": "ixhudM:",
+            "$dhud_number": "ixhudG:",
+            "bindings": [
+              {
+                "binding_name": "#hud_title_text_string",
+                "binding_type": "global"
+              },
+              {
+                "binding_type": "view",
+                "source_property_name": "(((#hud_title_text_string - $dhud_icon) = #hud_title_text_string) and ((#hud_title_text_string - $dhud_number) = #hud_title_text_string) and ((#hud_title_text_string - 'ixhudC:') = #hud_title_text_string) and ((#hud_title_text_string - 'dhudT') = #hud_title_text_string) and ((#hud_title_text_string - 'dhudN') = #hud_title_text_string) and ((#hud_title_text_string - 'dhudL:') = #hud_title_text_string) and ((#hud_title_text_string - 'pa_open:') = #hud_title_text_string))",
+                "target_property_name": "#visible"
+              }
+            ],
+            "controls": [
+              {
+                "title_background": {
+                  "type": "image",
+                  "size": [
+                    "100%sm + 30px",
+                    "100%sm + 6px"
+                  ],
+                  "texture": "textures/ui/hud_tip_text_background",
+                  "alpha": "@hud.anim_title_background_alpha_in"
+                }
+              },
+              {
+                "title": {
+                  "type": "label",
+                  "anchor_from": "top_middle",
+                  "anchor_to": "top_middle",
+                  "color": "$title_command_text_color",
+                  "enable_profanity_filter": true,
+                  "text": "#text",
+                  "layer": 31,
+                  "localize": false,
+                  "font_size": "extra_large",
+                  "variables": [
+                    {
+                      "requires": "(not $title_shadow)",
+                      "$show_shadow": false
+                    },
+                    {
+                      "requires": "$title_shadow",
+                      "$show_shadow": true
+                    }
+                  ],
+                  "shadow": "$show_shadow",
+                  "text_alignment": "center",
+                  "offset": [
+                    0,
+                    6
+                  ],
+                  "bindings": [
+                    {
+                      "binding_name": "#hud_title_text_string",
+                      "binding_name_override": "#text",
+                      "binding_type": "global"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "currency_data": {
+    "type": "panel",
+    "size": [
+      0,
+      0
+    ],
+    "$update_string|default": "dhud",
+    "property_bag": {
+      "#preserved_text": ""
+    },
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#preserved_text",
+        "binding_condition": "visibility_changed"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - $update_string) = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "gold_row": {
+    "type": "panel",
+    "size": [
+      "47.05882%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "background": {
+          "texture": "textures/ui/Black",
+          "type": "image",
+          "alpha": 0.8,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 0
+        }
+      },
+      {
+        "currency_value_data@hud.currency_data": {
+          "$update_string": "ixhudM:"
+        }
+      },
+      {
+        "icon": {
+          "type": "image",
+          "texture": "textures/ui/pa_exchange/icon_gold",
+          "size": [
+            "100%y",
+            "98.18182%"
+          ],
+          "keep_ratio": true,
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "offset": [
+            "2.75%",
+            "3.07%"
+          ],
+          "layer": 5
+        }
+      },
+      {
+        "value": {
+          "size": [
+            "72.5%",
+            "66.66667%"
+          ],
+          "bindings": [
+            {
+              "source_control_name": "currency_value_data",
+              "resolve_sibling_scope": true,
+              "source_property_name": "(('§f' + #preserved_text) - 'ixhudM:')",
+              "binding_type": "view",
+              "target_property_name": "#currency_value_text"
+            }
+          ],
+          "text": "#currency_value_text",
+          "offset": [
+            "20%",
+            "22.22222%"
+          ],
+          "shadow": true,
+          "anchor_from": "top_left",
+          "localize": false,
+          "layer": 50,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_to": "top_left",
+          "type": "label",
+          "text_alignment": "right",
+          "font_size": "normal",
+          "property_bag": {
+            "#currency_value_text": "§f…"
+          }
+        }
+      }
+    ]
+  },
+  "gem_row": {
+    "type": "panel",
+    "size": [
+      "47.05882%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "background": {
+          "texture": "textures/ui/Black",
+          "type": "image",
+          "alpha": 0.8,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 0
+        }
+      },
+      {
+        "currency_value_data@hud.currency_data": {
+          "$update_string": "ixhudG:"
+        }
+      },
+      {
+        "currency_mode_data@hud.currency_data": {
+          "$update_string": "ixhudC:"
+        }
+      },
+      {
+        "icon_gem": {
+          "type": "image",
+          "texture": "textures/ui/pa_exchange/icon_gem",
+          "size": [
+            "100%y",
+            "98.18182%"
+          ],
+          "keep_ratio": true,
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "offset": [
+            "2.75%",
+            "3.07%"
+          ],
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "currency_mode_data",
+              "resolve_sibling_scope": true,
+              "source_property_name": "(not ((#preserved_text - 'ixhudC:') = 'chip'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "icon_chip": {
+          "type": "image",
+          "texture": "textures/ui/pa_exchange/icon_chip",
+          "size": [
+            "100%y",
+            "72%"
+          ],
+          "keep_ratio": true,
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "offset": [
+            "4.5%",
+            "-2.25%"
+          ],
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "currency_mode_data",
+              "resolve_sibling_scope": true,
+              "source_property_name": "((#preserved_text - 'ixhudC:') = 'chip')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "value": {
+          "size": [
+            "72.5%",
+            "66.66667%"
+          ],
+          "bindings": [
+            {
+              "source_control_name": "currency_value_data",
+              "resolve_sibling_scope": true,
+              "source_property_name": "(('§f' + #preserved_text) - 'ixhudG:')",
+              "binding_type": "view",
+              "target_property_name": "#currency_value_text"
+            }
+          ],
+          "text": "#currency_value_text",
+          "offset": [
+            "20%",
+            "22.22222%"
+          ],
+          "shadow": true,
+          "anchor_from": "top_left",
+          "localize": false,
+          "layer": 50,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "anchor_to": "top_left",
+          "type": "label",
+          "text_alignment": "right",
+          "font_size": "normal",
+          "property_bag": {
+            "#currency_value_text": "§f…"
+          }
+        }
+      }
+    ]
+  },
+  "currency_panel": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      "944.44444%y",
+      "5.4878%"
+    ],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      "-111.11111%y",
+      "2.43902%"
+    ],
+    "controls": [
+      {
+        "gold_row@hud.gold_row": {
+          "size": [
+            "47.05882%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "row_spacer": {
+          "size": [
+            "5.88235%",
+            "27.77778%"
+          ],
+          "type": "panel"
+        }
+      },
+      {
+        "gem_row@hud.gem_row": {
+          "size": [
+            "47.05882%",
+            "100%"
+          ]
+        }
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "currency_panel@hud.currency_panel": {}
+          },
+          {
+            "dhud_panel@hud.dhud_panel": {}
+          },
+          {
+            "online_list@pa_online.root": {}
+          },
+          {
+            "classic_ui_gate@classic_ui_gate.overlay": {}
+          },
+          {
+            "pa_opening@pa_opening.hud_overlay": {}
+          }
+        ]
+      }
+    ]
+  },
+  "root_panel/sidebar": {
+    "bindings": [
+      {
+        "binding_name": "#scoreboard_sidebar_visible",
+        "binding_type": "global",
+        "binding_condition": "always"
+      },
+      {
+        "binding_name": "#objective_sidebar_name",
+        "binding_type": "global",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#scoreboard_sidebar_visible and not (#objective_sidebar_name = '§b접속자 목록'))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "hud_actionbar_text": {
+    "type": "image",
+    "texture": "textures/assets/transparent_button",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "boundary_vignette@hud.boundary_vignette": {}
+      },
+      {
+        "boundary_actionbar_background@hud.boundary_actionbar_background": {}
+      }
+    ]
+  },
+  "boundary_vignette": {
+    "type": "panel",
+    "controls": [
+      {
+        "left@hud.boundary_vignette_edge": {
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "size": [
+            "10.4%",
+            "100%"
+          ],
+          "uv": [
+            0,
+            255
+          ],
+          "uv_size": [
+            134,
+            2
+          ]
+        }
+      },
+      {
+        "right@hud.boundary_vignette_edge": {
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "size": [
+            "10.4%",
+            "100%"
+          ],
+          "uv": [
+            378,
+            255
+          ],
+          "uv_size": [
+            134,
+            2
+          ]
+        }
+      },
+      {
+        "top@hud.boundary_vignette_edge": {
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "size": [
+            "100%",
+            "10.4%"
+          ],
+          "uv": [
+            255,
+            0
+          ],
+          "uv_size": [
+            2,
+            134
+          ]
+        }
+      },
+      {
+        "bottom@hud.boundary_vignette_edge": {
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "size": [
+            "100%",
+            "10.4%"
+          ],
+          "uv": [
+            255,
+            378
+          ],
+          "uv_size": [
+            2,
+            134
+          ]
+        }
+      }
+    ],
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": -10,
+    "$boundary_actionbar": "$actionbar_text",
+    "$boundary_alpha|default": 0,
+    "variables": [
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.01367
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.02733
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.041
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.05467
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.06833
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.082
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.09567
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.10933
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.123
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.13667
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.15033
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.164
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§d§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.17767
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§e§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.19133
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§f§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.205
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§0§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.21867
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.23233
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.246
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.25967
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.27333
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.287
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.30067
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.31433
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.328
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.34167
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.35533
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.369
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.38267
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§d§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.39633
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§e§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.41
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§f§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.42367
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§0§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.43733
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.451
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.46467
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.47833
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.492
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.50567
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.51933
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.533
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.54667
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.56033
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.574
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.58767
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.60133
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§d§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.615
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§e§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.62867
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§f§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.64233
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§0§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.656
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.66967
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.68333
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.697
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.71067
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.72433
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.738
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.75167
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.76533
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.779
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.79267
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.80633
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.82
+      }
+    ],
+    "visible": "($boundary_alpha > 0)"
+  },
+  "boundary_vignette_edge": {
+    "type": "image",
+    "texture": "textures/ui/village_boundary_vignette",
+    "keep_ratio": false,
+    "fill": false,
+    "bilinear": true,
+    "alpha": "$boundary_alpha"
+  },
+  "boundary_actionbar_background": {
+    "type": "image",
+    "visible": "(not ($actionbar_text = '§r '))",
+    "size": [
+      "100%c + 12px",
+      "100%c + 5px"
+    ],
+    "offset": [
+      0,
+      "50%-68px"
+    ],
+    "texture": "textures/ui/hud_tip_text_background",
+    "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+    "controls": [
+      {
+        "actionbar_message": {
+          "type": "label",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "color": "$tool_tip_text",
+          "enable_profanity_filter": true,
+          "layer": 31,
+          "text": "$actionbar_text",
+          "shadow": true,
+          "localize": false,
+          "alpha": "@hud.anim_actionbar_text_alpha_out"
+        }
+      }
+    ]
+  }
+}

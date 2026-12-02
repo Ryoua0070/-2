@@ -1,0 +1,51 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pa:dragon_diamond_axe",
+      "item": {
+        "pa:dragon_diamond_axe": "query.is_owner_identifier_any('minecraft:player')"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/models/pa_void_dragon_axe",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.pa.void_dragon_axe"
+      },
+      "animations": {
+        "first": "animation.pa.void_dragon_axe.first",
+        "third": "animation.pa.void_dragon_axe.third"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first": "context.is_first_person"
+          },
+          {
+            "third": "!context.is_first_person"
+          }
+        ],
+        "initialize": [
+          "variable.axe_swing_seen = query.has_property('pa:clock_boost_serial') ? query.property('pa:clock_boost_serial') : 0;",
+          "variable.axe_swing_time = 0.6;",
+          "variable.axe_swing_env = 0.0;"
+        ],
+        "pre_animation": [
+          "variable.axe_swing_serial = query.has_property('pa:clock_boost_serial') ? query.property('pa:clock_boost_serial') : 0;",
+          "variable.axe_swing_changed = variable.axe_swing_serial != variable.axe_swing_seen;",
+          "variable.axe_swing_time = variable.axe_swing_changed ? 0.0 : math.min(0.6, variable.axe_swing_time + query.delta_time);",
+          "variable.axe_swing_seen = variable.axe_swing_serial;",
+          "variable.axe_swing_env = math.sin((variable.axe_swing_time / 0.6) * 180.0);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.pa_golden_clock_elytra": {
+      "materials": [
+        {
+          "*": "query.is_enchanted ? Material.golden_clock_enchanted : Material.golden_clock"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_08",
+        "Texture.enchanted"
+      ],
+      "geometry": "Geometry.golden_clock"
+    }
+  }
+}

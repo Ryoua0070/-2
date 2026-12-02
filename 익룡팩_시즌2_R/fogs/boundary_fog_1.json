@@ -1,0 +1,13 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": { "identifier": "village:boundary_fog_1" },
+    "distance": {
+      "air": {
+        "fog_start": 9, "fog_end": 10,
+        "fog_color": "#EEC2C2",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

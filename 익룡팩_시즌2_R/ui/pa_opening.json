@@ -1,0 +1,631 @@
+{
+  "namespace": "pa_opening",
+
+  "anim_curtain_fade_in": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 1.0,
+    "duration": 0.6,
+    "easing": "in_out_quad",
+    "next": "@pa_opening.anim_curtain_hold"
+  },
+  "anim_curtain_hold": {
+    "anim_type": "wait",
+    "duration": 3.0,
+    "next": "@pa_opening.anim_curtain_fade_out"
+  },
+  "anim_curtain_fade_out": {
+    "anim_type": "alpha",
+    "from": 1.0,
+    "to": 0.0,
+    "duration": 0.65,
+    "easing": "in_out_quad"
+  },
+
+  "anim_title_reveal_wait": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 0.0,
+    "duration": 0.62,
+    "next": "@pa_opening.anim_title_reveal_snap"
+  },
+  "anim_title_reveal_snap": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 1.0,
+    "duration": 0.05
+  },
+
+  "cinema_title_canvas": {
+    "type": "panel",
+    "$canvas_alpha|default": 1.0,
+    "$canvas_anims|default": [],
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "white_bg": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "alpha": "$canvas_alpha",
+          "anims": "$canvas_anims",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "cinema_art": {
+          "type": "image",
+          "texture": "textures/ui/pa_opening/title_splash",
+          "keep_ratio": true,
+          "bilinear": true,
+          "alpha": "$canvas_alpha",
+          "anims": "$canvas_anims",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "179.16667%y",
+            "100%"
+          ],
+          "max_size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "letterbox_top": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": "$canvas_alpha",
+          "anims": "$canvas_anims",
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "size": [
+            "100%",
+            "12%"
+          ],
+          "layer": 3
+        }
+      },
+      {
+        "letterbox_bottom": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": "$canvas_alpha",
+          "anims": "$canvas_anims",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "size": [
+            "100%",
+            "12%"
+          ],
+          "layer": 3
+        }
+      }
+    ]
+  },
+
+  "title_splash": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 150,
+    "controls": [
+      {
+        "title_canvas@pa_opening.cinema_title_canvas": {
+          "$canvas_alpha": 0.0,
+          "$canvas_anims": [
+            "@pa_opening.anim_title_reveal_wait"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "black_curtain": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.0,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 20,
+          "anims": [
+            "@pa_opening.anim_curtain_fade_in"
+          ]
+        }
+      }
+    ]
+  },
+
+  "hud_overlay": {
+    "type": "collection_panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 150,
+    "factory": {
+      "name": "pa_opening_hud_factory",
+      "control_ids": {
+        "title_splash": "@pa_opening.title_splash"
+      }
+    },
+    "property_bag": {
+      "#pa_op_pa_open:title": [
+        "title_splash"
+      ]
+    },
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('#pa_op_' + #hud_title_text_string)",
+        "target_property_name": "#collection_length"
+      }
+    ]
+  },
+
+  "anim_dim_fade_in": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 0.8,
+    "duration": 0.5,
+    "easing": "in_out_quad"
+  },
+
+  "anim_popup_offset": {
+    "anim_type": "offset",
+    "easing": "out_back",
+    "duration": 0.28,
+    "from": [
+      0,
+      16
+    ],
+    "to": [
+      0,
+      0
+    ]
+  },
+
+  "anim_popup_alpha": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 1.0,
+    "duration": 0.25,
+    "easing": "in_out_quad"
+  },
+
+  "nickname_input_card": {
+    "type": "image",
+    "texture": "textures/assets/job_info/levelinfo",
+    "nineslice_size": 7,
+    "bilinear": false,
+    "size": [
+      "100%",
+      "100%c + 12px"
+    ],
+    "layer": 10,
+    "controls": [
+      {
+        "input_wrap": {
+          "type": "panel",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "100% - 14px",
+            "100%c"
+          ],
+          "layer": 12,
+          "controls": [
+            {
+              "input_box@server_form.custom_input": {
+                "$max_text_edit_length": 10
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "nickname_generated_contents": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "label": "@server_form.custom_label",
+        "toggle": "@server_form.custom_toggle",
+        "slider": "@server_form.custom_slider",
+        "step_slider": "@server_form.custom_step_slider",
+        "dropdown": "@server_form.custom_dropdown",
+        "input": "@pa_opening.nickname_input_card",
+        "header": "@server_form.custom_header",
+        "divider": "@settings_common.option_group_section_divider"
+      }
+    },
+    "collection_name": "custom_form",
+    "bindings": [
+      {
+        "binding_name": "#custom_form_length",
+        "binding_name_override": "#collection_length",
+        "binding_condition": "always"
+      }
+    ]
+  },
+
+  "submit_button_face": {
+    "$btn_texture|default": "textures/assets/quest_book/olive",
+    "$btn_text_color|default": [
+      1,
+      0.96,
+      0.84
+    ],
+    "type": "image",
+    "texture": "$btn_texture",
+    "nineslice_size": 7,
+    "bilinear": false,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 1,
+    "controls": [
+      {
+        "btn_label": {
+          "type": "label",
+          "text": "#submit_text",
+          "localize": false,
+          "size": [
+            "100% - 10px",
+            "default"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "font_type": "MinecraftRegular",
+          "font_scale_factor": 0.95,
+          "text_alignment": "center",
+          "shadow": true,
+          "color": "$btn_text_color",
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_name": "#submit_text",
+              "binding_type": "global",
+              "binding_condition": "once"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "nickname_submit_row": {
+    "type": "panel",
+    "size": [
+      "100%",
+      26
+    ],
+    "layer": 15,
+    "controls": [
+      {
+        "submit_button@common.button": {
+          "$pressed_button_name": "button.submit_custom_form",
+          "$focus_enabled": false,
+          "focus_enabled": false,
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "100%",
+            26
+          ],
+          "layer": 20,
+          "bindings": [
+            {
+              "binding_name": "#submit_button_visible",
+              "binding_name_override": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "default@pa_opening.submit_button_face": {
+                "$btn_texture": "textures/assets/quest_book/olive"
+              }
+            },
+            {
+              "hover@pa_opening.submit_button_face": {
+                "$btn_texture": "textures/assets/job_info/title"
+              }
+            },
+            {
+              "pressed@pa_opening.submit_button_face": {
+                "$btn_texture": "textures/assets/job_info/title"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "nickname_root": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 4,
+    "controls": [
+      {
+        "persisted_title_bg@pa_opening.cinema_title_canvas": {
+          "layer": 1
+        }
+      },
+      {
+        "dim_bg": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.0,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 10,
+          "anims": [
+            "@pa_opening.anim_dim_fade_in"
+          ]
+        }
+      },
+      {
+        "popup_holder": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alpha": 0.0,
+          "propagate_alpha": true,
+          "anims": [
+            "@pa_opening.anim_popup_offset",
+            "@pa_opening.anim_popup_alpha"
+          ],
+          "layer": 20,
+          "controls": [
+            {
+              "clipboard_board": {
+                "type": "image",
+                "texture": "textures/assets/job_info/mainpanel",
+                "nineslice_size": 8,
+                "bilinear": false,
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  0,
+                  5
+                ],
+                "size": [
+                  228,
+                  "100%cm + 28px"
+                ],
+                "max_size": [
+                  "92%",
+                  "88%"
+                ],
+                "layer": 5,
+                "controls": [
+                  {
+                    "clipboard_clip": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_tier_promotion/clipboard_clip",
+                      "bilinear": false,
+                      "size": [
+                        76,
+                        26
+                      ],
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        -11
+                      ],
+                      "layer": 40
+                    }
+                  },
+                  {
+                    "paper_sheet": {
+                      "type": "image",
+                      "texture": "textures/assets/job_info/leftpanel",
+                      "nineslice_size": 8,
+                      "bilinear": false,
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        14
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        "100%c + 24px"
+                      ],
+                      "layer": 8,
+                      "controls": [
+                        {
+                          "paper_stack": {
+                            "type": "stack_panel",
+                            "orientation": "vertical",
+                            "anchor_from": "top_middle",
+                            "anchor_to": "top_middle",
+                            "offset": [
+                              0,
+                              12
+                            ],
+                            "size": [
+                              "100% - 20px",
+                              "100%c"
+                            ],
+                            "layer": 10,
+                            "controls": [
+                              {
+                                "title_label": {
+                                  "type": "label",
+                                  "text": "모험가 등록",
+                                  "localize": false,
+                                  "size": [
+                                    "100%",
+                                    "default"
+                                  ],
+                                  "font_type": "MinecraftRegular",
+                                  "font_scale_factor": 1.35,
+                                  "text_alignment": "center",
+                                  "shadow": false,
+                                  "color": [
+                                    0.2,
+                                    0.13,
+                                    0.07
+                                  ],
+                                  "layer": 12
+                                }
+                              },
+                              {
+                                "gap_title": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    3
+                                  ]
+                                }
+                              },
+                              {
+                                "subtitle_label": {
+                                  "type": "label",
+                                  "text": "서버에서 사용할 닉네임을 설정해 주세요",
+                                  "localize": false,
+                                  "size": [
+                                    "100%",
+                                    "default"
+                                  ],
+                                  "font_type": "MinecraftRegular",
+                                  "font_scale_factor": 0.88,
+                                  "text_alignment": "center",
+                                  "shadow": false,
+                                  "color": [
+                                    0.36,
+                                    0.25,
+                                    0.14
+                                  ],
+                                  "layer": 12
+                                }
+                              },
+                              {
+                                "gap_rule_top": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    6
+                                  ]
+                                }
+                              },
+                              {
+                                "divider_rule": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.54,
+                                    0.41,
+                                    0.26
+                                  ],
+                                  "alpha": 0.65,
+                                  "size": [
+                                    "100%",
+                                    1
+                                  ],
+                                  "layer": 12
+                                }
+                              },
+                              {
+                                "gap_rule_bottom": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    8
+                                  ]
+                                }
+                              },
+                              {
+                                "generated_contents@pa_opening.nickname_generated_contents": {}
+                              },
+                              {
+                                "gap_before_submit": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    10
+                                  ]
+                                }
+                              },
+                              {
+                                "submit_row@pa_opening.nickname_submit_row": {}
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

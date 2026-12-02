@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": { "identifier": "pa:opal_ore", "menu_category": { "category": "nature" } },
+    "components": {
+      "minecraft:display_name": "tile.pa:opal_ore.name",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": { "*": { "texture": "pa_opal_ore", "render_method": "opaque" } },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 30
+      },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 1200 },
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "tag:minecraft:diamond_tier_destructible": {},
+      "minecraft:map_color": "#d3c8e8",
+      "minecraft:loot": "loot_tables/blocks/opal_ore.json"
+    }
+  }
+}

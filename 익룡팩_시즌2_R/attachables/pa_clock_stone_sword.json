@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pa:clock_stone_sword",
+      "item": { "pa:clock_stone_sword": "query.is_owner_identifier_any('minecraft:player')" },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/models/pa_golden_clock_rapier",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.pa.golden_clock_rapier"
+      },
+      "animations": {
+        "first": "animation.pa.golden_clock_rapier.first",
+        "third": "animation.pa.golden_clock_rapier.third"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first": "context.is_first_person"
+          },
+          {
+            "third": "!context.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

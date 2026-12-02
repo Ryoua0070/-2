@@ -1,0 +1,25 @@
+타이틀 통합 실험 기록 — 사용자 요청으로 원복, 2026-10-16
+
+목표: Money/Gem을 title 한 경로로 전송하고 접두사로 분리·보관. 일반 타이틀은 중앙 표시.
+원래 상태: currency.js에서 4틱마다 Money를 title, Gem을 subtitle로 전송. HUD는 각각 title/subtitle 값을 보관하며 바닐라 중앙 타이틀은 숨김.
+
+실험: hud:money:, hud:gem:를 번갈아 전송. 변경 시 및 200틱 heartbeat로 재전송. showManagedTitle와 pa:hud_title 이벤트로 일반 타이틀 동안 재화 전송 일시 중지.
+직접 /title과 타 팩의 setTitle은 감지할 수 없어 자동 보호 불가능.
+참고: https://github.com/boredape874/mcbejsonuimasterAI
+템플릿: references/local-utils/json-ui-utils/preserve_state_utils.json
+
+실제 확인:
+- HUD R4 진단에서 hud:gem:939,522 원문이 표시됨. 수정 RP 적용 및 title 문자열 도착 확인.
+- visibility_changed 기반 캐시는 숫자 미표시.
+- always_when_visible 방식에서는 젬 칸에 돈 접두사 원문이 표시됨. 안정적인 채널 분리/보관 실패.
+- 고정 크기 패널, 형제 참조, 고유 저장 이름, 접두사 제거 단계 분리, 참고 템플릿 그대로 사용 모두 최종적으로 미표시 보고.
+- 서버 모의 테스트와 JSON 검사는 통과했으나 실제 클라이언트 바인딩 생명주기는 검증하지 못함. 테스트 통과를 게임 동작 증거로 삼지 말 것.
+- 최종 원인은 확정하지 못함. 사용자가 작업 기억 및 원복 요청.
+
+보관 파일:
+experimental-* : 원복 직전 실험본. 다시 적용하라는 요청이 없으면 적용하지 말 것.
+original-* : 실험 시작 직전 백업, 이번 복구에 사용.
+
+복구 범위: scripts/system/currency.js 및 RP ui/hud_screen.json 두 파일만.
+채팅 채널, 카지노 채널, 기타 콘텐츠 작업은 변경하지 않음.
+진단 표시, 접두사 통합 수신, showManagedTitle 및 pa:hud_title 실험 이벤트는 원복으로 제거됨.

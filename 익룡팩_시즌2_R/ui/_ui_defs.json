@@ -1,0 +1,30 @@
+{
+  "ui_defs": [
+    "ui/dailyreward.json",
+    "ui/hud_screen.json",
+    "ui/durability_hud.json",
+    "ui/online_list.json",
+    "ui/job_select.json",
+    "ui/job_info.json",
+    "ui/npc_dialog.json",
+    "ui/collection.json",
+    "ui/chest_server_form.json",
+    "ui/chest_inventory_system.json",
+    "ui/furnace_server_form.json",
+    "ui/dailyquest.json",
+    "ui/shop.json",
+    "ui/gacha_reveal.json",
+    "ui/gacha_reveal_single.json",
+    "ui/enchant_main.json",
+    "ui/login.json",
+    "ui/virtual_bag.json",
+    "ui/classic_ui_gate.json",
+    "ui/chat_screen.json",
+    "ui/clover_shell.json",
+    "ui/pa_exchange.json",
+    "ui/pa_tier_promotion.json",
+    "ui/pa_user_shop.json",
+    "ui/pa_trade.json",
+    "ui/pa_opening.json"
+  ]
+}

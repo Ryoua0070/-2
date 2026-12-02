@@ -1,0 +1,39 @@
+item.estex:skin_flame=겉날개 스킨: 화염
+item.estex:skin_ice=겉날개 스킨: 얼음
+item.estex:skin_ender=겉날개 스킨: 엔더
+
+
+## --- PA Armor Hide (invisible armor items) ---
+item.pa:invisible_leather_helmet=가죽 모자
+item.pa:invisible_leather_chestplate=가죽 상의
+item.pa:invisible_leather_leggings=가죽 바지
+item.pa:invisible_leather_boots=가죽 부츠
+item.pa:invisible_chainmail_helmet=사슬 모자
+item.pa:invisible_chainmail_chestplate=사슬 갑옷
+item.pa:invisible_chainmail_leggings=사슬 바지
+item.pa:invisible_chainmail_boots=사슬 부츠
+item.pa:invisible_iron_helmet=철 투구
+item.pa:invisible_iron_chestplate=철 흉갑
+item.pa:invisible_iron_leggings=철 레깅스
+item.pa:invisible_iron_boots=철 부츠
+item.pa:invisible_golden_helmet=황금 투구
+item.pa:invisible_golden_chestplate=황금 흉갑
+item.pa:invisible_golden_leggings=황금 레깅스
+item.pa:invisible_golden_boots=황금 부츠
+item.pa:invisible_diamond_helmet=다이아몬드 투구
+item.pa:invisible_diamond_chestplate=다이아몬드 흉갑
+item.pa:invisible_diamond_leggings=다이아몬드 레깅스
+item.pa:invisible_diamond_boots=다이아몬드 부츠
+item.pa:invisible_netherite_helmet=네더라이트 투구
+item.pa:invisible_netherite_chestplate=네더라이트 흉갑
+item.pa:invisible_netherite_leggings=네더라이트 레깅스
+item.pa:invisible_netherite_boots=네더라이트 부츠
+item.pa:invisible_copper_helmet=구리 투구
+item.pa:invisible_copper_chestplate=구리 흉갑
+item.pa:invisible_copper_leggings=구리 레깅스
+item.pa:invisible_copper_boots=구리 부츠
+
+tile.pa:saphire_ore.name=사파이어 광석
+tile.pa:ruby_ore.name=루비 광석
+tile.pa:opal_ore.name=오팔 광석
+item.pa:armor_trim_ticket=갑옷 장식 변경권

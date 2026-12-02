@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:potion_turtle_master_3",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.potion"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pa:potion_turtle_master_3",
+      "minecraft:display_name": {
+        "value": "§5강화된 거북 도사의 물약\n§c구속 VII (0:17)\n§9저항 V (0:17)"
+      },
+      "minecraft:glint": true,
+      "minecraft:max_stack_size": 1,
+      "minecraft:use_animation": "drink",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:food": {
+        "nutrition": 0,
+        "saturation_modifier": 0,
+        "can_always_eat": true,
+        "using_converts_to": "minecraft:glass_bottle"
+      }
+    }
+  }
+}

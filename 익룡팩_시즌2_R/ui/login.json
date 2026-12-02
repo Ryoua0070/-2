@@ -1,0 +1,280 @@
+{
+  "namespace": "k4d7lqnamespace",
+
+  "_scene_image": {
+    "type": "image",
+    "size": ["100%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "keep_ratio": false,
+    "layer": "$scene_layer",
+    "alpha": "$scene_alpha",
+    "texture": "$scene_texture"
+  },
+
+  "_black_fade": {
+    "type": "image",
+    "size": ["100%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "texture": "textures/ui/black",
+    "layer": 10,
+    "alpha": "$fade_alpha",
+    "anims": "$fade_anim_list"
+  },
+
+  "_name_popup": {
+    "type": "panel",
+    "size": ["216.66667%y", "36.58537%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 20,
+    "alpha": 0.0,
+    "anims": ["@k4d7lqnamespace.anim_popup_fade_in"],
+    "controls": [
+      {
+        "popup_bg": {
+          "type": "image",
+          "size": ["100%", "100%"],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 20,
+          "nineslice_size": 6,
+          "texture": "textures/ui/dialog_background_opaque"
+        }
+      },
+      {
+        "popup_title": {
+          "type": "label",
+          "text": "이름을 입력해 주세요",
+          "size": ["100%", "13.33333%"],
+          "offset": [0, "10%"],
+          "anchor_from": "top_center",
+          "anchor_to": "top_center",
+          "text_alignment": "center",
+          "layer": 21
+        }
+      },
+      {
+        "name_input@common.text_edit_box": {
+          "size": ["76.92308%", "16.66667%"],
+          "offset": [0, "33.33333%"],
+          "anchor_from": "top_center",
+          "anchor_to": "top_center",
+          "layer": 21,
+          "$text_box_name": "name_input_box",
+          "$text_edit_max_length": 16,
+          "$place_holder_text": "닉네임"
+        }
+      },
+      {
+        "confirm_button@common.button": {
+          "size": ["38.46154%", "20%"],
+          "offset": [0, "-11.66667%"],
+          "anchor_from": "bottom_center",
+          "anchor_to": "bottom_center",
+          "layer": 21,
+          "$pressed_button_name": "button.login_name_confirm",
+          "controls": [
+            {
+              "confirm_label": {
+                "type": "label",
+                "text": "확인",
+                "text_alignment": "center",
+                "size": ["100%", "100%"],
+                "layer": 22
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "_scene3_flipbook": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "alpha": "$scene3_alpha",
+    "controls": [
+      {
+        "flipbook_bg": {
+          "type": "image",
+          "size": ["100%", "100%"],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 1,
+          "keep_ratio": false,
+          "texture": "textures/ui/login/scene3_flipbook",
+          "uv": "@k4d7lqnamespace.anim_scene3_flipbook",
+          "uv_size": [128, 128]
+        }
+      },
+      {
+        "start_button@common.button": {
+          "size": ["444.44444%y", "10.97561%"],
+          "offset": [0, "-9.14634%"],
+          "anchor_from": "bottom_center",
+          "anchor_to": "bottom_center",
+          "layer": 5,
+          "$pressed_button_name": "button.login_game_start",
+          "controls": [
+            {
+              "start_label": {
+                "type": "label",
+                "text": "게임 시작",
+                "text_alignment": "center",
+                "size": ["100%", "100%"],
+                "layer": 6
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "anim_scene3_flipbook": {
+    "anim_type": "flip_book",
+    "initial_uv": [0, 0],
+    "frame_count": 8,
+    "frame_step": 128,
+    "fps": 4,
+    "reversible": false,
+    "easing": "linear"
+  },
+
+  "anim_fade_in_1": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 1.0,
+    "duration": 1.0,
+    "easing": "in_out_quad",
+    "next": "@k4d7lqnamespace.anim_hold_for_scene_swap_1"
+  },
+
+  "anim_hold_for_scene_swap_1": {
+    "anim_type": "wait",
+    "duration": 0.15,
+    "next": "@k4d7lqnamespace.anim_fade_out_1"
+  },
+
+  "anim_fade_out_1": {
+    "anim_type": "alpha",
+    "from": 1.0,
+    "to": 0.0,
+    "duration": 1.0,
+    "easing": "in_out_quad",
+    "next": "@k4d7lqnamespace.anim_hold_before_fade2"
+  },
+
+  "anim_hold_before_fade2": {
+    "anim_type": "wait",
+    "duration": 1.5,
+    "next": "@k4d7lqnamespace.anim_fade_in_2"
+  },
+
+  "anim_fade_in_2": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 1.0,
+    "duration": 1.0,
+    "easing": "in_out_quad",
+    "next": "@k4d7lqnamespace.anim_hold_for_popup"
+  },
+
+  "anim_hold_for_popup": {
+    "anim_type": "wait",
+    "duration": 0.2,
+    "end_event": "login_popup.show"
+  },
+
+  "anim_popup_fade_in": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 1.0,
+    "duration": 0.4,
+    "easing": "in_out_quad"
+  },
+
+  "anim_popup_fade_out": {
+    "anim_type": "alpha",
+    "from": 1.0,
+    "to": 0.0,
+    "duration": 0.3,
+    "easing": "in_out_quad",
+    "next": "@k4d7lqnamespace.anim_fade_out_2"
+  },
+
+  "anim_fade_out_2": {
+    "anim_type": "alpha",
+    "from": 1.0,
+    "to": 0.0,
+    "duration": 1.0,
+    "easing": "in_out_quad",
+    "next": "@k4d7lqnamespace.anim_scene3_fade_in"
+  },
+
+  "anim_scene3_fade_in": {
+    "anim_type": "alpha",
+    "from": 0.0,
+    "to": 1.0,
+    "duration": 0.6,
+    "easing": "in_out_quad"
+  },
+
+  "login_intro_root": {
+    "type": "panel",
+    "size": ["195.12195%y", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 0,
+
+    "controls": [
+      {
+        "scene1@k4d7lqnamespace._scene_image": {
+          "$scene_texture": "textures/ui/login/scene1",
+          "$scene_alpha": 1.0,
+          "$scene_layer": 1
+        }
+      },
+      {
+        "scene2@k4d7lqnamespace._scene_image": {
+          "$scene_texture": "textures/ui/login/scene2",
+          "$scene_alpha": 1.0,
+          "$scene_layer": 2
+        }
+      },
+      {
+        "black_fade@k4d7lqnamespace._black_fade": {
+          "$fade_alpha": 0.0,
+          "$fade_anim_list": ["@k4d7lqnamespace.anim_fade_in_1"]
+        }
+      },
+      {
+        "name_popup@k4d7lqnamespace._name_popup": {"size": ["216.66667%y","36.58537%"]}
+      },
+      {
+        "scene3_wrap@k4d7lqnamespace._scene3_flipbook": {
+          "$scene3_alpha": 0.0
+        }
+      }
+    ], "max_size": ["100%","100%"]
+  },
+
+  "login_main_root": {
+    "type": "panel",
+    "size": ["195.12195%y", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 0,
+    "controls": [
+      {
+        "scene3_direct@k4d7lqnamespace._scene3_flipbook": {
+          "$scene3_alpha": 1.0
+        }
+      }
+    ], "max_size": ["100%","100%"]
+  }
+}

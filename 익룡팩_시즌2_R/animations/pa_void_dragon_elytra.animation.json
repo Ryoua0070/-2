@@ -1,0 +1,68 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pa.void_dragon.idle": {
+      "loop": true,
+      "bones": {
+        "wing_left": {
+          "scale": "1.0 + 0.92 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))",
+          "rotation": [
+            "-16.0 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)) + math.sin(query.life_time * 95.0) * 2.0 * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)))",
+            "(-4.0 + math.sin(query.life_time * 95.0) * (5.5 + math.min(query.ground_speed * 1.8, 7.0))) * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))) + (math.sin(query.life_time * 380.0) * 18.0) * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))",
+            "(math.sin(query.life_time * 95.0 - 25.0) * 3.0) * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))) + (6.0 + math.sin(query.life_time * 380.0 - 25.0) * 8.0) * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))"
+          ]
+        },
+        "wing_left_outer": {
+          "rotation": [
+            0,
+            "(math.sin(query.life_time * 95.0 - 50.0) * (6.5 + math.min(query.ground_speed * 2.0, 8.0))) * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))) + (38.0 + (math.sin(query.life_time * 380.0 - 35.0) + 0.25 * math.sin((query.life_time * 380.0 - 35.0) * 2.0)) * 45.0) * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))",
+            0
+          ]
+        },
+        "wing_right": {
+          "scale": "1.0 + 0.92 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))",
+          "rotation": [
+            "-16.0 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)) + math.sin(query.life_time * 95.0) * 2.0 * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)))",
+            "(4.0 - math.sin(query.life_time * 95.0) * (5.5 + math.min(query.ground_speed * 1.8, 7.0))) * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))) + (-math.sin(query.life_time * 380.0) * 18.0) * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))",
+            "(-math.sin(query.life_time * 95.0 - 25.0) * 3.0) * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))) + (-6.0 - math.sin(query.life_time * 380.0 - 25.0) * 8.0) * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))"
+          ]
+        },
+        "wing_right_outer": {
+          "rotation": [
+            0,
+            "(-math.sin(query.life_time * 95.0 - 50.0) * (6.5 + math.min(query.ground_speed * 2.0, 8.0))) * (1.0 - (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))) + (-38.0 - (math.sin(query.life_time * 380.0 - 35.0) + 0.25 * math.sin((query.life_time * 380.0 - 35.0) * 2.0)) * 45.0) * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0))",
+            0
+          ]
+        },
+        "tail_1": {
+          "rotation": [
+            "query.is_gliding ? 16.0 : math.clamp(query.ground_speed * 2.2, 0.0, 12.0) + math.sin(query.life_time * 105.0) * 3.0",
+            "math.sin(query.life_time * 150.0) * (14.0 + math.min(query.ground_speed * 2.2, 10.0) + 6.0 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)))",
+            "math.sin(query.life_time * 150.0) * 4.0"
+          ]
+        },
+        "tail_2": {
+          "rotation": [
+            "query.is_gliding ? 10.0 : math.sin(query.life_time * 105.0 - 45.0) * 3.5",
+            "math.sin(query.life_time * 150.0 - 45.0) * (18.0 + math.min(query.ground_speed * 2.6, 12.0) + 8.0 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)))",
+            "math.sin(query.life_time * 150.0 - 45.0) * 5.0"
+          ]
+        },
+        "tail_3": {
+          "rotation": [
+            "query.is_gliding ? 6.0 : math.sin(query.life_time * 105.0 - 90.0) * 4.0",
+            "math.sin(query.life_time * 150.0 - 90.0) * (22.0 + math.min(query.ground_speed * 3.0, 14.0) + 10.0 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)))",
+            "math.sin(query.life_time * 150.0 - 90.0) * 6.0"
+          ]
+        },
+        "tail_4": {
+          "rotation": [
+            "math.sin(query.life_time * 105.0 - 135.0) * 4.5",
+            "math.sin(query.life_time * 150.0 - 135.0) * (26.0 + math.min(query.ground_speed * 3.4, 16.0) + 12.0 * (variable.opal_ease ?? (query.is_gliding ? 1.0 : 0.0)))",
+            "math.sin(query.life_time * 150.0 - 135.0) * 7.0"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,302 @@
+entity.pa:trash_bin.name=쓰레기통
+item.pa:blank.name=§r
+item.pa:blank=§r
+item.pa:card_ace.name=§l§a■Ace■
+item.pa:card_ace=§l§a■Ace■
+item.pa:card_joker.name=§l■Joker■
+item.pa:card_joker=§l■Joker■
+item.pa:card_king.name=§c§l■King■
+item.pa:card_king=§c§l■King■
+item.pa:card_queen.name=§l§9■Queen■
+item.pa:card_queen=§l§9■Queen■
+item.pa:chip_1.name=§l1 칩
+item.pa:chip_1=§l1 칩
+item.pa:chip_10.name=§l10 칩
+item.pa:chip_10=§l10 칩
+item.pa:chip_100.name=§l100 칩
+item.pa:chip_100=§l100 칩
+item.pa:chip_5.name=§l5 칩
+item.pa:chip_5=§l5 칩
+item.pa:chip_50.name=§l50 칩
+item.pa:chip_50=§l50 칩
+item.pa:clover.name=§b§l네잎클로버
+item.pa:clover=§b§l네잎클로버
+item.pa:coin.name=§l§d익룡 코인
+item.pa:coin=§l§d익룡 코인
+item.pa:coupon.name=§5§l에픽 쿠폰
+item.pa:coupon=§5§l에픽 쿠폰
+item.pa:end_capsule.name=§d엔드 보물 상자
+item.pa:end_capsule=§d엔드 보물 상자
+item.pa:end_feather.name=§d엔드 깃털
+item.pa:end_feather=§d엔드 깃털
+item.pa:end_feathers_bundle.name=§d엔드 깃털 묶음
+item.pa:end_feathers_bundle=§d엔드 깃털 묶음
+item.pa:gacha_coupon.name=§l클로버 잎사귀
+item.pa:gacha_coupon=§l클로버 잎사귀
+item.pa:golden_beetroot.name=§e[특수] 황금 비트
+item.pa:golden_beetroot=§e[특수] 황금 비트
+item.pa:golden_carrot.name=§e[특수] 황금 당근
+item.pa:golden_carrot=§e[특수] 황금 당근
+item.pa:golden_potato.name=§e[특수] 황금 감자
+item.pa:golden_potato=§e[특수] 황금 감자
+item.pa:golden_wheat.name=§e[특수] 황금 밀
+item.pa:golden_wheat=§e[특수] 황금 밀
+item.pa:key_01.name=§l§e방 열쇠
+item.pa:key_01=§l§e방 열쇠
+item.pa:levitaion_stone.name=§d비행석
+item.pa:levitaion_stone=§d비행석
+item.pa:rainbow_beetroot.name=§d[특수] 레인보우 비트
+item.pa:rainbow_beetroot=§d[특수] 레인보우 비트
+item.pa:rainbow_carrot.name=§d[특수] 레인보우 당근
+item.pa:rainbow_carrot=§d[특수] 레인보우 당근
+item.pa:rainbow_potato.name=§d[특수] 레인보우 감자
+item.pa:rainbow_potato=§d[특수] 레인보우 감자
+item.spawn_egg.entity.pa:ore_golem.name=Spawn OreGolem
+entity.pa:ore_golem.name=OreGolem
+item.pa:rainbow_wheat.name=§d[특수] 레인보우 밀
+item.pa:rainbow_wheat=§d[특수] 레인보우 밀
+item.pa:sharttered_flightstone_fragment.name=§d부숴진 비행석 파편
+item.pa:sharttered_flightstone_fragment=§d부숴진 비행석 파편
+item.pa:wind_crystal.name=§b바람의 크리스탈
+item.pa:wind_crystal=§b바람의 크리스탈
+## Comments can be added anywhere on a valid line by starting with '##'
+##
+## Note, trailing spaces will NOT be trimmed. If you want room between the end of the string and the start of a
+## comment on the same line, use TABs.
+accessibility.disableTTS=Text To Speech disabled
+accessibility.enableTTS=Text To Speech enabled
+item.spawn_egg.entity.pa:fish_1.name=Spawn Fish 1
+item.spawn_egg.entity.pa:crab.name=Spawn Crab
+item.spawn_egg.entity.pa:fish_2.name=Spawn Butterfly Fish
+item.spawn_egg.entity.pa:fish_3.name=Spawn Fish 3
+item.spawn_egg.entity.pa:starfish.name=Spawn  Starfish
+item.spawn_egg.entity.pa:shark.name=Spawn Shark
+item.spawn_egg.entity.pa:megalodon.name=Spawn Megalodon
+item.spawn_egg.entity.pa:octopus_red.name=Spawn Octopus Red
+item.spawn_egg.entity.pa:octopus.name=Spawn Octopus
+item.spawn_egg.entity.pa:hammerhead_shark.name=Spawn Hammerhead shark
+item.spawn_egg.entity.pa:piranha.name=Spawn Piranha
+item.spawn_egg.entity.pa:stingray.name=Spawn Stingray
+item.spawn_egg.entity.pa:fishleon.name=Spawn Lion fish
+item.spawn_egg.entity.pa:swordfish.name=Spawn Swordfish
+item.spawn_egg.entity.pa:jellyfish_1.name=Jellyfish 1
+item.spawn_egg.entity.pa:jellyfish_2.name=Jellyfish 2
+item.spawn_egg.entity.pa:jellyfish_3.name=Jellyfish 3
+item.spawn_egg.entity.pa:shark_2.name=Spawn Shark 2
+item.spawn_egg.entity.pa:whale.name=Spawn Whale
+item.spawn_egg.entity.pa:cachalote.name=Spawn Cachalote
+item.spawn_egg.entity.pa:shrimp.name=Spawn Shrimp
+
+item.spawn_egg.entity.pa:vulture.name=Spawn Vulture
+item.spawn_egg.entity.pa:eagle.name=Spawn Eagle
+item.spawn_egg.entity.pa:phoenix.name=Spawn Phoenix
+item.spawn_egg.entity.pa:seagull.name=Spawn Seagull
+item.spawn_egg.entity.pa:villager_with_player_model.name=Spawn NPC
+
+entity.pa:vulture.name=Vulture
+entity.pa:eagle.name=Eagle
+entity.pa:phoenix.name=Phoenix
+entity.pa:seagull.name=Seagull
+entity.pa:villager_with_player_model.name=NPC
+
+entity.lamborghini:gallardo_yellow.name=Lamborghini Gallardo Yellow
+item.spawn_egg.entity.lamborghini:gallardo_yellow.name=Lamborghini Gallardo Yellow
+
+entity.lamborghini:gallardo_red.name=Lamborghini Gallardo Red
+item.spawn_egg.entity.lamborghini:gallardo_red.name=Lamborghini Gallardo Red
+
+entity.lamborghini:gallardo_blue.name=Lamborghini Gallardo Blue
+item.spawn_egg.entity.lamborghini:gallardo_blue.name=Lamborghini Gallardo Blue
+
+entity.lamborghini:gallardo_green.name=Lamborghini Gallardo Green
+item.spawn_egg.entity.lamborghini:gallardo_green.name=Lamborghini Gallardo Green
+
+entity.lamborghini:gallardo_black.name=Lamborghini Gallardo Black
+item.spawn_egg.entity.lamborghini:gallardo_black.name=Lamborghini Gallardo Black
+
+entity.lamborghini:gallardo_white.name=Lamborghini Gallardo White
+item.spawn_egg.entity.lamborghini:gallardo_white.name=Lamborghini Gallardo White
+
+entity.lamborghini:gallardo_orange.name=Lamborghini Gallardo Orange
+item.spawn_egg.entity.lamborghini:gallardo_orange.name=Lamborghini Gallardo Orange
+
+entity.lamborghini:gallardo_purple.name=Lamborghini Gallardo Purple
+item.spawn_egg.entity.lamborghini:gallardo_purple.name=Lamborghini Gallardo Purple
+
+entity.lamborghini:gallardo_cyan.name=Lamborghini Gallardo Cyan
+item.spawn_egg.entity.lamborghini:gallardo_cyan.name=Lamborghini Gallardo Cyan
+
+##Items
+
+item.compound.salt.name=Ivory Tusk
+item.compound.sodiumoxide.name=Stinky Cheese
+
+##Spawn Eggs
+
+item.spawn_egg.entity.animal:bear.name=Spawn Bear
+item.spawn_egg.entity.animal:buffalo.name=Spawn Buffalo
+item.spawn_egg.entity.animal:camel.name=Spawn Camel
+item.spawn_egg.entity.animal:duck.name=Spawn Duck
+item.spawn_egg.entity.animal:penguin.name=Spawn Penguin
+item.spawn_egg.entity.animal:steve.name=Spawn Steve (NPC)
+item.spawn_egg.entity.animal:alex.name=Spawn Alex (NPC)
+item.spawn_egg.entity.animal:lion.name=Spawn Lion
+item.spawn_egg.entity.animal:hamster.name=Spawn Hamster
+item.spawn_egg.entity.animal:hippo.name=Spawn Hippopotamus
+item.spawn_egg.entity.animal:chameleon.name=Spawn Chameleon
+item.spawn_egg.entity.animal:mouse.name=Spawn Mouse
+item.spawn_egg.entity.animal:deer.name=Spawn Deer
+item.spawn_egg.entity.animal:elephant.name=Spawn Elephant
+item.spawn_egg.entity.animal:frog.name=Spawn Frog
+item.spawn_egg.entity.animal:bumblebee.name=Spawn Bumblebee
+item.spawn_egg.entity.animal:tortoise.name=Spawn Tortoise
+item.spawn_egg.entity.animal:frozen_beast.name=Spawn Frozen Beast
+item.spawn_egg.entity.animal:crocodile.name=Spawn Crocodile
+item.spawn_egg.entity.animal:zushroom.name=Spawn Zushroom
+item.spawn_egg.entity.animal:starfish.name=Spawn Starfish
+item.spawn_egg.entity.animal:panther.name=Spawn Panther
+item.spawn_egg.entity.animal:brown_mooshroom.name=Spawn Brown Mooshroom
+item.spawn_egg.entity.mooshroom.name=Spawn Red Mooshroom
+item.spawn_egg.entity.animal:emerged.name=Spawn Emerged
+item.spawn_egg.entity.animal:corrupted_skeleton.name=Spawn Corrupted Skeleton
+item.spawn_egg.entity.animal:welter.name=Spawn Welter
+item.spawn_egg.entity.animal:npc.name=Spawn NPC
+item.spawn_egg.entity.animal:npc_scientist.name=Spawn NPC Scientist
+item.spawn_egg.entity.animal:nether_creeper.name=Spawn Nether Creeper
+item.spawn_egg.entity.animal:flea.name=Spawn Flea
+item.spawn_egg.entity.animal:bird.name=Spawn Bird
+item.spawn_egg.entity.animal:tiger.name=Spawn Tiger
+item.spawn_egg.entity.animal:ender_creeper.name=Spawn Ender Creeper
+item.spawn_egg.entity.animal:ender_skeleton.name=Spawn Ender Skeleton
+
+##Entities
+
+entity.animal:bear.name=Bear
+entity.animal:buffalo.name=Buffalo
+entity.animal:camel.name=Camel
+entity.animal:duck.name=Duck
+entity.animal:penguin.name=Penguin
+entity.animal:steve.name=Steve
+entity.animal:alex.name=Alex
+entity.animal:lion.name=Lion
+entity.animal:hamster.name=Hamster
+entity.animal:hippo.name=Hippopotamus
+entity.animal:chameleon.name=Chameleon
+entity.animal:mouse.name=Mouse
+entity.animal:deer.name=Deer
+entity.animal:elephant.name=Elephant
+entity.animal:frog.name=Frog
+entity.animal:bumblebee.name=Bumblebee
+entity.animal:tortoise.name=Tortoise
+entity.animal:frozen_beast.name=Frozen Beast
+entity.animal:crocodile.name=Crocodile
+entity.animal:zushroom.name=Zushroom
+entity.animal:starfish.name=Starfish
+entity.animal:panther.name=Panther
+entity.animal:brown_mooshroom.name=Brown Mooshroom
+entity.mooshroom.name=Red Mooshroom
+entity.animal:emerged.name=Emerged
+entity.animal:corrupted_skeleton.name=Corrupted Skeleton
+entity.animal:welter.name=Welter
+entity.animal:npc.name=NPC
+entity.animal:npc_scientist.name=NPC Scientist
+entity.animal:nether_creeper.name=Nether Creeper
+entity.animal:flea.name=Flea
+entity.animal:bird.name=Bird
+entity.animal:tiger.name=Tiger
+entity.animal:ender_creeper.name=Ender Creeper
+entity.animal:ender_skeleton.name=Ender Skeleton
+
+##new furni
+action.hint.exit.cat=Now you can rotate it	#
+action.hint.exit.unknown=Now you can rotate it	#
+action.interact.rotar=Rotate	#
+action.interact.patitas=Open#
+action.interact.conducir=Dive	#
+action.interact.sit = Sit	#
+
+entity.unknown.name=PA inventory
+item.spawn_egg.entity.pa:sillagamer.name=PA-Colorful gamer chair
+item.spawn_egg.entity.pa:pc.name=PA-Pc Gamer
+item.spawn_egg.entity.pa:estufa.name=PA-Stove
+item.spawn_egg.entity.pa:nevera.name=PA-Fridge
+item.spawn_egg.entity.pa:lavadero.name=PA-Laundry
+item.spawn_egg.entity.pa:pacman.name=PA-Pacman recreational machine
+item.spawn_egg.entity.pa:tivi.name=PA-Tivi
+item.spawn_egg.entity.pa:retrete.name=PA-Toilet
+item.spawn_egg.entity.pa:regadera.name=PA-Watering can
+item.spawn_egg.entity.pa:christmas_tree.name=PA-Christmas tree
+item.spawn_egg.entity.pa:piano.name=PA-Piano
+item.spawn_egg.entity.pa:closet.name=PA-Closet
+item.spawn_egg.entity.pa:banca.name=PA-Park Bench
+item.spawn_egg.entity.pa:bench.name=PA-Bench
+item.spawn_egg.entity.pa:billar.name=PA-Pool Table
+item.spawn_egg.entity.pa:fuente.name=PA-Water Source
+item.spawn_egg.entity.pa:tumbanormal.name=PA-Normal Grave
+item.spawn_egg.entity.pa:tumbacruz.name=PA-Cross Grave
+item.spawn_egg.entity.pa:tumbacreeper.name=PA-Creeper Grave
+item.spawn_egg.entity.pa:banera.name=PA-Bath
+item.spawn_egg.entity.pa:robertcup.name=PA-Robert Trophy
+item.spawn_egg.entity.pa:maxcup.name=PA-Max Trophy
+item.spawn_egg.entity.pa:columpio.name=PA-Swing
+item.spawn_egg.entity.pa:futbolito.name=PA-Foosball table
+item.spawn_egg.entity.pa:laptop.name=PA-Laptop
+item.spawn_egg.entity.pa:pcdos.name=PA-Ordenador
+item.spawn_egg.entity.pa:lavavo.name=PA-Sink
+item.spawn_egg.entity.pa:ventilador.name=PA-Ceiling fan
+item.spawn_egg.entity.pa:mpeluches.name=PA-Teddies machine
+
+item.spawn_egg.entity.pa:pizza.name=PA-Pizza
+item.spawn_egg.entity.pa:satanic.name=PA-Satanic Ritual
+item.spawn_egg.entity.pa:brinca.name=PA-Trampoline
+item.spawn_egg.entity.pa:micro.name=PA-Microwave oven
+item.spawn_egg.entity.pa:resbaladilla.name=PA-Slipper
+item.spawn_egg.entity.pa:armchairs.name=PA-Armchairs
+item.spawn_egg.entity.pa:lamparacolores.name=PA-Lamp of Colors
+item.spawn_egg.entity.pa:saltapicina.name=PA-Pool Trampoline
+item.spawn_egg.entity.pa:big_table.name=PA-Big Table
+item.spawn_egg.entity.pa:small_table.name=PA-Small Table
+item.spawn_egg.entity.pa:chair.name=PA-Chair
+item.spawn_egg.entity.pa:sombrilla.name=PA-Colorful umbrellas
+item.spawn_egg.entity.pa:sillaplaya.name=PA-Beach chairs
+item.spawn_egg.entity.pa:humanos.name=PA-Humans
+item.spawn_egg.entity.pa:auto.name=PA-Auto colors
+item.spawn_egg.entity.pa:mchiclesg.name=PA-Big Chewing Gum Machine
+item.spawn_egg.entity.pa:mchiclesc.name=PA-Small Chewing Gum Machine
+item.spawn_egg.entity.pa:patitas.name=PA-Pet's Chest
+item.spawn_egg.entity.pa:drone.name=PA-Drone
+item.spawn_egg.entity.pa:colorful_gifts.name=PA-Colorful gifts
+item.spawn_egg.entity.pa:mueblestv.name=PA-Furniture for TV
+item.spawn_egg.entity.pa:chimenea.name=PA-Chimney
+
+## --- PA Armor Hide (invisible armor items) ---
+item.pa:invisible_leather_helmet=Leather Helmet
+item.pa:invisible_leather_chestplate=Leather Chestplate
+item.pa:invisible_leather_leggings=Leather Leggings
+item.pa:invisible_leather_boots=Leather Boots
+item.pa:invisible_chainmail_helmet=Chainmail Helmet
+item.pa:invisible_chainmail_chestplate=Chainmail Chestplate
+item.pa:invisible_chainmail_leggings=Chainmail Leggings
+item.pa:invisible_chainmail_boots=Chainmail Boots
+item.pa:invisible_iron_helmet=Iron Helmet
+item.pa:invisible_iron_chestplate=Iron Chestplate
+item.pa:invisible_iron_leggings=Iron Leggings
+item.pa:invisible_iron_boots=Iron Boots
+item.pa:invisible_golden_helmet=Golden Helmet
+item.pa:invisible_golden_chestplate=Golden Chestplate
+item.pa:invisible_golden_leggings=Golden Leggings
+item.pa:invisible_golden_boots=Golden Boots
+item.pa:invisible_diamond_helmet=Diamond Helmet
+item.pa:invisible_diamond_chestplate=Diamond Chestplate
+item.pa:invisible_diamond_leggings=Diamond Leggings
+item.pa:invisible_diamond_boots=Diamond Boots
+item.pa:invisible_netherite_helmet=Netherite Helmet
+item.pa:invisible_netherite_chestplate=Netherite Chestplate
+item.pa:invisible_netherite_leggings=Netherite Leggings
+item.pa:invisible_netherite_boots=Netherite Boots
+item.pa:invisible_copper_helmet=Copper Helmet
+item.pa:invisible_copper_chestplate=Copper Chestplate
+item.pa:invisible_copper_leggings=Copper Leggings
+item.pa:invisible_copper_boots=Copper Boots
+
+tile.pa:saphire_ore.name=사파이어 광석

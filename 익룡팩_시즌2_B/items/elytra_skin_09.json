@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:elytra_skin_09",
+      "menu_category": { "category": "equipment" }
+    },
+    "components": {
+      "minecraft:icon": "pa:elytra_skin_01",
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:display_name": {
+        "value": "전설 겉날개 스킨 각인서 [한밤의 은빛]"
+      }
+    }
+  }
+}

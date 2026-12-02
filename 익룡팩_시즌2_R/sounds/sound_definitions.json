@@ -1,0 +1,41 @@
+{
+	"pa.bgm.shaded_heart": {
+		"category": "music",
+		"sounds": [
+			{
+				"name": "sounds/custom/shaded_heart",
+				"stream": true,
+				"is3D": false
+			}
+		]
+	},
+	"notification": {
+		"category": "ui",
+		"sounds": [
+			{
+				"name": "sounds/custom/notification"
+			}
+		]
+	},
+
+	"meditation.bell": {
+		"category": "ui",
+		"sounds": [
+			{
+				"name": "sounds/custom/meditation_bell",
+				"is3D": false
+			}
+		]
+	},
+
+	"negative.notification": {
+		"category": "ui",
+		"sounds": [
+			{
+				"name": "sounds/custom/negative.notification"
+			}
+		]
+	}
+
+}
+

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:mine_ticket",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": false
+      }
+    },
+    "components": {
+      "minecraft:hand_equipped": false,
+      "minecraft:max_stack_size": 50,
+      "minecraft:glint": false,
+      "minecraft:allow_off_hand": false,
+      "minecraft:interact_button": "5분 적립",
+      "minecraft:icon": "pa:mine_ticket",
+      "minecraft:display_name": {
+        "value": "§b광산 티켓 (5분)\n§7사용 시 광산 시간이 5분 적립됩니다."
+      }
+    }
+  }
+}

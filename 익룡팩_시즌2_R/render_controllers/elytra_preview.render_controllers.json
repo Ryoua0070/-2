@@ -1,0 +1,96 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.pa.elytra_preview": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.elytra_skin_01",
+            "Texture.elytra_skin_02",
+            "Texture.elytra_skin_03",
+            "Texture.elytra_skin_04",
+            "Texture.elytra_skin_05",
+            "Texture.elytra_skin_06",
+            "Texture.elytra_skin_07"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.golden_clock"
+        }
+      ],
+      "textures": [
+        "Array.skins[query.property('estex:elytra_skin_index')]"
+      ]
+    },
+    "controller.render.pa.elytra_preview_clock": {
+      "geometry": "Geometry.golden_clock",
+      "materials": [
+        {
+          "*": "Material.golden_clock"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_08"
+      ]
+    },
+    "controller.render.pa.elytra_preview_cape": {
+      "geometry": "Geometry.midnight_silver",
+      "materials": [
+        {
+          "*": "Material.golden_clock"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_09"
+      ]
+    },
+    "controller.render.pa.elytra_preview_opal": {
+      "geometry": "Geometry.opal_angel",
+      "materials": [
+        {
+          "*": "Material.opal_angel"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_10"
+      ]
+    },
+    "controller.render.pa.elytra_preview_crescent_moon": {
+      "geometry": "Geometry.crescent_moon",
+      "materials": [
+        {
+          "*": "Material.crescent_moon"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_11"
+      ]
+    },
+    "controller.render.pa.elytra_preview_void_dragon": {
+      "geometry": "Geometry.void_dragon",
+      "materials": [
+        {
+          "*": "Material.void_dragon"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_12"
+      ]
+    },
+    "controller.render.pa.elytra_preview_stand": {
+      "geometry": "Geometry.stand",
+      "materials": [
+        {
+          "*": "Material.stand"
+        }
+      ],
+      "textures": [
+        "Texture.stand"
+      ]
+    }
+  }
+}

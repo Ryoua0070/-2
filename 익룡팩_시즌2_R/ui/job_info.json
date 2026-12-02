@@ -1,0 +1,1036 @@
+{
+  "namespace": "548zh3namespace",
+  "custom_button": {
+    "$default_button_background_texture|default": "textures/ui/glass_pane",
+    "$hover_button_background_texture|default": "textures/ui/glass_pane_hover",
+    "$pressed_button_background_texture|default": "textures/ui/button_black_hover",
+    "$button_size|default": [
+      64,
+      64
+    ],
+    "$button_offset|default": [
+      0,
+      0
+    ],
+    "$icon_size|default": [
+      45,
+      45
+    ],
+    "$icon_offset|default": [
+      0,
+      -5
+    ],
+    "$text_offset|default": [
+      0,
+      -8
+    ],
+    "$font_size|default": 1,
+    "$font_type|default": "MinecraftRegular",
+    "$shadow|default": false,
+    "$text_alignment|default": "left",
+    "$show_hover_text|default": true,
+    "$pressed_button_name|default": "button.form_button_click",
+    "$enabled|default": false,
+    "type": "panel",
+    "size": "$button_size",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "panel_name": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "offset": "$button_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "image",
+              "resolve_sibling_scope": true,
+              "source_property_name": "(not (#texture = ''))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "image": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "type": "image",
+                "layer": 200,
+                "size": "$icon_size",
+                "offset": "$icon_offset",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "text": {
+                "anchor_from": "left",
+                "anchor_to": "left",
+                "type": "label",
+                "text": "#form_button_text",
+                "font_type": "$font_type",
+                "font_scale_factor": "$font_size",
+                "layer": 5,
+                "text_alignment": "$text_alignment",
+                "shadow": "$shadow",
+                "size": [
+                  "100%",
+                  "default"
+                ],
+                "offset": [
+                  0,
+                  0
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "form_button": {
+          "type": "button",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "offset": "$button_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "enabled": "$enabled",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "$pressed_button_name",
+              "mapping_type": "pressed"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "layer": 1,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "$default_button_background_texture"
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "layer": 2,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "$hover_button_background_texture"
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "layer": 3,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "$pressed_button_background_texture"
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always_when_visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = '') )",
+        "target_property_name": "#visible",
+        "binding_condition": "always_when_visible"
+      }
+    ]
+  },
+  "custom_button_wrap": {
+    "$default_button_background_texture|default": "textures/ui/glass_pane",
+    "$hover_button_background_texture|default": "textures/ui/glass_pane_hover",
+    "$pressed_button_background_texture|default": "textures/ui/button_black_hover",
+    "$button_size|default": [
+      64,
+      "100%c"
+    ],
+    "$icon_size|default": [
+      45,
+      45
+    ],
+    "$icon_offset|default": [
+      0,
+      -5
+    ],
+    "$text_offset|default": [
+      0,
+      -8
+    ],
+    "$text_size|default": [
+      175,
+      "default"
+    ],
+    "$font_size|default": 1,
+    "$font_type|default": "MinecraftRegular",
+    "$shadow|default": false,
+    "$text_alignment|default": "left",
+    "$show_hover_text|default": true,
+    "$pressed_button_name|default": "button.form_button_click",
+    "$enabled|default": false,
+    "$nineslice_size|default": 8,
+    "type": "panel",
+    "size": "$button_size",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "panel_name": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "image",
+              "resolve_sibling_scope": true,
+              "source_property_name": "(not (#texture = ''))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "image": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "type": "image",
+                "layer": 200,
+                "size": "$icon_size",
+                "offset": "$icon_offset",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "text": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "type": "label",
+                "text": "#form_button_text",
+                "font_type": "$font_type",
+                "font_scale_factor": "$font_size",
+                "layer": 5,
+                "text_alignment": "$text_alignment",
+                "shadow": "$shadow",
+                "offset": "$text_offset",
+                "size": "$text_size",
+                "$button_width": 253.08,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "form_button": {
+          "type": "button",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "enabled": "$enabled",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "$pressed_button_name",
+              "mapping_type": "pressed"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "layer": 1,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "$default_button_background_texture",
+                "nineslice_size": "$nineslice_size"
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "layer": 2,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "$hover_button_background_texture",
+                "nineslice_size": "$nineslice_size"
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "layer": 3,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "$pressed_button_background_texture",
+                "nineslice_size": "$nineslice_size"
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always_when_visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = '') )",
+        "target_property_name": "#visible",
+        "binding_condition": "always_when_visible"
+      }
+    ]
+  },
+  "zqziq8em-skip": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "oizson6b-stack": {
+          "type": "stack_panel",
+          "collection_name": "form_buttons",
+          "orientation": "vertical",
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "offset": [
+            "7.48223%",
+            "4.86345%x"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [],
+          "controls": [
+            {
+              "oizson6b-button-1@548zh3namespace.custom_button_wrap": {
+                "$default_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$hover_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$pressed_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$button_size": [
+                  "84.82529%",
+                  "19.8467%x"
+                ],
+                "layer": 6,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  "6.61557%",
+                  "13.33333%"
+                ],
+                "$icon_size": [
+                  "18.57651%",
+                  "65.6%"
+                ],
+                "$font_size": 1,
+                "$text_offset": [
+                  "28.22641%",
+                  "24.44444%"
+                ],
+                "$text_size": [
+                  "77.18159%",
+                  "default"
+                ],
+                "$font_type": "MinecraftRegular",
+                "$shadow": false,
+                "$text_alignment": "left",
+                "$show_hover_text": false,
+                "collection_index": 0,
+                "bindings": []
+              }
+            },
+            {
+              "oizson6b-button-2@548zh3namespace.custom_button_wrap": {
+                "$default_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$hover_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$pressed_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$button_size": [
+                  "84.82529%",
+                  "19.8467%x"
+                ],
+                "layer": 6,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  "6.61557%",
+                  "13.33333%"
+                ],
+                "$icon_size": [
+                  "18.57651%",
+                  "65.6%"
+                ],
+                "$font_size": 1,
+                "$text_offset": [
+                  "28.22641%",
+                  "24.44444%"
+                ],
+                "$text_size": [
+                  "77.18159%",
+                  "default"
+                ],
+                "$font_type": "MinecraftRegular",
+                "$shadow": false,
+                "$text_alignment": "left",
+                "$show_hover_text": false,
+                "collection_index": 1,
+                "bindings": []
+              }
+            },
+            {
+              "oizson6b-button-3@548zh3namespace.custom_button_wrap": {
+                "$default_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$hover_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$pressed_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$button_size": [
+                  "84.82529%",
+                  "21.16981%x"
+                ],
+                "layer": 6,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  "6.61557%",
+                  "12.5%"
+                ],
+                "$icon_size": [
+                  "18.57651%",
+                  "61.5%"
+                ],
+                "$font_size": 1,
+                "$text_offset": [
+                  "28.22641%",
+                  "22.91667%"
+                ],
+                "$text_size": [
+                  "77.18159%",
+                  "default"
+                ],
+                "$font_type": "MinecraftRegular",
+                "$shadow": false,
+                "$text_alignment": "left",
+                "$show_hover_text": false,
+                "collection_index": 2,
+                "bindings": []
+              }
+            },
+            {
+              "oizson6b-button-4@548zh3namespace.custom_button_wrap": {
+                "$default_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$hover_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$pressed_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$button_size": [
+                  "84.82529%",
+                  "24.25707%x"
+                ],
+                "layer": 6,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  "6.61557%",
+                  "10.90909%"
+                ],
+                "$icon_size": [
+                  "18.57651%",
+                  "53.67273%"
+                ],
+                "$font_size": 1,
+                "$text_offset": [
+                  "28.22641%",
+                  "20%"
+                ],
+                "$text_size": [
+                  "77.18159%",
+                  "default"
+                ],
+                "$font_type": "MinecraftRegular",
+                "$shadow": false,
+                "$text_alignment": "left",
+                "$show_hover_text": false,
+                "collection_index": 3,
+                "bindings": []
+              }
+            },
+            {
+              "oizson6b-button-5@548zh3namespace.custom_button_wrap": {
+                "$default_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$hover_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$pressed_button_background_texture": "textures/assets/job_info/levelinfo",
+                "$button_size": [
+                  "84.82529%",
+                  "37.4882%x"
+                ],
+                "layer": 6,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  "6.61557%",
+                  "7.05882%"
+                ],
+                "$icon_size": [
+                  "18.57651%",
+                  "34.72941%"
+                ],
+                "$font_size": 1,
+                "$text_offset": [
+                  "28.22641%",
+                  "12.94118%"
+                ],
+                "$text_size": [
+                  "77.18159%",
+                  "default"
+                ],
+                "$font_type": "MinecraftRegular",
+                "$shadow": false,
+                "$text_alignment": "left",
+                "$show_hover_text": false,
+                "collection_index": 4,
+                "bindings": []
+              }
+            },
+            {
+              "oizson6b-button-6@548zh3namespace.custom_button_wrap": {
+                "$default_button_background_texture": "textures/assets/transparent_button",
+                "$hover_button_background_texture": "textures/assets/transparent_button",
+                "$pressed_button_background_texture": "textures/assets/transparent_button",
+                "$button_size": [
+                  "84.82529%",
+                  "13.23113%x"
+                ],
+                "layer": 6,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  "6.61557%",
+                  "20%"
+                ],
+                "$icon_size": [
+                  "18.57651%",
+                  "98.4%"
+                ],
+                "$font_size": 1,
+                "$text_offset": [
+                  "28.22641%",
+                  "36.66667%"
+                ],
+                "$text_size": [
+                  "77.18159%",
+                  "default"
+                ],
+                "$font_type": "MinecraftRegular",
+                "$shadow": false,
+                "$text_alignment": "left",
+                "$show_hover_text": false,
+                "collection_index": 5,
+                "bindings": []
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "548zh3namespace": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      "177.50222%y",
+      "92.93598%"
+    ],
+    "layer": 0,
+    "type": "panel",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [],
+    "controls": [
+      {
+        "0ejp7i6a-panel": {
+          "offset": [
+            "0.1863%",
+            "-0.39268%"
+          ],
+          "size": [
+            "99.76047%",
+            "101.02155%"
+          ],
+          "layer": 2,
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [],
+          "controls": [
+            {
+              "o9jmhpjt-image": {
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  "99.97332%",
+                  "99.95324%"
+                ],
+                "layer": 4,
+                "type": "image",
+                "texture": "textures/assets/job_info/mainpanel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [],
+                "controls": []
+              }
+            },
+            {
+              "h1plubnj-image": {
+                "offset": [
+                  "2.38095%",
+                  "4.05658%"
+                ],
+                "size": [
+                  "34.81393%",
+                  "91.65303%"
+                ],
+                "layer": 4,
+                "type": "image",
+                "texture": "textures/assets/job_info/leftpanel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [],
+                "controls": []
+              }
+            },
+            {
+              "cjgt442y-image": {
+                "offset": [
+                  "38.79552%",
+                  "4.29039%"
+                ],
+                "size": [
+                  "58.69014%",
+                  "90.9516%"
+                ],
+                "layer": 4,
+                "type": "image",
+                "texture": "textures/assets/job_info/rightpanel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [],
+                "controls": []
+              }
+            },
+            {
+              "jfvn7f9y_qtzrnwtb-buttons-collection": {
+                "type": "collection_panel",
+                "collection_name": "form_buttons",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [],
+                "controls": [
+                  {
+                    "jfvn7f9y-button@548zh3namespace.custom_button": {
+                      "$default_button_background_texture": "textures/assets/job_info/title",
+                      "$hover_button_background_texture": "textures/assets/job_info/title",
+                      "$pressed_button_background_texture": "textures/assets/job_info/title",
+                      "$button_offset": [
+                        "87.83464%",
+                        "78.66273%"
+                      ],
+                      "$button_size": [
+                        "49.48646%",
+                        "13.21019%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "$icon_offset": [
+                        "0.74873%",
+                        "4.91642%"
+                      ],
+                      "$icon_size": [
+                        "16.84636%",
+                        "110.61947%"
+                      ],
+                      "$font_size": 2,
+                      "$text_offset": [
+                        "44.92363%",
+                        "49.16421%"
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "center",
+                      "$show_hover_text": false,
+                      "collection_index": 6,
+                      "bindings": []
+                    }
+                  },
+                  {
+                    "qtzrnwtb-button@548zh3namespace.custom_button": {
+                      "$default_button_background_texture": "textures/assets/job_info/exp_panel",
+                      "$hover_button_background_texture": "textures/assets/job_info/exp_panel",
+                      "$pressed_button_background_texture": "textures/assets/job_info/exp_panel",
+                      "$button_offset": [
+                        "87.57739%",
+                        "129.0566%"
+                      ],
+                      "$button_size": [
+                        "49.55315%",
+                        "18.58779%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "$icon_offset": [
+                        "0.74772%",
+                        "3.49406%"
+                      ],
+                      "$icon_size": [
+                        "16.82369%",
+                        "78.61635%"
+                      ],
+                      "$font_size": 1.2,
+                      "$text_offset": [
+                        "6.7721%",
+                        "12.45283%"
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "center",
+                      "$show_hover_text": false,
+                      "collection_index": 7,
+                      "bindings": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "1x1dv60p-label": {
+                "offset": [
+                  "63.07189%",
+                  "44.47951%"
+                ],
+                "layer": 5,
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "text": "§8레벨별 능력",
+                "font_scale_factor": 1.152,
+                "text_alignment": "left",
+                "font_type": "MinecraftRegular",
+                "shadow": false,
+                "bindings": []
+              }
+            },
+            {
+              "wqho5idg-image-fixed": {
+                "offset": [
+                  "43.43182%",
+                  "48.71015%"
+                ],
+                "size": [
+                  "49.51981%",
+                  "42.86322%"
+                ],
+                "layer": 6,
+                "type": "image",
+                "texture": "textures/assets/job_info/rightpanel(2)",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [],
+                "controls": []
+              }
+            },
+            {
+              "w2d91lhs-scrolling_panel": {
+                "type": "stack_panel",
+                "size": [
+                  "49.51981%",
+                  "42.86322%"
+                ],
+                "orientation": "vertical",
+                "layer": 4,
+                "anchor_to": "top_left",
+                "anchor_from": "top_left",
+                "controls": [
+                  {
+                    "s0pl090l-sc_linker_panel@common.scrolling_panel": {
+                      "anchor_to": "top_left",
+                      "anchor_from": "top_left",
+                      "$show_background": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_content": "548zh3namespace.zqziq8em-skip",
+                      "$scroll_size": [
+                        "1.3468%",
+                        "136.36909%"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "79.54864%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        "87.70595%",
+                        "121.21697%"
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        "0.74822%",
+                        0
+                      ],
+                      "bindings": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "tni0qknh-buttons-collection": {
+                "type": "collection_panel",
+                "collection_name": "form_buttons",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [],
+                "controls": [
+                  {
+                    "tni0qknh-button@548zh3namespace.custom_button": {
+                      "$default_button_background_texture": "textures/assets/job_info/x.png",
+                      "$hover_button_background_texture": "textures/assets/job_info/x.png",
+                      "$pressed_button_background_texture": "textures/assets/job_info/x.png",
+                      "$button_offset": [
+                        "2446.08621%",
+                        "38.85052%"
+                      ],
+                      "$button_size": [
+                        "3.86821%",
+                        "6.78045%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "$icon_offset": [
+                        "9.57854%",
+                        "9.57854%"
+                      ],
+                      "$icon_size": [
+                        "215.51724%",
+                        "215.51724%"
+                      ],
+                      "$font_size": 0.576,
+                      "$text_offset": [
+                        "9.1954%",
+                        "25.09573%"
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "left",
+                      "$show_hover_text": false,
+                      "$pressed_button_name": "button.menu_exit",
+                      "$enabled": true,
+                      "collection_index": 99,
+                      "bindings": []
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "2n5xaoav-buttons-collection": {
+          "type": "collection_panel",
+          "collection_name": "form_buttons",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [],
+          "controls": [
+            {
+              "2n5xaoav-button@548zh3namespace.custom_button": {
+                "$default_button_background_texture": "textures/assets/placeholder",
+                "$hover_button_background_texture": "textures/assets/placeholder",
+                "$pressed_button_background_texture": "textures/assets/placeholder",
+                "$button_offset": [
+                  "15.71064%",
+                  "8.85922%"
+                ],
+                "$button_size": [
+                  "30.27279%",
+                  "85.14909%"
+                ],
+                "layer": 7,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  "1.221%",
+                  "0.77053%"
+                ],
+                "$icon_size": [
+                  "100%",
+                  "100%"
+                ],
+                "$font_size": 0.576,
+                "$text_offset": [
+                  "45.04022%",
+                  "90.97396%"
+                ],
+                "$font_type": "MinecraftRegular",
+                "$shadow": false,
+                "$text_alignment": "left",
+                "$show_hover_text": false,
+                "collection_index": 8,
+                "bindings": []
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "config": {
+    "magicNumbers": {
+      "scrolling_panel_offsets": {
+        "scrolling_pane_right_offset": 2
+      },
+      "textEditor": {
+        "indentation": 4
+      },
+      "explorer": {
+        "folderIndentation": 10,
+        "nonFolderIndentation": 35,
+        "overallOffset": 15
+      },
+      "resizeHandleSize": 15,
+      "fontScalar": 1.6,
+      "fontOffsetX": 6,
+      "fontOffsetY": 6,
+      "UI_SCALAR": 0.36,
+      "buttonImageOffsetX": 2,
+      "buttonImageOffsetY": 2
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pa:elytra_preview",
+      "materials": {
+        "default": "elytra",
+        "enchanted": "elytra_glint",
+        "golden_clock": "entity_alphatest",
+        "golden_clock_enchanted": "entity_alphatest_glint",
+        "stand": "entity_alphatest",
+        "opal_angel": "entity_alphatest",
+        "opal_angel_enchanted": "entity_alphatest_glint",
+        "crescent_moon": "entity_alphatest",
+        "crescent_moon_enchanted": "entity_alphatest_glint",
+        "void_dragon": "entity_alphatest",
+        "void_dragon_enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/models/armor/elytra",
+        "enchanted": "textures/misc/enchanted_actor_glint",
+        "elytra_skin_01": "textures/models/armor/estex_elytra_skins/skin_01.png",
+        "elytra_skin_02": "textures/models/armor/estex_elytra_skins/skin_02.png",
+        "elytra_skin_03": "textures/models/armor/estex_elytra_skins/skin_03.png",
+        "elytra_skin_04": "textures/models/armor/estex_elytra_skins/skin_04.png",
+        "elytra_skin_05": "textures/models/armor/estex_elytra_skins/skin_05.png",
+        "elytra_skin_06": "textures/models/armor/estex_elytra_skins/skin_06.png",
+        "elytra_skin_07": "textures/models/armor/estex_elytra_skins/skin_07.png",
+        "elytra_skin_08": "textures/models/armor/estex_elytra_skins/skin_08.png",
+        "stand": "textures/entity/pa_preview_armor_stand",
+        "elytra_skin_09": "textures/models/armor/estex_elytra_skins/skin_09",
+        "elytra_skin_10": "textures/models/armor/estex_elytra_skins/skin_10",
+        "elytra_skin_11": "textures/models/armor/estex_elytra_skins/skin_11",
+        "elytra_skin_12": "textures/models/armor/estex_elytra_skins/skin_12"
+      },
+      "geometry": {
+        "default": "geometry.pa.elytra_preview.wings",
+        "golden_clock": "geometry.lost_explorer.clock",
+        "stand": "geometry.pa.elytra_preview.stand",
+        "midnight_silver": "geometry.pa.elytra_preview.cape",
+        "opal_angel": "geometry.pa.elytra_preview.opal_angel",
+        "crescent_moon": "geometry.pa.crescent_moon_elytra",
+        "void_dragon": "geometry.pa.void_dragon_elytra"
+      },
+      "animations": {
+        "default_controller": "controller.animation.elytra.default",
+        "default": "animation.elytra.default",
+        "gliding": "animation.elytra.gliding",
+        "sneaking": "animation.elytra.sneaking",
+        "sleeping": "animation.elytra.sleeping",
+        "swimming": "animation.elytra.swimming",
+        "golden_clock_tick": "animation.lost_explorer.clock.tick",
+        "golden_clock_preview_rotate": "animation.pa.elytra_preview.golden_clock_rotate",
+        "rotate": "animation.pa.elytra_preview.rotate",
+        "midnight_silver_idle": "animation.midnight_silver.cape.idle",
+        "opal_runtime": "animation.opal_angel.wings.runtime",
+        "opal_controller": "controller.animation.opal_angel.wings",
+        "crescent_moon_idle": "animation.pa.crescent_moon.idle",
+        "void_dragon_idle": "animation.pa.void_dragon.idle"
+      },
+      "scripts": {
+        "animate": [
+          "rotate",
+          {
+            "golden_clock_tick": "query.property('estex:elytra_skin_index') == 8"
+          },
+          {
+            "golden_clock_preview_rotate": "query.property('estex:elytra_skin_index') == 8 || query.property('estex:elytra_skin_index') == 11 || query.property('estex:elytra_skin_index') == 12"
+          },
+          {
+            "midnight_silver_idle": "query.property('estex:elytra_skin_index') == 9"
+          },
+          {
+            "opal_controller": "query.property('estex:elytra_skin_index') == 10"
+          },
+          {
+            "crescent_moon_idle": "query.property('estex:elytra_skin_index') == 11"
+          },
+          {
+            "void_dragon_idle": "query.property('estex:elytra_skin_index') == 12"
+          }
+        ],
+        "scale": "query.property('pa:preview_visible') ? 1.0 : 0.0",
+        "pre_animation": [
+          "variable.opal_blend = math.clamp((variable.opal_blend ?? 0.0) + (query.is_gliding ? 1.0 : -1.0) * query.delta_time / 0.5, 0.0, 1.0);",
+          "variable.opal_ease = variable.opal_blend * variable.opal_blend * (3.0 - 2.0 * variable.opal_blend);",
+          "variable.opal_phase = math.mod((variable.opal_phase ?? 0.0) + query.delta_time * (216.0 + 540.0 * variable.opal_ease), 360.0);"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.pa.elytra_preview": "query.property('pa:preview_visible') && query.property('estex:elytra_skin_index') < 8"
+        },
+        {
+          "controller.render.pa.elytra_preview_clock": "query.property('pa:preview_visible') && query.property('estex:elytra_skin_index') == 8"
+        },
+        {
+          "controller.render.pa.elytra_preview_cape": "query.property('pa:preview_visible') && query.property('estex:elytra_skin_index') == 9"
+        },
+        {
+          "controller.render.pa.elytra_preview_opal": "query.property('pa:preview_visible') && query.property('estex:elytra_skin_index') == 10"
+        },
+        {
+          "controller.render.pa.elytra_preview_crescent_moon": "query.property('pa:preview_visible') && query.property('estex:elytra_skin_index') == 11"
+        },
+        {
+          "controller.render.pa.elytra_preview_void_dragon": "query.property('pa:preview_visible') && query.property('estex:elytra_skin_index') == 12"
+        },
+        {
+          "controller.render.pa.elytra_preview_stand": "query.property('pa:preview_visible')"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:potion_leaping_3",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.potion"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pa:potion_leaping_3",
+      "minecraft:display_name": {
+        "value": "§a강화된 도약의 물약\n§9점프 강화 III (1:15)"
+      },
+      "minecraft:glint": true,
+      "minecraft:max_stack_size": 1,
+      "minecraft:use_animation": "drink",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:food": {
+        "nutrition": 0,
+        "saturation_modifier": 0,
+        "can_always_eat": true,
+        "using_converts_to": "minecraft:glass_bottle"
+      }
+    }
+  }
+}

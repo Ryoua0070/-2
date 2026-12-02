@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pa:mine_ore_marker",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/armor_stand" },
+      "geometry": { "default": "geometry.armor_stand" },
+      "scripts": { "scale": "0.0" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

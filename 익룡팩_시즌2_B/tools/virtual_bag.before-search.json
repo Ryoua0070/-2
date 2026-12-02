@@ -1,0 +1,251 @@
+{
+  "namespace": "virtual_bag",
+  "slot@common.container_item": {
+    "size": [
+      18,
+      18
+    ],
+    "$cell_image_size": [
+      18,
+      18
+    ],
+    "$item_renderer_panel_size": [
+      18,
+      18
+    ],
+    "$item_renderer_size": [
+      16,
+      16
+    ],
+    "variables": [
+      {
+        "requires": "$pocket_screen",
+        "$button_ref": "common.pocket_ui_container_slot"
+      }
+    ]
+  },
+  "bag_grid": {
+    "type": "grid",
+    "size": [
+      162,
+      216
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "grid_dimensions": [
+      9,
+      12
+    ],
+    "maximum_grid_items": 108,
+    "grid_item_template": "virtual_bag.slot",
+    "collection_name": "container_items",
+    "$item_collection_name": "container_items"
+  },
+  "player_grid": {
+    "type": "grid",
+    "size": [
+      162,
+      54
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "grid_dimensions": [
+      9,
+      3
+    ],
+    "maximum_grid_items": 27,
+    "grid_item_template": "virtual_bag.slot",
+    "collection_name": "inventory_items",
+    "$item_collection_name": "inventory_items"
+  },
+  "hotbar_grid": {
+    "type": "grid",
+    "size": [
+      162,
+      18
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "grid_dimensions": [
+      9,
+      1
+    ],
+    "maximum_grid_items": 9,
+    "grid_item_template": "virtual_bag.slot",
+    "collection_name": "hotbar_items",
+    "$item_collection_name": "hotbar_items"
+  },
+  "body": {
+    "type": "panel",
+    "size": [
+      184,
+      220
+    ],
+    "layer": 5,
+    "controls": [
+      {
+        "background@common.common_panel": {}
+      },
+      {
+        "title": {
+          "type": "label",
+          "text": "가상 가방 · 108칸",
+          "localize": false,
+          "color": "$title_text_color",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            7,
+            7
+          ],
+          "size": [
+            150,
+            10
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "bag_scroll@common.scrolling_panel": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            7,
+            20
+          ],
+          "size": [
+            170,
+            108
+          ],
+          "layer": 2,
+          "$scrolling_content": "virtual_bag.bag_grid",
+          "$scrolling_pane_size": [
+            170,
+            108
+          ],
+          "$scrolling_pane_size_touch": [
+            170,
+            108
+          ],
+          "$view_port_size": [
+            162,
+            108
+          ],
+          "$view_port_size_touch": [
+            162,
+            108
+          ],
+          "$scroll_bar_contained": false,
+          "$scroll_bar_contained_touch": false,
+          "$scroll_size": [
+            4,
+            108
+          ],
+          "$scroll_size_touch": [
+            4,
+            108
+          ],
+          "$scroll_bar_left_padding_size": [
+            2,
+            0
+          ],
+          "$scroll_bar_right_padding_size": [
+            2,
+            0
+          ],
+          "$scroll_bar_left_padding_size_touch": [
+            2,
+            0
+          ],
+          "$scroll_bar_right_padding_size_touch": [
+            2,
+            0
+          ],
+          "$scroll_box_visible": true,
+          "$scroll_box_visible_touch": true,
+          "$allow_scrolling_even_when_content_fits": false,
+          "$show_background": false
+        }
+      },
+      {
+        "inventory_label": {
+          "type": "label",
+          "text": "container.inventory",
+          "color": "$title_text_color",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            7,
+            130
+          ],
+          "size": [
+            162,
+            10
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "player@virtual_bag.player_grid": {
+          "offset": [
+            7,
+            140
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "hotbar@virtual_bag.hotbar_grid": {
+          "offset": [
+            7,
+            198
+          ],
+          "layer": 2
+        }
+      }
+    ]
+  },
+  "panel": {
+    "type": "panel",
+    "controls": [
+      {
+        "container_gamepad_helpers@common.container_gamepad_helpers": {}
+      },
+      {
+        "selected_item_details_factory@common.selected_item_details_factory": {}
+      },
+      {
+        "item_lock_notification_factory@common.item_lock_notification_factory": {}
+      },
+      {
+        "root_panel@virtual_bag.root": {}
+      }
+    ]
+  },
+  "root@common.root_panel": {
+    "size": [
+      184,
+      220
+    ],
+    "layer": 1,
+    "controls": [
+      {
+        "body@virtual_bag.body": {}
+      },
+      {
+        "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+      },
+      {
+        "flying_item_renderer@common.flying_item_renderer": {
+          "layer": 15
+        }
+      },
+      {
+        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+      },
+      {
+        "gamepad_cursor@common.gamepad_cursor_button": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:dragon_iron_axe"
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.iron_axe.name"
+      },
+      "minecraft:icon": "pa_dragon_iron_axe",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 5,
+      "minecraft:durability": {
+        "max_durability": 250,
+        "damage_chance": {
+          "min": 100,
+          "max": 100
+        }
+      },
+      "minecraft:enchantable": {
+        "slot": "axe",
+        "value": 14
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_axe",
+          "minecraft:iron_tier"
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": {
+              "tags": "q.any_tag('wood', 'log', 'pumpkin', 'minecraft:is_axe_item_destructible')"
+            },
+            "speed": 6
+          }
+        ]
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          },
+          {
+            "items": [
+              "pa:dragon_iron_axe",
+              "minecraft:iron_axe"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + query.max_durability * 0.12"
+          }
+        ]
+      }
+    }
+  }
+}

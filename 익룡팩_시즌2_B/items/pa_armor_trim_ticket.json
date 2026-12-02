@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:armor_trim_ticket",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pa:armor_trim_ticket",
+      "minecraft:display_name": {
+        "value": "갑옷 장식 변경권"
+      },
+      "minecraft:max_stack_size": 50
+    }
+  }
+}

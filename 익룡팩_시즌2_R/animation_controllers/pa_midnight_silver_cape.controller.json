@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.midnight_silver.cape": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "midnight_silver_idle"
+          ],
+          "transitions": [
+            {
+              "gliding": "query.is_gliding"
+            },
+            {
+              "running": "query.is_sprinting"
+            },
+            {
+              "walking": "query.modified_move_speed > 0.03"
+            }
+          ],
+          "blend_transition": 0.45
+        },
+        "gliding": {
+          "animations": [
+            "midnight_silver_gliding"
+          ],
+          "transitions": [
+            {
+              "running": "!query.is_gliding && query.is_sprinting"
+            },
+            {
+              "walking": "!query.is_gliding && query.modified_move_speed > 0.03"
+            },
+            {
+              "idle": "!query.is_gliding"
+            }
+          ],
+          "blend_transition": 0.45
+        },
+        "running": {
+          "animations": [
+            "midnight_silver_running"
+          ],
+          "transitions": [
+            {
+              "gliding": "query.is_gliding"
+            },
+            {
+              "walking": "!query.is_sprinting && query.modified_move_speed > 0.03"
+            },
+            {
+              "idle": "!query.is_sprinting"
+            }
+          ],
+          "blend_transition": 0.45
+        },
+        "walking": {
+          "animations": [
+            "midnight_silver_walking"
+          ],
+          "transitions": [
+            {
+              "gliding": "query.is_gliding"
+            },
+            {
+              "running": "query.is_sprinting"
+            },
+            {
+              "idle": "query.modified_move_speed < 0.01"
+            }
+          ],
+          "blend_transition": 0.45
+        }
+      }
+    }
+  }
+}

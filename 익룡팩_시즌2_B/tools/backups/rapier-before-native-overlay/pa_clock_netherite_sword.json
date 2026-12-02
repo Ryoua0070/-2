@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pa:golden_clock_netherite_sword",
+      "item": {
+        "minecraft:netherite_sword": "1.0"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/items/netherite_sword",
+        "rapier": "textures/models/pa_golden_clock_rapier",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.pa.clock_sword_default",
+        "rapier": "geometry.pa.golden_clock_rapier"
+      },
+      "animations": {
+        "first": "animation.pa.golden_clock_rapier.first",
+        "third": "animation.pa.golden_clock_rapier.third",
+        "default_first": "animation.pa.clock_sword_default.first",
+        "default_third": "animation.pa.clock_sword_default.third"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first": "context.is_first_person && (query.has_property('pa:golden_rapier_active') ? query.property('pa:golden_rapier_active') : 0)"
+          },
+          {
+            "third": "!context.is_first_person && (query.has_property('pa:golden_rapier_active') ? query.property('pa:golden_rapier_active') : 0)"
+          },
+          {
+            "default_first": "context.is_first_person && !(query.has_property('pa:golden_rapier_active') ? query.property('pa:golden_rapier_active') : 0)"
+          },
+          {
+            "default_third": "!context.is_first_person && !(query.has_property('pa:golden_rapier_active') ? query.property('pa:golden_rapier_active') : 0)"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pa.golden_clock_rapier"
+      ]
+    }
+  }
+}

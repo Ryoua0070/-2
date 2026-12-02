@@ -1,0 +1,3734 @@
+{
+  "namespace": "g60ekmnamespace",
+  "custom_button": {
+    "$default_button_background_texture|default": "textures/ui/glass_pane",
+    "$hover_button_background_texture|default": "textures/ui/glass_pane_hover",
+    "$pressed_button_background_texture|default": "textures/ui/button_black_hover",
+    "$button_size|default": [
+      64,
+      64
+    ],
+    "$button_offset|default": [
+      0,
+      0
+    ],
+    "$icon_size|default": [
+      45,
+      45
+    ],
+    "$icon_offset|default": [
+      0,
+      -5
+    ],
+    "$text_offset_y|default": -20,
+    "$font_size|default": 1,
+    "$font_type|default": "MinecraftRegular",
+    "$shadow|default": false,
+    "$text_alignment|default": "center",
+    "$show_hover_text|default": true,
+    "type": "panel",
+    "size": "$button_size",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "panel_name": {
+          "type": "panel",
+          "size": "$button_size",
+          "offset": "$button_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "image",
+              "resolve_sibling_scope": true,
+              "source_property_name": "(not (#texture = ''))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "image": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "type": "image",
+                "layer": 200,
+                "size": "$icon_size",
+                "offset": "$icon_offset",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "shop_name_viewport": {
+                "type": "panel",
+                "size": [
+                  54,
+                  9
+                ],
+                "offset": [
+                  0,
+                  46
+                ],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "clips_children": true,
+                "allow_clipping": true,
+                "controls": [
+                  {
+                    "static_name@g60ekmnamespace.shop_marquee_label": {
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((#shop_selector - '§r§o§r§l§r') = #shop_selector)",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_0@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_0_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§a§a§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_1@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_4_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§a§b§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_2@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_9_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§a§c§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_3@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_13_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§a§d§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_4@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_18_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§a§e§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_5@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_22_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§a§f§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_6@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_27_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§b§a§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_7@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_31_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§b§b§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_8@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_36_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§b§c§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_9@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_40_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§b§d§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_10@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_45_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§b§e§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_11@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_49_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§b§f§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_12@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_54_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§c§a§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_13@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_58_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§c§b§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_14@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_63_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§c§c§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_15@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_67_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§c§d§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_16@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_72_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§c§e§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_17@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_76_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§c§f§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_18@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_81_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§d§a§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_19@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_85_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§d§b§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_20@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_90_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§d§c§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_21@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_94_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§d§d§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_22@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_99_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§d§e§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_23@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_103_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§d§f§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_24@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_108_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§e§a§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_25@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_112_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§e§b§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_26@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_117_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§e§c§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_27@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_121_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§e§d§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_28@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_126_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§e§e§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_29@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_130_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§e§f§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_30@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_135_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§f§a§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_31@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_139_5_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§f§b§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_32@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_144_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§f§c§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_33@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_180_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§f§d§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_34@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_216_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§f§e§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_35@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_270_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§a§f§f§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_36@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_320_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§b§a§a§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_37@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_384_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§b§a§b§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_38@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_512_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§b§a§c§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_39@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_768_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§b§a§d§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name_40@g60ekmnamespace.shop_marquee_label": {
+                      "anims": [
+                        "@g60ekmnamespace.shop_name_scroll_1024_start"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_name_override": "#shop_selector",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#shop_selector - '§r§o§r§l§r§a§b§a§e§r') = #shop_selector))",
+                          "target_property_name": "#visible",
+                          "binding_condition": "once"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons",
+                          "binding_condition": "visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "shop_details_viewport": {
+                "type": "panel",
+                "size": [
+                  "88%",
+                  18
+                ],
+                "offset": [
+                  0,
+                  55
+                ],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "clips_children": true,
+                "allow_clipping": true,
+                "controls": [
+                  {
+                    "details@g60ekmnamespace.shop_marquee_label": {
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "text_alignment": "center",
+                      "offset": [
+                        0,
+                        -9
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "recipe_locked_button_overlay": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0.8,
+                "size": [
+                  "90.123%",
+                  "92.593%"
+                ],
+                "offset": [
+                  "4.938%",
+                  "3.704%"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "layer": 300,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§1') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            },
+            {
+              "recipe_locked_level_1": {
+                "type": "label",
+                "text": "§e[ 잠김 ]\n§fLv.1에 해금",
+                "font_type": "$font_type",
+                "font_scale_factor": 0.75,
+                "text_alignment": "center",
+                "shadow": true,
+                "size": [
+                  "90%",
+                  28
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 310,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§k§1') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            },
+            {
+              "recipe_locked_level_2": {
+                "type": "label",
+                "text": "§e[ 잠김 ]\n§fLv.2에 해금",
+                "font_type": "$font_type",
+                "font_scale_factor": 0.75,
+                "text_alignment": "center",
+                "shadow": true,
+                "size": [
+                  "90%",
+                  28
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 310,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§k§2') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            },
+            {
+              "recipe_locked_level_3": {
+                "type": "label",
+                "text": "§e[ 잠김 ]\n§fLv.3에 해금",
+                "font_type": "$font_type",
+                "font_scale_factor": 0.75,
+                "text_alignment": "center",
+                "shadow": true,
+                "size": [
+                  "90%",
+                  28
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 310,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§k§3') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            },
+            {
+              "recipe_locked_level_4": {
+                "type": "label",
+                "text": "§e[ 잠김 ]\n§fLv.4에 해금",
+                "font_type": "$font_type",
+                "font_scale_factor": 0.75,
+                "text_alignment": "center",
+                "shadow": true,
+                "size": [
+                  "90%",
+                  28
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 310,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§k§4') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            },
+            {
+              "recipe_locked_level_5": {
+                "type": "label",
+                "text": "§e[ 잠김 ]\n§fLv.5에 해금",
+                "font_type": "$font_type",
+                "font_scale_factor": 0.75,
+                "text_alignment": "center",
+                "shadow": true,
+                "size": [
+                  "90%",
+                  28
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 310,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§k§5') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            },
+            {
+              "locked_button_overlay": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0.7,
+                "size": "$button_size",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "layer": 300,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§0') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            },
+            {
+              "locked_button_text": {
+                "type": "label",
+                "text": "§e[ 잠김 ]\n§f채광 Lv.4 에 해금",
+                "font_type": "$font_type",
+                "font_scale_factor": 0.8,
+                "text_alignment": "center",
+                "shadow": true,
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 310,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§0') = #form_button_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "form_button@common_buttons.light_content_button": {
+          "$default_button_texture": "$default_button_background_texture",
+          "$hover_button_texture": "$hover_button_background_texture",
+          "$pressed_button_texture": "$pressed_button_background_texture",
+          "$default_state_border_visible": false,
+          "$hover_state_border_visible": false,
+          "$pressed_state_border_visible": false,
+          "$pressed_button_name": "button.form_button_click",
+          "offset": "$button_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": "$button_size",
+          "$button_text": "#null",
+          "$button_text_binding_type": "collection",
+          "$button_text_grid_collection_name": "form_buttons",
+          "$button_text_max_size": [
+            "100%",
+            20
+          ],
+          "variables": [
+            {
+              "requires": "($show_hover_text)",
+              "$button_content": "default_namespace.hover_text_panel"
+            }
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always_when_visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = '') )",
+        "target_property_name": "#visible",
+        "binding_condition": "always_when_visible"
+      }
+    ]
+  },
+  "static_icon_button": {
+    "$default_button_background_texture|default": "textures/ui/glass_pane",
+    "$hover_button_background_texture|default": "textures/ui/glass_pane_hover",
+    "$pressed_button_background_texture|default": "textures/ui/button_black_hover",
+    "$button_size|default": [
+      64,
+      64
+    ],
+    "$button_offset|default": [
+      0,
+      0
+    ],
+    "$icon_size|default": [
+      45,
+      45
+    ],
+    "$icon_offset|default": [
+      0,
+      -5
+    ],
+    "$icon_texture|default": "",
+    "$button_click_name|default": "button.form_button_click",
+    "type": "panel",
+    "size": "$button_size",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "panel_name": {
+          "type": "panel",
+          "size": "$button_size",
+          "offset": "$button_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "controls": [
+            {
+              "image": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "type": "image",
+                "layer": 200,
+                "size": "$icon_size",
+                "offset": "$icon_offset",
+                "texture": "$icon_texture"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "form_button@common_buttons.light_content_button": {
+          "$default_button_texture": "$default_button_background_texture",
+          "$hover_button_texture": "$hover_button_background_texture",
+          "$pressed_button_texture": "$pressed_button_background_texture",
+          "$default_state_border_visible": false,
+          "$hover_state_border_visible": false,
+          "$pressed_state_border_visible": false,
+          "$pressed_button_name": "$button_click_name",
+          "offset": "$button_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": "$button_size"
+        }
+      }
+    ]
+  },
+  "currency_display_title": {
+    "type": "panel",
+    "$button_offset|default": [
+      0,
+      0
+    ],
+    "$button_size|default": [
+      100.8,
+      24.48
+    ],
+    "$icon_texture|default": "",
+    "$icon_offset|default": [
+      8,
+      5
+    ],
+    "$icon_size|default": [
+      15,
+      15
+    ],
+    "$text_offset|default": [
+      -8,
+      7
+    ],
+    "$font_size|default": 1,
+    "$title_prefix|default": "shop:",
+    "size": "$button_size",
+    "offset": "$button_offset",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/assets/turquoise_default_button",
+          "size": "$button_size",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 0
+        }
+      },
+      {
+        "icon": {
+          "type": "image",
+          "texture": "$icon_texture",
+          "size": "$icon_size",
+          "offset": "$icon_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 5
+        }
+      },
+      {
+        "value_label": {
+          "type": "label",
+          "text": "#text",
+          "font_type": "MinecraftRegular",
+          "font_scale_factor": "$font_size",
+          "text_alignment": "right",
+          "shadow": false,
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": "$text_offset",
+          "layer": 10,
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text - $title_prefix)",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "currency_display": {
+    "type": "panel",
+    "$button_offset|default": [
+      0,
+      0
+    ],
+    "$button_size|default": [
+      100.8,
+      24.48
+    ],
+    "$icon_texture|default": "",
+    "$icon_offset|default": [
+      8,
+      5
+    ],
+    "$icon_size|default": [
+      15,
+      15
+    ],
+    "$text_offset|default": [
+      -8,
+      7
+    ],
+    "$font_size|default": 1,
+    "size": "$button_size",
+    "offset": "$button_offset",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/assets/turquoise_default_button",
+          "size": "$button_size",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 0
+        }
+      },
+      {
+        "icon": {
+          "type": "image",
+          "texture": "$icon_texture",
+          "size": "$icon_size",
+          "offset": "$icon_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 5
+        }
+      },
+      {
+        "value_label": {
+          "type": "label",
+          "text": "#form_text",
+          "font_type": "MinecraftRegular",
+          "font_scale_factor": "$font_size",
+          "text_alignment": "right",
+          "shadow": false,
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": "$text_offset",
+          "layer": 10
+        }
+      }
+    ]
+  },
+  "currency_display_glyph": {
+    "type": "panel",
+    "$button_offset|default": [
+      50,
+      10
+    ],
+    "$button_size|default": [
+      220,
+      24.48
+    ],
+    "$text_offset|default": [
+      10,
+      7
+    ],
+    "$font_size|default": 1,
+    "size": "$button_size",
+    "offset": "$button_offset",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/assets/transparent_button",
+          "size": "$button_size",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.8,
+          "layer": 0
+        }
+      },
+      {
+        "value_label": {
+          "type": "label",
+          "text": "#form_text",
+          "font_type": "MinecraftRegular",
+          "font_scale_factor": "$font_size",
+          "text_alignment": "center",
+          "shadow": false,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": "$text_offset",
+          "layer": 10
+        }
+      }
+    ]
+  },
+  "grid_item": {
+    "type": "panel",
+    "size": [
+      76,
+      80
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "wyylnw1w-button@g60ekmnamespace.custom_button": {
+          "$default_button_background_texture": "textures/assets/turquoise_default_button",
+          "$hover_button_background_texture": "textures/assets/turquoise_default_button",
+          "$pressed_button_background_texture": "textures/assets/turquoise_default_button",
+          "$button_offset": [
+            2.826,
+            2.577
+          ],
+          "$button_size": [
+            70.56,
+            75.24
+          ],
+          "layer": 8,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "$icon_offset": [
+            20,
+            15
+          ],
+          "$icon_size": [
+            30,
+            30
+          ],
+          "$font_size": 0.9,
+          "$text_offset_y": 75,
+          "$font_type": "MinecraftRegular",
+          "$shadow": false,
+          "$show_hover_text": false
+        }
+      }
+    ]
+  },
+  "gdaccjv6-skip": {
+    "type": "grid",
+    "size": [
+      456,
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "grid_rescaling_type": "horizontal",
+    "grid_item_template": "g60ekmnamespace.grid_item",
+    "collection_name": "form_buttons",
+    "bindings": [
+      {
+        "binding_name": "#form_button_length",
+        "binding_name_override": "#maximum_grid_items"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(((#form_button_length - 1) / 6) + 1)",
+        "target_property_name": "#grid_dimension_binding",
+        "binding_condition": "always_when_visible"
+      }
+    ],
+    "grid_dimension_binding": "#grid_dimension_binding"
+  },
+  "gdaccjv6-wrapper": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      456,
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "grid@g60ekmnamespace.gdaccjv6-skip": {}
+      }
+    ]
+  },
+  "g60ekmnamespace": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 0,
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "bindings": [],
+    "controls": [
+      {
+        "dim_background_overlay": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.6,
+          "size": [
+            4000,
+            3000
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "layer": 0,
+          "anchor_from": "center",
+          "anchor_to": "center"
+        }
+      },
+      {
+        "276jvd7s-panel": {
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            548.4240087890624,
+            313.3440087890625
+          ],
+          "layer": 10,
+          "type": "panel",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "bindings": [],
+          "controls": [
+            {
+              "7w566dxp-label": {
+                "offset": [
+                  200,
+                  25
+                ],
+                "layer": 15,
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "text": "§7버튼을 눌러 물품을 구매 / 판매 하세요.",
+                "font_scale_factor": 1.1,
+                "text_alignment": "center",
+                "font_type": "MinecraftRegular",
+                "shadow": false,
+                "bindings": []
+              }
+            },
+            {
+              "0svmupra-scrolling_panel": {
+                "type": "panel",
+                "size": [
+                  506.4192,
+                  248.8752
+                ],
+                "offset": [
+                  42,
+                  42
+                ],
+                "layer": 14,
+                "anchor_to": "top_left",
+                "anchor_from": "top_left",
+                "controls": [
+                  {
+                    "3t55ajx8-sc_linker_panel@common.scrolling_panel": {
+                      "anchor_to": "top_left",
+                      "anchor_from": "top_left",
+                      "$show_background": false,
+                      "size": [
+                        506.4192,
+                        220
+                      ],
+                      "clips_children": true,
+                      "$scrolling_content": "g60ekmnamespace.gdaccjv6-wrapper",
+                      "$scroll_size": [
+                        3.5,
+                        220
+                      ],
+                      "$scrolling_pane_size": [
+                        506.4192,
+                        220
+                      ],
+                      "$scroll_view_port_size": [
+                        506.4192,
+                        220
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        2,
+                        0
+                      ],
+                      "bindings": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "currency_glyph_display@g60ekmnamespace.currency_display_glyph": {
+                "$button_offset": [
+                  -120,
+                  0
+                ],
+                "layer": 16,
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "bindings": []
+              }
+            },
+            {
+              "zhtwdula-button@g60ekmnamespace.static_icon_button": {
+                "$default_button_background_texture": "textures/assets/clover_button_07",
+                "$hover_button_background_texture": "textures/assets/clover_button_07_h",
+                "$pressed_button_background_texture": "textures/assets/clover_button_07",
+                "$icon_texture": "textures/assets/transparent_button",
+                "$button_click_name": "button.menu_exit",
+                "$button_offset": [
+                  -30,
+                  0
+                ],
+                "$button_size": [
+                  25.56,
+                  25.56
+                ],
+                "layer": 16,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "$icon_offset": [
+                  2,
+                  2
+                ],
+                "$icon_size": [
+                  21,
+                  21
+                ],
+                "bindings": []
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "config": {
+    "magicNumbers": {
+      "scrolling_panel_offsets": {
+        "scrolling_pane_right_offset": 2
+      },
+      "textEditor": {
+        "indentation": 4
+      },
+      "explorer": {
+        "folderIndentation": 10,
+        "nonFolderIndentation": 35,
+        "overallOffset": 15
+      },
+      "resizeHandleSize": 15,
+      "fontScalar": 1.6,
+      "fontOffsetX": 6,
+      "fontOffsetY": 6,
+      "UI_SCALAR": 0.36,
+      "buttonImageOffsetX": 2,
+      "buttonImageOffsetY": 2
+    }
+  },
+  "shop_marquee_label": {
+    "type": "label",
+    "text": "#form_button_text",
+    "localize": false,
+    "size": [
+      "default",
+      "default"
+    ],
+    "max_size": [
+      4096,
+      256
+    ],
+    "allow_clipping": true,
+    "font_type": "$font_type",
+    "font_scale_factor": "$font_size",
+    "text_alignment": "left",
+    "shadow": "$shadow",
+    "layer": 5,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      0,
+      0
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "visible"
+      }
+    ]
+  },
+  "shop_name_scroll_0_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_0_out"
+  },
+  "shop_name_scroll_0_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 0.001,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_0_end"
+  },
+  "shop_name_scroll_0_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_0_reset"
+  },
+  "shop_name_scroll_0_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.001,
+    "next": "@g60ekmnamespace.shop_name_scroll_0_start"
+  },
+  "shop_name_scroll_4_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_4_5_out"
+  },
+  "shop_name_scroll_4_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 6,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_4_5_end"
+  },
+  "shop_name_scroll_4_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_4_5_reset"
+  },
+  "shop_name_scroll_4_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.4,
+    "next": "@g60ekmnamespace.shop_name_scroll_4_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_9_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_9_out"
+  },
+  "shop_name_scroll_9_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 11.25,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_9_end"
+  },
+  "shop_name_scroll_9_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_9_reset"
+  },
+  "shop_name_scroll_9_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.4,
+    "next": "@g60ekmnamespace.shop_name_scroll_9_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_13_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_13_5_out"
+  },
+  "shop_name_scroll_13_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 16.88,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_13_5_end"
+  },
+  "shop_name_scroll_13_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_13_5_reset"
+  },
+  "shop_name_scroll_13_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.4,
+    "next": "@g60ekmnamespace.shop_name_scroll_13_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_18_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_18_out"
+  },
+  "shop_name_scroll_18_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 22.5,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_18_end"
+  },
+  "shop_name_scroll_18_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_18_reset"
+  },
+  "shop_name_scroll_18_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.4,
+    "next": "@g60ekmnamespace.shop_name_scroll_18_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_22_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_22_5_out"
+  },
+  "shop_name_scroll_22_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 28.13,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_22_5_end"
+  },
+  "shop_name_scroll_22_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_22_5_reset"
+  },
+  "shop_name_scroll_22_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.4,
+    "next": "@g60ekmnamespace.shop_name_scroll_22_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_27_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_27_out"
+  },
+  "shop_name_scroll_27_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 33.75,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_27_end"
+  },
+  "shop_name_scroll_27_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_27_reset"
+  },
+  "shop_name_scroll_27_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.45,
+    "next": "@g60ekmnamespace.shop_name_scroll_27_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_31_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_31_5_out"
+  },
+  "shop_name_scroll_31_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 39.38,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_31_5_end"
+  },
+  "shop_name_scroll_31_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_31_5_reset"
+  },
+  "shop_name_scroll_31_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.53,
+    "next": "@g60ekmnamespace.shop_name_scroll_31_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_36_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_36_out"
+  },
+  "shop_name_scroll_36_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 45,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_36_end"
+  },
+  "shop_name_scroll_36_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_36_reset"
+  },
+  "shop_name_scroll_36_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.6,
+    "next": "@g60ekmnamespace.shop_name_scroll_36_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_40_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_40_5_out"
+  },
+  "shop_name_scroll_40_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 50.63,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_40_5_end"
+  },
+  "shop_name_scroll_40_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_40_5_reset"
+  },
+  "shop_name_scroll_40_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.68,
+    "next": "@g60ekmnamespace.shop_name_scroll_40_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_45_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_45_out"
+  },
+  "shop_name_scroll_45_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 56.25,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_45_end"
+  },
+  "shop_name_scroll_45_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_45_reset"
+  },
+  "shop_name_scroll_45_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.75,
+    "next": "@g60ekmnamespace.shop_name_scroll_45_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_49_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_49_5_out"
+  },
+  "shop_name_scroll_49_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 61.88,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_49_5_end"
+  },
+  "shop_name_scroll_49_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_49_5_reset"
+  },
+  "shop_name_scroll_49_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_49_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_54_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_54_out"
+  },
+  "shop_name_scroll_54_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 67.5,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_54_end"
+  },
+  "shop_name_scroll_54_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_54_reset"
+  },
+  "shop_name_scroll_54_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_54_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_58_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_58_5_out"
+  },
+  "shop_name_scroll_58_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 73.13,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_58_5_end"
+  },
+  "shop_name_scroll_58_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_58_5_reset"
+  },
+  "shop_name_scroll_58_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_58_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_63_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_63_out"
+  },
+  "shop_name_scroll_63_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 78.75,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_63_end"
+  },
+  "shop_name_scroll_63_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_63_reset"
+  },
+  "shop_name_scroll_63_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_63_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_67_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_67_5_out"
+  },
+  "shop_name_scroll_67_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 84.38,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_67_5_end"
+  },
+  "shop_name_scroll_67_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_67_5_reset"
+  },
+  "shop_name_scroll_67_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_67_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_72_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_72_out"
+  },
+  "shop_name_scroll_72_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 90,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_72_end"
+  },
+  "shop_name_scroll_72_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_72_reset"
+  },
+  "shop_name_scroll_72_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_72_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_76_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_76_5_out"
+  },
+  "shop_name_scroll_76_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 95.63,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_76_5_end"
+  },
+  "shop_name_scroll_76_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_76_5_reset"
+  },
+  "shop_name_scroll_76_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_76_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_81_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_81_out"
+  },
+  "shop_name_scroll_81_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 101.25,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_81_end"
+  },
+  "shop_name_scroll_81_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_81_reset"
+  },
+  "shop_name_scroll_81_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_81_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_85_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_85_5_out"
+  },
+  "shop_name_scroll_85_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 106.88,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_85_5_end"
+  },
+  "shop_name_scroll_85_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_85_5_reset"
+  },
+  "shop_name_scroll_85_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_85_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_90_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_90_out"
+  },
+  "shop_name_scroll_90_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 112.5,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_90_end"
+  },
+  "shop_name_scroll_90_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_90_reset"
+  },
+  "shop_name_scroll_90_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_90_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_94_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_94_5_out"
+  },
+  "shop_name_scroll_94_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 118.13,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_94_5_end"
+  },
+  "shop_name_scroll_94_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_94_5_reset"
+  },
+  "shop_name_scroll_94_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_94_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_99_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_99_out"
+  },
+  "shop_name_scroll_99_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 123.75,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_99_end"
+  },
+  "shop_name_scroll_99_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_99_reset"
+  },
+  "shop_name_scroll_99_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_99_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_103_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_103_5_out"
+  },
+  "shop_name_scroll_103_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 129.38,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_103_5_end"
+  },
+  "shop_name_scroll_103_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_103_5_reset"
+  },
+  "shop_name_scroll_103_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_103_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_108_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_108_out"
+  },
+  "shop_name_scroll_108_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 135,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_108_end"
+  },
+  "shop_name_scroll_108_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_108_reset"
+  },
+  "shop_name_scroll_108_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_108_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_112_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_112_5_out"
+  },
+  "shop_name_scroll_112_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 140.63,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_112_5_end"
+  },
+  "shop_name_scroll_112_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_112_5_reset"
+  },
+  "shop_name_scroll_112_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_112_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_117_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_117_out"
+  },
+  "shop_name_scroll_117_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 146.25,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_117_end"
+  },
+  "shop_name_scroll_117_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_117_reset"
+  },
+  "shop_name_scroll_117_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_117_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_121_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_121_5_out"
+  },
+  "shop_name_scroll_121_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 151.88,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_121_5_end"
+  },
+  "shop_name_scroll_121_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_121_5_reset"
+  },
+  "shop_name_scroll_121_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_121_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_126_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_126_out"
+  },
+  "shop_name_scroll_126_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 157.5,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_126_end"
+  },
+  "shop_name_scroll_126_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_126_reset"
+  },
+  "shop_name_scroll_126_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_126_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_130_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_130_5_out"
+  },
+  "shop_name_scroll_130_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 163.13,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_130_5_end"
+  },
+  "shop_name_scroll_130_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_130_5_reset"
+  },
+  "shop_name_scroll_130_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_130_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_135_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_135_out"
+  },
+  "shop_name_scroll_135_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 168.75,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_135_end"
+  },
+  "shop_name_scroll_135_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_135_reset"
+  },
+  "shop_name_scroll_135_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_135_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_139_5_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_139_5_out"
+  },
+  "shop_name_scroll_139_5_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 174.38,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_139_5_end"
+  },
+  "shop_name_scroll_139_5_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_139_5_reset"
+  },
+  "shop_name_scroll_139_5_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_139_5_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_144_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_144_out"
+  },
+  "shop_name_scroll_144_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 180,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_144_end"
+  },
+  "shop_name_scroll_144_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_144_reset"
+  },
+  "shop_name_scroll_144_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_144_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_180_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_180_out"
+  },
+  "shop_name_scroll_180_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 225,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_180_end"
+  },
+  "shop_name_scroll_180_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_180_reset"
+  },
+  "shop_name_scroll_180_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_180_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_216_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_216_out"
+  },
+  "shop_name_scroll_216_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 270,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_216_end"
+  },
+  "shop_name_scroll_216_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_216_reset"
+  },
+  "shop_name_scroll_216_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_216_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_270_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_270_out"
+  },
+  "shop_name_scroll_270_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 337.5,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_270_end"
+  },
+  "shop_name_scroll_270_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_270_reset"
+  },
+  "shop_name_scroll_270_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_270_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_320_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_320_out"
+  },
+  "shop_name_scroll_320_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 400,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_320_end"
+  },
+  "shop_name_scroll_320_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_320_reset"
+  },
+  "shop_name_scroll_320_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_320_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_384_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_384_out"
+  },
+  "shop_name_scroll_384_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 480,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_384_end"
+  },
+  "shop_name_scroll_384_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_384_reset"
+  },
+  "shop_name_scroll_384_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_384_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_512_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_512_out"
+  },
+  "shop_name_scroll_512_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 640,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_512_end"
+  },
+  "shop_name_scroll_512_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_512_reset"
+  },
+  "shop_name_scroll_512_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_512_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_768_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_768_out"
+  },
+  "shop_name_scroll_768_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 960,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_768_end"
+  },
+  "shop_name_scroll_768_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_768_reset"
+  },
+  "shop_name_scroll_768_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_768_start",
+    "easing": "in_out_quad"
+  },
+  "shop_name_scroll_1024_start": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@g60ekmnamespace.shop_name_scroll_1024_out"
+  },
+  "shop_name_scroll_1024_out": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      "100% - 100%x",
+      0
+    ],
+    "duration": 1280,
+    "easing": "linear",
+    "next": "@g60ekmnamespace.shop_name_scroll_1024_end"
+  },
+  "shop_name_scroll_1024_end": {
+    "anim_type": "wait",
+    "duration": 7,
+    "next": "@g60ekmnamespace.shop_name_scroll_1024_reset"
+  },
+  "shop_name_scroll_1024_reset": {
+    "anim_type": "offset",
+    "from": [
+      "100% - 100%x",
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.8,
+    "next": "@g60ekmnamespace.shop_name_scroll_1024_start",
+    "easing": "in_out_quad"
+  }
+}

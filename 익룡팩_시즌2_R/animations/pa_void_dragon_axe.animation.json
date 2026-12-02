@@ -1,0 +1,47 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pa.void_dragon_axe.third": {
+      "loop": true,
+      "bones": {
+        "axe": {
+          "rotation": [
+            "148.0 - 66.0 * (math.clamp((variable.axe_swing_time ?? 0.6) / 0.06, 0.0, 1.0) * (1.0 - math.clamp(((variable.axe_swing_time ?? 0.6) - 0.36) / 0.20, 0.0, 1.0)))",
+            0,
+            90
+          ],
+          "position": [
+            0,
+            24,
+            0
+          ],
+          "scale": 0.9
+        },
+        "axe_core": {
+          "scale": "0.95 + 0.10 * math.sin(query.life_time * 180.0)"
+        }
+      }
+    },
+    "animation.pa.void_dragon_axe.first": {
+      "loop": true,
+      "bones": {
+        "axe": {
+          "rotation": [
+            74,
+            64,
+            -24
+          ],
+          "position": [
+            -2.5,
+            18.5,
+            3.2
+          ],
+          "scale": 0.52
+        },
+        "axe_core": {
+          "scale": "0.95 + 0.10 * math.sin(query.life_time * 180.0)"
+        }
+      }
+    }
+  }
+}

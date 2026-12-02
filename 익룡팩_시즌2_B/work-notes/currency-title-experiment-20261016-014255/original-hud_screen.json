@@ -1,0 +1,527 @@
+{
+  "namespace": "hud",
+
+    "hud_title_text": {
+    "visible": false
+    },
+
+  "gold_display": {
+  "type": "label",
+  "text": "#text",
+
+  "controls": [
+    {
+      "gold_data_control": {
+        "type": "panel",
+        "size": [0, 0],
+        "property_bag": { "#preserved_text": "" },
+        "bindings": [
+          { "binding_name": "#hud_title_text_string" },
+          {
+            "binding_name": "#hud_title_text_string",
+            "binding_name_override": "#preserved_text",
+            "binding_condition": "visibility_changed"
+          },
+          {
+            "binding_type": "view",
+            "source_property_name": "(not (#hud_title_text_string = #preserved_text))",
+            "target_property_name": "#visible"
+          }
+        ]
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "binding_type": "view",
+      "source_control_name": "gold_data_control",
+      "source_property_name": "#preserved_text",
+      "target_property_name": "#text"
+    }
+  ]
+},
+
+"gem_display": {
+  "type": "label",
+  "text": "#text",
+
+  "controls": [
+    {
+      "gem_data_control": {
+        "type": "panel",
+        "size": [0, 0],
+        "property_bag": { "#preserved_text": "" },
+        "bindings": [
+          { "binding_name": "#hud_subtitle_text_string" },
+          {
+            "binding_name": "#hud_subtitle_text_string",
+            "binding_name_override": "#preserved_text",
+            "binding_condition": "visibility_changed"
+          },
+          {
+            "binding_type": "view",
+            "source_property_name": "(not (#hud_subtitle_text_string = #preserved_text))",
+            "target_property_name": "#visible"
+          }
+        ]
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "binding_type": "view",
+      "source_control_name": "gem_data_control",
+      "source_property_name": "#preserved_text",
+      "target_property_name": "#text"
+    }
+  ]
+},
+
+"gold_icon_label": {
+  "type": "label",
+  "text": ""
+
+},
+
+"gem_icon_label": {
+  "type": "label",
+  "text": ""
+},
+"currency_row_background": {
+  "type": "image",
+  "texture": "textures/ui/Black",
+  "alpha": 0.8,
+  "size": [80, 18]
+},
+
+"gold_row@hud.currency_row_background": {
+  "controls": [
+    {
+      "row_content": {
+        "type": "panel",
+       "size": [80,18],
+        "controls": [
+            {
+            "icon@hud.gold_icon_label": {
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": [5, 0]
+            }
+            },
+            {
+            "value@hud.gold_display": {
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": [-8, 0]
+            }
+            }
+        ]
+        }
+    }
+  ]
+},
+
+"gem_row@hud.currency_row_background": {
+  "controls": [
+    {
+      "row_content": {
+        "type": "panel",
+        "size": [80, 18],
+        "controls": [
+          {
+            "icon@hud.gem_icon_label": {
+              "anchor_from": "left_middle",
+              "anchor_to": "left_middle",
+              "offset": [5, 0]
+            }
+          },
+          {
+            "value@hud.gem_display": {
+              "anchor_from": "right_middle",
+              "anchor_to": "right_middle",
+              "offset": [-8, 0]
+            }
+          }
+        ]
+      }
+    }
+  ]
+},
+
+"currency_panel": {
+  "type": "stack_panel",
+  "orientation": "horizontal",
+  "size": ["100%c", "100%c"],
+  "anchor_from": "top_right",
+  "anchor_to": "top_right",
+  "offset": [-20, 8],
+  "controls": [
+    { "gold_row@hud.gold_row": {} },
+    { "row_spacer": { "type": "panel", "size": [10, 5] } },
+    { "gem_row@hud.gem_row": {} }
+  ]
+},
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          { "currency_panel@hud.currency_panel": {} },
+          { "classic_ui_gate@classic_ui_gate.overlay": {} }
+        ]
+      }
+    ]
+  },
+  "hud_actionbar_text": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "controls": [
+      {
+        "boundary_vignette@hud.boundary_vignette": {}
+      },
+      {
+        "boundary_actionbar_background@hud.boundary_actionbar_background": {}
+      }
+    ]
+  },
+  "boundary_vignette": {
+    "type": "panel",
+    "controls": [
+      {
+        "left@hud.boundary_vignette_edge": {
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "size": ["10.4%", "100%"],
+          "uv": [0, 255],
+          "uv_size": [134, 2]
+        }
+      },
+      {
+        "right@hud.boundary_vignette_edge": {
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "size": ["10.4%", "100%"],
+          "uv": [378, 255],
+          "uv_size": [134, 2]
+        }
+      },
+      {
+        "top@hud.boundary_vignette_edge": {
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "size": ["100%", "10.4%"],
+          "uv": [255, 0],
+          "uv_size": [2, 134]
+        }
+      },
+      {
+        "bottom@hud.boundary_vignette_edge": {
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "size": ["100%", "10.4%"],
+          "uv": [255, 378],
+          "uv_size": [2, 134]
+        }
+      }
+    ],
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": -10,
+    "$boundary_actionbar": "$actionbar_text",
+    "$boundary_alpha|default": 0,
+    "variables": [
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.01367
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.02733
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.041
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.05467
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.06833
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.082
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.09567
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.10933
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.123
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.13667
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.15033
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.164
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§d§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.17767
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§e§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.19133
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§0§f§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.205
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§0§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.21867
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.23233
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.246
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.25967
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.27333
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.287
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.30067
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.31433
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.328
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.34167
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.35533
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.369
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.38267
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§d§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.39633
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§e§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.41
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§1§f§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.42367
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§0§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.43733
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.451
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.46467
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.47833
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.492
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.50567
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.51933
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.533
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.54667
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.56033
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.574
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.58767
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.60133
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§d§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.615
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§e§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.62867
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§2§f§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.64233
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§0§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.656
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§1§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.66967
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§2§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.68333
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§3§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.697
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§4§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.71067
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§5§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.72433
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§6§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.738
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§7§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.75167
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§8§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.76533
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§9§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.779
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§a§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.79267
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§b§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.80633
+      },
+      {
+        "requires": "(not (($boundary_actionbar - '§0§b§4§3§c§r') = $boundary_actionbar))",
+        "$boundary_alpha": 0.82
+      }
+    ],
+    "visible": "($boundary_alpha > 0)"
+  },
+  "boundary_vignette_edge": {
+    "type": "image",
+    "texture": "textures/ui/village_boundary_vignette",
+    "keep_ratio": false,
+    "fill": false,
+    "bilinear": true,
+    "alpha": "$boundary_alpha"
+  },
+  "boundary_actionbar_background": {
+    "type": "image",
+    "size": [
+      "100%c + 12px",
+      "100%c + 5px"
+    ],
+    "offset": [
+      0,
+      "50%-68px"
+    ],
+    "texture": "textures/ui/hud_tip_text_background",
+    "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+    "controls": [
+      {
+        "actionbar_message": {
+          "type": "label",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "color": "$tool_tip_text",
+          "enable_profanity_filter": true,
+          "layer": 31,
+          "text": "$actionbar_text",
+          "shadow": true,
+          "localize": false,
+          "alpha": "@hud.anim_actionbar_text_alpha_out"
+        }
+      }
+    ]
+  }
+
+}

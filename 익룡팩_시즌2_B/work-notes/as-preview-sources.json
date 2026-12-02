@@ -1,0 +1,394 @@
+[
+  {
+    "part": "head",
+    "armor": "leather",
+    "trim": false,
+    "source": "geometry.oreville_ans.nasrut",
+    "target": "geometry.pa.trim_preview.as_head_leather"
+  },
+  {
+    "part": "head",
+    "armor": "leather",
+    "trim": true,
+    "source": "geometry.oreville_ans.gvbjsc",
+    "target": "geometry.pa.trim_preview.as_head_leather_trim"
+  },
+  {
+    "part": "head",
+    "armor": "copper",
+    "trim": false,
+    "source": "geometry.oreville_ans.ccfvyg",
+    "target": "geometry.pa.trim_preview.as_head_copper"
+  },
+  {
+    "part": "head",
+    "armor": "copper",
+    "trim": true,
+    "source": "geometry.oreville_ans.pfhssg",
+    "target": "geometry.pa.trim_preview.as_head_copper_trim"
+  },
+  {
+    "part": "head",
+    "armor": "iron",
+    "trim": false,
+    "source": "geometry.oreville_ans.mhcjdj",
+    "target": "geometry.pa.trim_preview.as_head_iron"
+  },
+  {
+    "part": "head",
+    "armor": "iron",
+    "trim": true,
+    "source": "geometry.oreville_ans.xlunoy",
+    "target": "geometry.pa.trim_preview.as_head_iron_trim"
+  },
+  {
+    "part": "head",
+    "armor": "chainmail",
+    "trim": false,
+    "source": "geometry.oreville_ans.qpgtfh",
+    "target": "geometry.pa.trim_preview.as_head_chainmail"
+  },
+  {
+    "part": "head",
+    "armor": "chainmail",
+    "trim": true,
+    "source": "geometry.oreville_ans.fxrxkl",
+    "target": "geometry.pa.trim_preview.as_head_chainmail_trim"
+  },
+  {
+    "part": "head",
+    "armor": "golden",
+    "trim": false,
+    "source": "geometry.oreville_ans.bgwfji",
+    "target": "geometry.pa.trim_preview.as_head_golden"
+  },
+  {
+    "part": "head",
+    "armor": "golden",
+    "trim": true,
+    "source": "geometry.oreville_ans.wucxhc",
+    "target": "geometry.pa.trim_preview.as_head_golden_trim"
+  },
+  {
+    "part": "head",
+    "armor": "diamond",
+    "trim": false,
+    "source": "geometry.oreville_ans.zbzbko",
+    "target": "geometry.pa.trim_preview.as_head_diamond"
+  },
+  {
+    "part": "head",
+    "armor": "diamond",
+    "trim": true,
+    "source": "geometry.oreville_ans.axvegj",
+    "target": "geometry.pa.trim_preview.as_head_diamond_trim"
+  },
+  {
+    "part": "head",
+    "armor": "netherite",
+    "trim": false,
+    "source": "geometry.oreville_ans.wwujaw",
+    "target": "geometry.pa.trim_preview.as_head_netherite"
+  },
+  {
+    "part": "head",
+    "armor": "netherite",
+    "trim": true,
+    "source": "geometry.oreville_ans.sjbvrh",
+    "target": "geometry.pa.trim_preview.as_head_netherite_trim"
+  },
+  {
+    "part": "chest",
+    "armor": "leather",
+    "trim": false,
+    "source": "geometry.oreville_ans.qhlawi",
+    "target": "geometry.pa.trim_preview.as_chest_leather"
+  },
+  {
+    "part": "chest",
+    "armor": "leather",
+    "trim": true,
+    "source": "geometry.oreville_ans.sqrfni",
+    "target": "geometry.pa.trim_preview.as_chest_leather_trim"
+  },
+  {
+    "part": "chest",
+    "armor": "copper",
+    "trim": false,
+    "source": "geometry.oreville_ans.smhmul",
+    "target": "geometry.pa.trim_preview.as_chest_copper"
+  },
+  {
+    "part": "chest",
+    "armor": "copper",
+    "trim": true,
+    "source": "geometry.oreville_ans.rlllwm",
+    "target": "geometry.pa.trim_preview.as_chest_copper_trim"
+  },
+  {
+    "part": "chest",
+    "armor": "iron",
+    "trim": false,
+    "source": "geometry.oreville_ans.idyteu",
+    "target": "geometry.pa.trim_preview.as_chest_iron"
+  },
+  {
+    "part": "chest",
+    "armor": "iron",
+    "trim": true,
+    "source": "geometry.oreville_ans.grhest",
+    "target": "geometry.pa.trim_preview.as_chest_iron_trim"
+  },
+  {
+    "part": "chest",
+    "armor": "chainmail",
+    "trim": false,
+    "source": "geometry.oreville_ans.ngthkm",
+    "target": "geometry.pa.trim_preview.as_chest_chainmail"
+  },
+  {
+    "part": "chest",
+    "armor": "chainmail",
+    "trim": true,
+    "source": "geometry.oreville_ans.hqxjxw",
+    "target": "geometry.pa.trim_preview.as_chest_chainmail_trim"
+  },
+  {
+    "part": "chest",
+    "armor": "golden",
+    "trim": false,
+    "source": "geometry.oreville_ans.lmdzzl",
+    "target": "geometry.pa.trim_preview.as_chest_golden"
+  },
+  {
+    "part": "chest",
+    "armor": "golden",
+    "trim": true,
+    "source": "geometry.oreville_ans.behdbr",
+    "target": "geometry.pa.trim_preview.as_chest_golden_trim"
+  },
+  {
+    "part": "chest",
+    "armor": "diamond",
+    "trim": false,
+    "source": "geometry.oreville_ans.tpyhus",
+    "target": "geometry.pa.trim_preview.as_chest_diamond"
+  },
+  {
+    "part": "chest",
+    "armor": "diamond",
+    "trim": true,
+    "source": "geometry.oreville_ans.khaimv",
+    "target": "geometry.pa.trim_preview.as_chest_diamond_trim"
+  },
+  {
+    "part": "chest",
+    "armor": "netherite",
+    "trim": false,
+    "source": "geometry.oreville_ans.gxraqz",
+    "target": "geometry.pa.trim_preview.as_chest_netherite"
+  },
+  {
+    "part": "chest",
+    "armor": "netherite",
+    "trim": true,
+    "source": "geometry.oreville_ans.cphmgp",
+    "target": "geometry.pa.trim_preview.as_chest_netherite_trim"
+  },
+  {
+    "part": "legs",
+    "armor": "leather",
+    "trim": false,
+    "source": "geometry.oreville_ans.wwpxem",
+    "target": "geometry.pa.trim_preview.as_legs_leather"
+  },
+  {
+    "part": "legs",
+    "armor": "leather",
+    "trim": true,
+    "source": "geometry.oreville_ans.ygxkip",
+    "target": "geometry.pa.trim_preview.as_legs_leather_trim"
+  },
+  {
+    "part": "legs",
+    "armor": "copper",
+    "trim": false,
+    "source": "geometry.oreville_ans.jlkorx",
+    "target": "geometry.pa.trim_preview.as_legs_copper"
+  },
+  {
+    "part": "legs",
+    "armor": "copper",
+    "trim": true,
+    "source": "geometry.oreville_ans.kluymu",
+    "target": "geometry.pa.trim_preview.as_legs_copper_trim"
+  },
+  {
+    "part": "legs",
+    "armor": "iron",
+    "trim": false,
+    "source": "geometry.oreville_ans.wjboew",
+    "target": "geometry.pa.trim_preview.as_legs_iron"
+  },
+  {
+    "part": "legs",
+    "armor": "iron",
+    "trim": true,
+    "source": "geometry.oreville_ans.wgijqp",
+    "target": "geometry.pa.trim_preview.as_legs_iron_trim"
+  },
+  {
+    "part": "legs",
+    "armor": "chainmail",
+    "trim": false,
+    "source": "geometry.oreville_ans.ttqsea",
+    "target": "geometry.pa.trim_preview.as_legs_chainmail"
+  },
+  {
+    "part": "legs",
+    "armor": "chainmail",
+    "trim": true,
+    "source": "geometry.oreville_ans.mnroij",
+    "target": "geometry.pa.trim_preview.as_legs_chainmail_trim"
+  },
+  {
+    "part": "legs",
+    "armor": "golden",
+    "trim": false,
+    "source": "geometry.oreville_ans.yhrcnw",
+    "target": "geometry.pa.trim_preview.as_legs_golden"
+  },
+  {
+    "part": "legs",
+    "armor": "golden",
+    "trim": true,
+    "source": "geometry.oreville_ans.xxhfzp",
+    "target": "geometry.pa.trim_preview.as_legs_golden_trim"
+  },
+  {
+    "part": "legs",
+    "armor": "diamond",
+    "trim": false,
+    "source": "geometry.oreville_ans.fspoyu",
+    "target": "geometry.pa.trim_preview.as_legs_diamond"
+  },
+  {
+    "part": "legs",
+    "armor": "diamond",
+    "trim": true,
+    "source": "geometry.oreville_ans.omluyj",
+    "target": "geometry.pa.trim_preview.as_legs_diamond_trim"
+  },
+  {
+    "part": "legs",
+    "armor": "netherite",
+    "trim": false,
+    "source": "geometry.oreville_ans.fdqxus",
+    "target": "geometry.pa.trim_preview.as_legs_netherite"
+  },
+  {
+    "part": "legs",
+    "armor": "netherite",
+    "trim": true,
+    "source": "geometry.oreville_ans.qpcsqo",
+    "target": "geometry.pa.trim_preview.as_legs_netherite_trim"
+  },
+  {
+    "part": "feet",
+    "armor": "leather",
+    "trim": false,
+    "source": "geometry.oreville_ans.brjaff",
+    "target": "geometry.pa.trim_preview.as_feet_leather"
+  },
+  {
+    "part": "feet",
+    "armor": "leather",
+    "trim": true,
+    "source": "geometry.oreville_ans.wojtlf",
+    "target": "geometry.pa.trim_preview.as_feet_leather_trim"
+  },
+  {
+    "part": "feet",
+    "armor": "copper",
+    "trim": false,
+    "source": "geometry.oreville_ans.ryytll",
+    "target": "geometry.pa.trim_preview.as_feet_copper"
+  },
+  {
+    "part": "feet",
+    "armor": "copper",
+    "trim": true,
+    "source": "geometry.oreville_ans.qscodz",
+    "target": "geometry.pa.trim_preview.as_feet_copper_trim"
+  },
+  {
+    "part": "feet",
+    "armor": "iron",
+    "trim": false,
+    "source": "geometry.oreville_ans.befbnz",
+    "target": "geometry.pa.trim_preview.as_feet_iron"
+  },
+  {
+    "part": "feet",
+    "armor": "iron",
+    "trim": true,
+    "source": "geometry.oreville_ans.aoayzp",
+    "target": "geometry.pa.trim_preview.as_feet_iron_trim"
+  },
+  {
+    "part": "feet",
+    "armor": "chainmail",
+    "trim": false,
+    "source": "geometry.oreville_ans.qiagta",
+    "target": "geometry.pa.trim_preview.as_feet_chainmail"
+  },
+  {
+    "part": "feet",
+    "armor": "chainmail",
+    "trim": true,
+    "source": "geometry.oreville_ans.vaakwn",
+    "target": "geometry.pa.trim_preview.as_feet_chainmail_trim"
+  },
+  {
+    "part": "feet",
+    "armor": "golden",
+    "trim": false,
+    "source": "geometry.oreville_ans.doidob",
+    "target": "geometry.pa.trim_preview.as_feet_golden"
+  },
+  {
+    "part": "feet",
+    "armor": "golden",
+    "trim": true,
+    "source": "geometry.oreville_ans.wxnwot",
+    "target": "geometry.pa.trim_preview.as_feet_golden_trim"
+  },
+  {
+    "part": "feet",
+    "armor": "diamond",
+    "trim": false,
+    "source": "geometry.oreville_ans.cryard",
+    "target": "geometry.pa.trim_preview.as_feet_diamond"
+  },
+  {
+    "part": "feet",
+    "armor": "diamond",
+    "trim": true,
+    "source": "geometry.oreville_ans.ydqlsv",
+    "target": "geometry.pa.trim_preview.as_feet_diamond_trim"
+  },
+  {
+    "part": "feet",
+    "armor": "netherite",
+    "trim": false,
+    "source": "geometry.oreville_ans.nwubts",
+    "target": "geometry.pa.trim_preview.as_feet_netherite"
+  },
+  {
+    "part": "feet",
+    "armor": "netherite",
+    "trim": true,
+    "source": "geometry.oreville_ans.kfiswi",
+    "target": "geometry.pa.trim_preview.as_feet_netherite_trim"
+  }
+]

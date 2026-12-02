@@ -1,0 +1,569 @@
+{
+  "namespace": "gacha_reveal_single",
+  "gacha_reveal_single_root": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 2,
+    "clips_children": false,
+    "controls": [
+      {
+        "background_overlay@gacha_reveal_single.background_overlay": {}
+      },
+      {
+        "title_label@gacha_reveal_single.title_label": {}
+      },
+      {
+        "card_stack@gacha_reveal_single.card_stack": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "gacha_reveal_single_skip_state",
+              "source_property_name": "(not #toggle_state)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "action_buttons@gacha_reveal_single.action_buttons": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "gacha_reveal_single_skip_state",
+              "source_property_name": "(not #toggle_state)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "finished_cards@gacha_reveal_single.card_stack": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "gacha_reveal_single_skip_state",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "card_pair_01@gacha_reveal_single.finished_card": {
+                "$result_slot": 0,
+                "collection_index": "$result_slot",
+                "offset": [0, 0]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "finished_actions@gacha_reveal_single.action_buttons": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "gacha_reveal_single_skip_state",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anims": [],
+          "alpha": 1,
+          "offset": [0, "-12.53049%"]
+        }
+      },
+      {
+        "skip@common_toggles.light_text_toggle": {
+          "size": [76, 34],
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-22, 12],
+          "layer": 20,
+          "$button_text": "",
+          "$toggle_name": "gacha_reveal_single_skip",
+          "$toggle_view_binding_name": "gacha_reveal_single_skip_state",
+          "$toggle_binding_type": "none",
+          "$toggle_default_state": false,
+          "$toggle_property_bag": {
+            "#toggle_state": false
+          },
+          "$radio_toggle_group": true,
+          "$toggle_group_forced_index": 0,
+          "$toggle_group_default_selected": -1,
+          "anims": [
+            "@gacha_reveal_single.skip_wait"
+          ],
+          "$unchecked_control": "gacha_reveal_single.skip_label",
+          "$unchecked_hover_control": "gacha_reveal_single.skip_hover",
+          "$unchecked_locked_control": "gacha_reveal_single.skip_label",
+          "$unchecked_locked_hover_control": "gacha_reveal_single.skip_label",
+          "$checked_control": "gacha_reveal_single.skip_empty",
+          "$checked_hover_control": "gacha_reveal_single.skip_empty",
+          "$checked_locked_control": "gacha_reveal_single.skip_empty",
+          "$checked_locked_hover_control": "gacha_reveal_single.skip_empty"
+        }
+      }
+    ]
+  },
+  "skip_label": {
+    "type": "label",
+    "text": "건너뛰기 ▶",
+    "font_scale_factor": 1.4,
+    "localize": false,
+    "shadow": true,
+    "anchor_from": "center",
+    "anchor_to": "center"
+  },
+  "skip_hover@gacha_reveal_single.skip_label": {
+    "color": [
+      1,
+      0.88,
+      0.35
+    ]
+  },
+  "skip_empty": {
+    "type": "panel",
+    "size": [0, 0]
+  },
+  "skip_wait@gacha_reveal_single.anim_buttons_reveal_wait_offset": {
+    "next": "@gacha_reveal_single.skip_hide"
+  },
+  "skip_hide": {
+    "anim_type": "offset",
+    "from": [-22, 12],
+    "to": [200, 12],
+    "duration": 0
+  },
+  "finished_card": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "base@gacha_reveal_single.card_front_01": {
+          "size": ["88.52459%", "100%"],
+          "anims": []
+        }
+      },
+      {
+        "tier@gacha_reveal_single.card_tier_01": {
+          "size": ["88.52459%", "100%"],
+          "anims": []
+        }
+      },
+      {
+        "content@gacha_reveal_single.card_content_button": {
+          "alpha": 1
+        }
+      }
+    ]
+  },
+
+  "background_overlay": {
+    "type": "image",
+    "texture": "textures/assets/enchant_backgorund",
+    "size": ["95%", "95%"],
+    "nineslice_size": 12,
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 2,
+    "alpha": 0.8
+  },
+
+  "title_label": {
+    "type": "label",
+    "text": "가챠 결과",
+    "font_size": "large",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, "9.14634%"],
+    "layer": 3
+  },
+
+  "card_stack": {
+    "type": "collection_panel",
+    "size": ["92.42424%y", "40.2439%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 3,
+    "collection_name": "form_buttons",
+    "controls": [
+      {
+        "card_pair_01@gacha_reveal_single.card_pair_01": {
+          "$result_slot": 0,
+          "collection_index": "$result_slot"
+        }
+      }
+    ]
+  },
+
+  "action_button": {
+    "$default_button_texture|default": "textures/assets/enchant_backgorund",
+    "$hover_button_texture|default": "textures/assets/enchant_backgorund_h",
+    "$pressed_button_texture|default": "textures/assets/enchant_backgorund",
+    "$nineslice_size|default": 12,
+    "$button_size|default": ["46.8%", "100%"],
+    "$button_text|default": "",
+    "$pressed_button_name|default": "button.form_button_click",
+    "type": "button",
+    "size": "$button_size",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "$pressed_button_name",
+        "mapping_type": "pressed"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "layer": 1,
+          "size": ["100%", "100%"],
+          "texture": "$default_button_texture",
+          "nineslice_size": "$nineslice_size",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hover or #pressed))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "layer": 2,
+          "size": ["100%", "100%"],
+          "texture": "$hover_button_texture",
+          "nineslice_size": "$nineslice_size",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hover and not #pressed)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "layer": 3,
+          "size": ["100%", "100%"],
+          "texture": "$pressed_button_texture",
+          "nineslice_size": "$nineslice_size",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "#pressed",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "label": {
+          "type": "label",
+          "text": "$button_text",
+          "layer": 4,
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "text_alignment": "center",
+          "font_scale_factor": 1.2,
+          "shadow": false
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+
+  "action_buttons": {
+    "type": "collection_panel",
+    "collection_name": "form_buttons",
+    "size": ["1041.66667%y", "7.31707%"],
+    "max_size": ["100% - 16px", "100%"],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "offset": [0, "7.31707%"],
+    "layer": 10,
+    "alpha": 0,
+    "anims": ["@gacha_reveal_single.anim_buttons_reveal_wait_alpha", "@gacha_reveal_single.anim_buttons_reveal_wait_offset"],
+    "controls": [
+      {
+        "reroll_button@gacha_reveal_single.action_button": {
+          "offset": [0, 0],
+          "collection_index": 1,
+          "$button_text": "다시 뽑기"
+        }
+      },
+      {
+        "confirm_button@gacha_reveal_single.action_button": {
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "collection_index": 2,
+          "$button_text": "확인"
+        }
+      }
+    ]
+  },
+
+  "anim_buttons_reveal_wait_alpha": {
+    "anim_type": "wait",
+    "duration": 2.0,
+    "next": "@gacha_reveal_single.anim_buttons_reveal_in"
+  },
+  "anim_buttons_reveal_wait_offset": {
+    "anim_type": "wait",
+    "duration": 2.0,
+    "next": "@gacha_reveal_single.anim_buttons_offset_in"
+  },
+  "anim_buttons_reveal_in": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 1,
+    "duration": 0.3,
+    "easing": "out_quad"
+  },
+  "anim_buttons_offset_in": {
+    "anim_type": "offset",
+    "from": [0, "7.31707%"],
+    "to": [0, "-12.53049%"],
+    "duration": 0.3,
+    "easing": "out_quad"
+  },
+
+  "card_pair_01": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "offset": [0, 0],
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "card_back_01@gacha_reveal_single.card_back_01": {}
+      },
+      {
+        "card_front_01@gacha_reveal_single.card_front_01": {}
+      },
+      {
+        "card_tier_01@gacha_reveal_single.card_tier_01": {}
+      },
+      {
+        "card_content_button_01@gacha_reveal_single.card_content_button": {
+          "anims": ["@gacha_reveal_single.anim_content_wait_01"]
+        }
+      },
+      {
+        "card_flash_01@gacha_reveal_single.card_flash": {
+          "anims": ["@gacha_reveal_single.anim_flash_wait_01"]
+        }
+      }
+    ]
+  },
+
+  "card_back_01": {
+    "type": "image",
+    "texture": "textures/assets/card_back",
+    "keep_ratio": false,
+    "size": ["88.52459%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 1,
+    "anims": ["@gacha_reveal_single.anim_back_shrink_wait_01"]
+  },
+  "card_front_01": {
+    "type": "image",
+    "texture": "textures/assets/card_front (1)",
+    "keep_ratio": false,
+    "size": [0, "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 1,
+    "anims": ["@gacha_reveal_single.anim_front_grow_wait_01"]
+  },
+
+  "card_tier_01": {
+    "type": "image",
+    "collection_index": "$result_slot",
+    "keep_ratio": false,
+    "texture": "textures/assets/transparent_button",
+    "size": [0, "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 2,
+    "bindings": [
+      {
+        "binding_name": "#form_button_texture",
+        "binding_name_override": "#texture",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always"
+      },
+      {
+        "binding_name": "#form_button_texture_file_system",
+        "binding_name_override": "#texture_file_system",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always"
+      }
+    ],
+    "anims": ["@gacha_reveal_single.anim_front_grow_wait_01"]
+  },
+
+  "card_content_button": {
+    "type": "button",
+    "size": ["88.52459%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 3,
+    "alpha": 0,
+    "propagate_alpha": true,
+    "focus_enabled": false,
+    "$default_button_texture": "",
+    "$hover_button_texture": "",
+    "$pressed_button_texture": "",
+    "$locked_button_texture": "",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "enchant_book_icon": {
+          "type": "image",
+          "texture": "textures/items/book_enchanted",
+          "size": ["33.33333%", "27.27273%"],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [0, "-13.63636%"]
+        }
+      },
+      {
+        "enchant_name": {
+          "type": "label",
+          "$card_name_scale|default": 1.7,
+          "variables": [
+            {
+              "requires": "$touch",
+              "$card_name_scale": 1.445
+            }
+          ],
+            "collection_index": "$result_slot",
+          "size": ["94.44444%", "22.72727%"],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "offset": [0, "24.24242%"],
+          "text_alignment": "center",
+          "font_scale_factor": "$card_name_scale",
+          "text": "#form_button_text",
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+                "binding_condition": "always"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "anim_content_wait_01": {
+    "anim_type": "wait",
+    "duration": 1.5,
+    "next": "@gacha_reveal_single.anim_content_show"
+  },
+  "anim_content_show": {
+    "anim_type": "alpha",
+    "duration": 0.01,
+    "from": 0,
+    "to": 1
+  },
+
+  "anim_back_shrink_wait_01": {
+    "anim_type": "wait",
+    "duration": 0.9,
+    "next": "@gacha_reveal_single.anim_back_shrink_01"
+  },
+  "anim_back_shrink_01": {
+    "anim_type": "size",
+    "from": ["88.52459%", "100%"],
+    "to": [0, "100%"],
+    "duration": 0.3,
+    "easing": "in_quad"
+  },
+  "anim_front_grow_wait_01": {
+    "anim_type": "wait",
+    "duration": 1.2,
+    "next": "@gacha_reveal_single.anim_front_grow_01"
+  },
+  "anim_front_grow_01": {
+    "anim_type": "size",
+    "from": [0, "100%"],
+    "to": ["88.52459%", "100%"],
+    "duration": 0.3,
+    "easing": "out_quad"
+  },
+
+  "card_flash": {
+    "type": "image",
+    "texture": "textures/assets/card_white",
+    "size": ["88.52459%", "100%"],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "layer": 4,
+    "alpha": 0
+  },
+
+  "anim_flash_wait_01": {
+    "anim_type": "wait",
+    "duration": 1.15,
+    "next": "@gacha_reveal_single.anim_flash_in_01"
+  },
+  "anim_flash_in_01": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 0.9,
+    "duration": 0.05,
+    "next": "@gacha_reveal_single.anim_flash_hold_01"
+  },
+  "anim_flash_hold_01": {
+    "anim_type": "wait",
+    "duration": 0.2,
+    "next": "@gacha_reveal_single.anim_flash_out_01"
+  },
+  "anim_flash_out_01": {
+    "anim_type": "alpha",
+    "from": 0.9,
+    "to": 0,
+    "duration": 0.25,
+    "easing": "out_quad"
+  }
+}

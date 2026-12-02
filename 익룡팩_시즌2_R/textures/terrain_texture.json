@@ -1,0 +1,17 @@
+{
+  "resource_pack_name": "AddonMaker[Resource]",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "pa_sapphire_ore": {
+      "textures": "textures/blocks/sapphire_ore"
+    },
+    "pa_ruby_ore": {
+      "textures": "textures/blocks/ruby_ore"
+    },
+    "pa_opal_ore": {
+      "textures": "textures/blocks/opal_ore"
+    }
+  }
+}

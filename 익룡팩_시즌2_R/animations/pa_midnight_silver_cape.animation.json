@@ -1,0 +1,165 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.midnight_silver.cape.idle": {
+      "loop": true,
+      "bones": {
+        "cape_00": {
+          "rotation": [
+            "8 + math.sin(query.life_time * 90 - 0) * 0.7 + math.sin(query.life_time * 47.7 - 20) * 0.13999999999999999",
+            "math.sin(query.life_time * 36 - 0) * 0.5",
+            "math.sin(query.life_time * 58.5 - 0) * 0.7"
+          ]
+        },
+        "cape_01": {
+          "rotation": [
+            "-0.6 + math.sin(query.life_time * 90 - 42) * 0.8799999999999999 + math.sin(query.life_time * 47.7 - 62) * 0.176",
+            "math.sin(query.life_time * 36 - 42) * 0.18",
+            "math.sin(query.life_time * 58.5 - 42) * 0.25"
+          ]
+        },
+        "cape_02": {
+          "rotation": [
+            "-0.6 + math.sin(query.life_time * 90 - 84) * 1.06 + math.sin(query.life_time * 47.7 - 104) * 0.21200000000000002",
+            "math.sin(query.life_time * 36 - 84) * 0.18",
+            "math.sin(query.life_time * 58.5 - 84) * 0.25"
+          ]
+        },
+        "cape_03": {
+          "rotation": [
+            "-0.6 + math.sin(query.life_time * 90 - 126) * 1.24 + math.sin(query.life_time * 47.7 - 146) * 0.248",
+            "math.sin(query.life_time * 36 - 126) * 0.18",
+            "math.sin(query.life_time * 58.5 - 126) * 0.25"
+          ]
+        },
+        "cape_04": {
+          "rotation": [
+            "-0.6 + math.sin(query.life_time * 90 - 168) * 1.42 + math.sin(query.life_time * 47.7 - 188) * 0.284",
+            "math.sin(query.life_time * 36 - 168) * 0.18",
+            "math.sin(query.life_time * 58.5 - 168) * 0.25"
+          ]
+        }
+      }
+    },
+    "animation.midnight_silver.cape.gliding": {
+      "loop": true,
+      "bones": {
+        "cape_00": {
+          "rotation": [
+            "16 + math.sin(query.life_time * 300 - 0) * 2 + math.sin(query.life_time * 159 - 20) * 0.4",
+            "math.sin(query.life_time * 120 - 0) * 0.5",
+            "math.sin(query.life_time * 195 - 0) * 0.7"
+          ]
+        },
+        "cape_01": {
+          "rotation": [
+            "-0.5 + math.sin(query.life_time * 300 - 42) * 2.5 + math.sin(query.life_time * 159 - 62) * 0.5",
+            "math.sin(query.life_time * 120 - 42) * 0.18",
+            "math.sin(query.life_time * 195 - 42) * 0.25"
+          ]
+        },
+        "cape_02": {
+          "rotation": [
+            "-0.5 + math.sin(query.life_time * 300 - 84) * 3 + math.sin(query.life_time * 159 - 104) * 0.6000000000000001",
+            "math.sin(query.life_time * 120 - 84) * 0.18",
+            "math.sin(query.life_time * 195 - 84) * 0.25"
+          ]
+        },
+        "cape_03": {
+          "rotation": [
+            "-0.5 + math.sin(query.life_time * 300 - 126) * 3.5 + math.sin(query.life_time * 159 - 146) * 0.7000000000000001",
+            "math.sin(query.life_time * 120 - 126) * 0.18",
+            "math.sin(query.life_time * 195 - 126) * 0.25"
+          ]
+        },
+        "cape_04": {
+          "rotation": [
+            "-0.5 + math.sin(query.life_time * 300 - 168) * 4 + math.sin(query.life_time * 159 - 188) * 0.8",
+            "math.sin(query.life_time * 120 - 168) * 0.18",
+            "math.sin(query.life_time * 195 - 168) * 0.25"
+          ]
+        }
+      }
+    },
+    "animation.midnight_silver.cape.running": {
+      "loop": true,
+      "bones": {
+        "cape_00": {
+          "rotation": [
+            "66 + math.sin(query.life_time * 230 - 0) * 1.7 + math.sin(query.life_time * 121.9 - 20) * 0.34",
+            "math.sin(query.life_time * 92 - 0) * 0.5",
+            "math.sin(query.life_time * 149.5 - 0) * 0.7"
+          ]
+        },
+        "cape_01": {
+          "rotation": [
+            "-1.5 + math.sin(query.life_time * 230 - 42) * 2.15 + math.sin(query.life_time * 121.9 - 62) * 0.43",
+            "math.sin(query.life_time * 92 - 42) * 0.18",
+            "math.sin(query.life_time * 149.5 - 42) * 0.25"
+          ]
+        },
+        "cape_02": {
+          "rotation": [
+            "-1.5 + math.sin(query.life_time * 230 - 84) * 2.6 + math.sin(query.life_time * 121.9 - 104) * 0.52",
+            "math.sin(query.life_time * 92 - 84) * 0.18",
+            "math.sin(query.life_time * 149.5 - 84) * 0.25"
+          ]
+        },
+        "cape_03": {
+          "rotation": [
+            "-1.5 + math.sin(query.life_time * 230 - 126) * 3.05 + math.sin(query.life_time * 121.9 - 146) * 0.61",
+            "math.sin(query.life_time * 92 - 126) * 0.18",
+            "math.sin(query.life_time * 149.5 - 126) * 0.25"
+          ]
+        },
+        "cape_04": {
+          "rotation": [
+            "-1.5 + math.sin(query.life_time * 230 - 168) * 3.5 + math.sin(query.life_time * 121.9 - 188) * 0.7000000000000001",
+            "math.sin(query.life_time * 92 - 168) * 0.18",
+            "math.sin(query.life_time * 149.5 - 168) * 0.25"
+          ]
+        }
+      }
+    },
+    "animation.midnight_silver.cape.walking": {
+      "loop": true,
+      "bones": {
+        "cape_00": {
+          "rotation": [
+            "(66 + math.sin(query.life_time * 230 - 0) * 1.7 + math.sin(query.life_time * 121.9 - 20) * 0.34) * 0.6",
+            "(math.sin(query.life_time * 92 - 0) * 0.5) * 0.6",
+            "(math.sin(query.life_time * 149.5 - 0) * 0.7) * 0.6"
+          ]
+        },
+        "cape_01": {
+          "rotation": [
+            "(-1.5 + math.sin(query.life_time * 230 - 42) * 2.15 + math.sin(query.life_time * 121.9 - 62) * 0.43) * 0.6",
+            "(math.sin(query.life_time * 92 - 42) * 0.18) * 0.6",
+            "(math.sin(query.life_time * 149.5 - 42) * 0.25) * 0.6"
+          ]
+        },
+        "cape_02": {
+          "rotation": [
+            "(-1.5 + math.sin(query.life_time * 230 - 84) * 2.6 + math.sin(query.life_time * 121.9 - 104) * 0.52) * 0.6",
+            "(math.sin(query.life_time * 92 - 84) * 0.18) * 0.6",
+            "(math.sin(query.life_time * 149.5 - 84) * 0.25) * 0.6"
+          ]
+        },
+        "cape_03": {
+          "rotation": [
+            "(-1.5 + math.sin(query.life_time * 230 - 126) * 3.05 + math.sin(query.life_time * 121.9 - 146) * 0.61) * 0.6",
+            "(math.sin(query.life_time * 92 - 126) * 0.18) * 0.6",
+            "(math.sin(query.life_time * 149.5 - 126) * 0.25) * 0.6"
+          ]
+        },
+        "cape_04": {
+          "rotation": [
+            "(-1.5 + math.sin(query.life_time * 230 - 168) * 3.5 + math.sin(query.life_time * 121.9 - 188) * 0.7000000000000001) * 0.6",
+            "(math.sin(query.life_time * 92 - 168) * 0.18) * 0.6",
+            "(math.sin(query.life_time * 149.5 - 168) * 0.25) * 0.6"
+          ]
+        }
+      }
+    }
+  }
+}

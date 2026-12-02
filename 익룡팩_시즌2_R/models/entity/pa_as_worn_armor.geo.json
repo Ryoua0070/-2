@@ -1,0 +1,7696 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_helmet",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j",
+          "parent": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.1,
+              "uv": [
+                0,
+                148
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                128
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_helmet_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                256,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.125,
+              "uv": [
+                256,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_chestplate",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j1",
+          "parent": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                166
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                30,
+                160
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j2",
+          "parent": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                148
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j3",
+          "parent": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                128
+              ]
+            },
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                166
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_chestplate_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                286,
+                32
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                256,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                318,
+                20
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                296,
+                0
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                320,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                318,
+                38
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_leggings",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j1",
+          "parent": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                212
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j2",
+          "parent": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                180
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j3",
+          "parent": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                197
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_leggings_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                256,
+                84
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                302,
+                52
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                302,
+                69
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_boots",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j1",
+          "parent": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                180
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                184
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "d62l96j2",
+          "parent": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                196
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                198
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.leather_boots_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                278,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                256,
+                56
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                278,
+                68
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                256,
+                70
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_helmet",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.1,
+              "uv": [
+                0,
+                20
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1,
+                8,
+                -1
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "uv": [
+                89,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                10,
+                -2
+              ],
+              "size": [
+                4,
+                2,
+                4
+              ],
+              "uv": [
+                89,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_helmet_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.125,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_chestplate",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                -2.25,
+                -3
+              ],
+              "size": [
+                4,
+                5,
+                6
+              ],
+              "pivot": [
+                -0.5,
+                2.25,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "inflate": 0.25,
+              "uv": [
+                62,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -2.25,
+                -3
+              ],
+              "size": [
+                4,
+                5,
+                6
+              ],
+              "pivot": [
+                0.5,
+                2.25,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "inflate": 0.25,
+              "uv": [
+                62,
+                37
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_chestplate_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                -2.25,
+                -3
+              ],
+              "size": [
+                4,
+                5,
+                6
+              ],
+              "pivot": [
+                -0.5,
+                2.25,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "inflate": 0.275,
+              "uv": [
+                62,
+                19
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -2.25,
+                -3
+              ],
+              "size": [
+                4,
+                5,
+                6
+              ],
+              "pivot": [
+                0.5,
+                2.25,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "inflate": 0.275,
+              "uv": [
+                62,
+                37
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_leggings",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ]
+            },
+            {
+              "origin": [
+                -4.75,
+                -14.25,
+                -3
+              ],
+              "size": [
+                3,
+                5,
+                6
+              ],
+              "pivot": [
+                -2.75,
+                -9.25,
+                -0.5
+              ],
+              "rotation": [
+                0,
+                0,
+                17.5
+              ],
+              "mirror": true,
+              "uv": [
+                28,
+                84
+              ]
+            },
+            {
+              "origin": [
+                1.75,
+                -14.25,
+                -3
+              ],
+              "size": [
+                3,
+                5,
+                6
+              ],
+              "pivot": [
+                2.75,
+                -9.25,
+                -0.5
+              ],
+              "rotation": [
+                0,
+                0,
+                -17.5
+              ],
+              "uv": [
+                28,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -7.25,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                0,
+                -1.25,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.25,
+              "uv": [
+                66,
+                79
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -7.25,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "inflate": -0.25,
+              "uv": [
+                66,
+                61
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_leggings_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -10,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -10,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_boots",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                68
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.copper_boots_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                68
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_helmet",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.06,
+                2.9525,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                6.32,
+                10.52
+              ],
+              "inflate": 0.2,
+              "uv": [
+                36,
+                16
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.1,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_helmet_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.06,
+                2.9525,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                6.32,
+                10.52
+              ],
+              "inflate": 0.225,
+              "uv": [
+                36,
+                16
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.125,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_chestplate",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                30,
+                32
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_chestplate_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                30,
+                32
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_leggings",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                69
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_leggings_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                69
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_boots",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                68
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.iron_boots_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                68
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_helmet",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.1,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_helmet_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.125,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_chestplate",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_chestplate_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_leggings",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -10,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -10,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_leggings_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -10,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -10,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2.5,
+                -8.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_boots",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                68
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.chainmail_boots_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                68
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_helmet",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.06,
+                2.9525,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                7.32,
+                10.52
+              ],
+              "inflate": 0.2,
+              "uv": [
+                36,
+                15
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.1,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_helmet_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -1.06,
+                2.9525,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                7.32,
+                10.52
+              ],
+              "inflate": 0.225,
+              "uv": [
+                36,
+                15
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.125,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_chestplate",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_chestplate_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_leggings",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_leggings_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_boots",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                70
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                56
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.golden_boots_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                70
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                56
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_helmet",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.1,
+              "uv": [
+                0,
+                20
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.06,
+                3.2025,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                5.32,
+                10.52
+              ],
+              "inflate": 0.2,
+              "uv": [
+                36,
+                17
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_helmet_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -0.5,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.125,
+              "uv": [
+                0,
+                20
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -1.06,
+                3.2025,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                5.32,
+                10.52
+              ],
+              "inflate": 0.225,
+              "uv": [
+                36,
+                17
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_chestplate",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ]
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_chestplate_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                30,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                62,
+                20
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                -1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -7.5
+              ],
+              "uv": [
+                40,
+                0
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -2.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                5,
+                5
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                62,
+                38
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "pivot": [
+                1.5,
+                2.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                7.5
+              ],
+              "uv": [
+                64,
+                0
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_leggings",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_leggings_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_boots",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                70
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                56
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.diamond_boots_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                70
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                56
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                10,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_helmet",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.15,
+                5.5275,
+                -1
+              ],
+              "size": [
+                3.15,
+                2.1,
+                2
+              ],
+              "mirror": true,
+              "uv": [
+                50,
+                15
+              ]
+            },
+            {
+              "origin": [
+                5,
+                5.5275,
+                -1
+              ],
+              "size": [
+                3.15,
+                2.1,
+                2
+              ],
+              "uv": [
+                50,
+                15
+              ]
+            },
+            {
+              "origin": [
+                -1.06,
+                2.4525,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                7.32,
+                10.52
+              ],
+              "inflate": 0.2,
+              "uv": [
+                36,
+                15
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1.5,
+                -5
+              ],
+              "size": [
+                10,
+                10.1,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -1,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.1,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_helmet_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            -0.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.15,
+                5.5275,
+                -1
+              ],
+              "size": [
+                3.15,
+                2.1,
+                2
+              ],
+              "mirror": true,
+              "uv": [
+                50,
+                15
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                5,
+                5.5275,
+                -1
+              ],
+              "size": [
+                3.15,
+                2.1,
+                2
+              ],
+              "uv": [
+                50,
+                15
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -1.06,
+                2.4525,
+                -5.26
+              ],
+              "size": [
+                2.12,
+                7.32,
+                10.52
+              ],
+              "inflate": 0.225,
+              "uv": [
+                36,
+                15
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                -1.5,
+                -5
+              ],
+              "size": [
+                10,
+                10,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -4.5,
+                -1,
+                -4.5
+              ],
+              "size": [
+                9,
+                9,
+                9
+              ],
+              "inflate": 0.125,
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_chestplate",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                30,
+                32
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "inflate": 0.02,
+              "mirror": true,
+              "uv": [
+                64,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.75,
+                -6,
+                -2.5
+              ],
+              "size": [
+                5,
+                4,
+                5
+              ],
+              "pivot": [
+                0.75,
+                -5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -10
+              ],
+              "mirror": true,
+              "uv": [
+                82,
+                21
+              ]
+            },
+            {
+              "origin": [
+                -1.75,
+                -1,
+                -3
+              ],
+              "size": [
+                8,
+                6,
+                6
+              ],
+              "pivot": [
+                5.25,
+                2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -25
+              ],
+              "inflate": 0.1,
+              "mirror": true,
+              "uv": [
+                82,
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "inflate": 0.02,
+              "uv": [
+                40,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6.25,
+                -1,
+                -3
+              ],
+              "size": [
+                8,
+                6,
+                6
+              ],
+              "pivot": [
+                -5.25,
+                2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                25
+              ],
+              "inflate": 0.1,
+              "uv": [
+                82,
+                31
+              ]
+            },
+            {
+              "origin": [
+                -3.25,
+                -6,
+                -2.5
+              ],
+              "size": [
+                5,
+                4,
+                5
+              ],
+              "pivot": [
+                -0.75,
+                -5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                10
+              ],
+              "uv": [
+                82,
+                21
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_chestplate_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                -13,
+                -3
+              ],
+              "size": [
+                10,
+                14,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                30,
+                32
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                13,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "inflate": 0.045,
+              "mirror": true,
+              "uv": [
+                64,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.75,
+                -6,
+                -2.5
+              ],
+              "size": [
+                5,
+                4,
+                5
+              ],
+              "pivot": [
+                0.75,
+                -5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -10
+              ],
+              "mirror": true,
+              "uv": [
+                82,
+                21
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -1.75,
+                -1,
+                -3
+              ],
+              "size": [
+                8,
+                6,
+                6
+              ],
+              "pivot": [
+                5.25,
+                2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -25
+              ],
+              "inflate": 0.125,
+              "mirror": true,
+              "uv": [
+                82,
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightarm",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                -3,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "inflate": 0.045,
+              "uv": [
+                40,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -6.25,
+                -1,
+                -3
+              ],
+              "size": [
+                8,
+                6,
+                6
+              ],
+              "pivot": [
+                -5.25,
+                2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                25
+              ],
+              "inflate": 0.125,
+              "uv": [
+                82,
+                31
+              ]
+            },
+            {
+              "origin": [
+                -3.25,
+                -6,
+                -2.5
+              ],
+              "size": [
+                5,
+                4,
+                5
+              ],
+              "pivot": [
+                -0.75,
+                -5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                10
+              ],
+              "uv": [
+                82,
+                21
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_leggings",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -5.5,
+                -2.5
+              ],
+              "size": [
+                7,
+                3,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                82,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": -0.01,
+              "uv": [
+                46,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                -5.5,
+                -2.5
+              ],
+              "size": [
+                7,
+                3,
+                5
+              ],
+              "mirror": true,
+              "uv": [
+                82,
+                43
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_leggings_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                6,
+                5
+              ],
+              "uv": [
+                0,
+                84
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                66,
+                74
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                69
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                -5.5,
+                -2.5
+              ],
+              "size": [
+                7,
+                3,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "uv": [
+                82,
+                43
+              ],
+              "inflate": 0.025
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -11,
+                -3
+              ],
+              "size": [
+                6,
+                12,
+                6
+              ],
+              "uv": [
+                66,
+                56
+              ],
+              "inflate": 0.025
+            },
+            {
+              "origin": [
+                -2.5,
+                -9.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                10,
+                5
+              ],
+              "inflate": 0.015000000000000001,
+              "uv": [
+                46,
+                52
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                -5.5,
+                -2.5
+              ],
+              "size": [
+                7,
+                3,
+                5
+              ],
+              "mirror": true,
+              "uv": [
+                82,
+                43
+              ],
+              "inflate": 0.025
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_boots",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                11,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "mirror": true,
+              "uv": [
+                22,
+                67
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                11,
+                6
+              ],
+              "inflate": 0.01,
+              "uv": [
+                22,
+                67
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.01,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.pa.as_worn.netherite_boots_trim",
+        "texture_width": 384,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "5meeq"
+        },
+        {
+          "name": "leftleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                11,
+                6
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "mirror": true,
+              "uv": [
+                22,
+                67
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "pivot": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -0.1,
+                0
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "name": "rightleg",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                -13,
+                -3
+              ],
+              "size": [
+                6,
+                11,
+                6
+              ],
+              "inflate": 0.035,
+              "uv": [
+                22,
+                67
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                -12.5,
+                -2.5
+              ],
+              "size": [
+                5,
+                9,
+                5
+              ],
+              "inflate": 0.035,
+              "uv": [
+                0,
+                56
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

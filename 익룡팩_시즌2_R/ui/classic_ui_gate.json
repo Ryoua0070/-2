@@ -1,0 +1,104 @@
+{
+  "namespace": "classic_ui_gate",
+  "overlay": {
+    "type": "input_panel",
+    "size": ["100%", "87.80488%"],
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "layer": 20,
+    "visible": false,
+    "modal": false,
+    "prevent_touch_input": true,
+    "consume_hover_events": true,
+    "always_listen_to_input": false,
+    "always_handle_pointer": false,
+    "bindings": [
+      {
+        "binding_type": "global",
+        "binding_name": "#hud_visible_not_centered",
+        "binding_name_override": "#visible",
+        "binding_condition": "always"
+      }
+    ],
+    "controls": [
+      {
+        "notice": {
+          "type": "panel",
+          "size": ["210%y", "69.44444%"],
+          "max_size": ["96%", "100%"],
+          "offset": [0, "-6.94444%"],
+          "layer": 1,
+          "controls": [
+            {
+              "backdrop": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [0, 0, 0],
+                "alpha": 0.8,
+                "size": ["100% + 40px", "100% + 40px"],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": -1
+              }
+            },
+            {
+              "heading": {
+                "type": "label",
+                "text": "※경고※ §b클래식 UI§r로 변경해 주세요",
+                "localize": false,
+                "font_scale_factor": 1.8,
+                "color": [1.0, 0.8, 0.3],
+                "shadow": true,
+                "size": ["100%", "20%"],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, "5%"],
+                "text_alignment": "center"
+              }
+            },
+            {
+              "instructions": {
+                "type": "label",
+                "text": "현재 UI가 §b포켓§r으로 감지되었습니다.\n\n§b설정 → 비디오 → UI 프로필§r에서\n§b클래식§r으로 바꿔주세요.\n\n자세한 사항은 관리자에게 문의하세요.",
+                "localize": false,
+                "color": [0.92, 0.94, 0.97],
+                "size": ["100%", "47%"],
+                "offset": [0, "-1%"],
+                "text_alignment": "center"
+              }
+            },
+            {
+              "menu_hint": {
+                "type": "label",
+                "text": "화면 상단의 §b일시정지 메인 메뉴 ( ESC ) → 설정§r",
+                "localize": false,
+                "color": [1.0, 0.8, 0.3],
+                "text_alignment": "center",
+                "size": ["100%", "12%"],
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, "-21%"],
+                "layer": 2
+              }
+            },
+            {
+              "fallback": {
+                "type": "label",
+                "text": "§b클래식§r으로 바꾸고 게임으로 돌아오면 안내가 사라집니다.",
+                "localize": false,
+                "font_size": "small",
+                "font_scale_factor": 2.2,
+                "color": [0.65, 0.7, 0.77],
+                "size": ["100% + 40px", "18%"],
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, "-6%"],
+                "text_alignment": "center"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:sapphire",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pa:sapphire",
+      "minecraft:display_name": {
+        "value": "사파이어"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

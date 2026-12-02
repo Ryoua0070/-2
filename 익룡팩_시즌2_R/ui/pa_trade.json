@@ -1,0 +1,823 @@
+{
+  "namespace": "pa_trade",
+  "status_lamp_face": {
+    "$show_lamp_hover|default": false,
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "lamp_img": {
+          "type": "image",
+          "bilinear": false,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "hover_tooltip@common.hover_text": {
+          "ignored": "(not $show_lamp_hover)",
+          "layer": 120,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#hover_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hover_text = ''))",
+              "target_property_name": "#visible",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "status_lamp_btn@common.button": {
+    "$focus_enabled": false,
+    "$pressed_button_name": "button.form_button_click",
+    "size": [
+      18,
+      18
+    ],
+    "layer": 15,
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "default@pa_trade.status_lamp_face": {
+          "$show_lamp_hover": false
+        }
+      },
+      {
+        "hover@pa_trade.status_lamp_face": {
+          "$show_lamp_hover": true
+        }
+      },
+      {
+        "pressed@pa_trade.status_lamp_face": {
+          "$show_lamp_hover": false
+        }
+      }
+    ]
+  },
+  "action_icon_face": {
+    "$act_tex|default": "textures/ui/pa_trade/btn_add_idle",
+    "$show_act_hover|default": false,
+    "type": "image",
+    "texture": "$act_tex",
+    "bilinear": false,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 2,
+    "controls": [
+      {
+        "hover_tooltip@common.hover_text": {
+          "ignored": "(not $show_act_hover)",
+          "layer": 120,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#hover_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hover_text = ''))",
+              "target_property_name": "#visible",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "action_icon_btn@common.button": {
+    "$idle_tex|default": "textures/ui/pa_trade/btn_add_idle",
+    "$hover_tex|default": "textures/ui/pa_trade/btn_add_hover",
+    "$pressed_tex|default": "textures/ui/pa_trade/btn_add_pressed",
+    "$focus_enabled": false,
+    "$pressed_button_name": "button.form_button_click",
+    "size": [
+      28,
+      28
+    ],
+    "layer": 20,
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "controls": [
+      {
+        "default@pa_trade.action_icon_face": {
+          "$act_tex": "$idle_tex",
+          "$show_act_hover": false
+        }
+      },
+      {
+        "hover@pa_trade.action_icon_face": {
+          "$act_tex": "$hover_tex",
+          "$show_act_hover": true
+        }
+      },
+      {
+        "pressed@pa_trade.action_icon_face": {
+          "$act_tex": "$pressed_tex",
+          "$show_act_hover": false
+        }
+      }
+    ]
+  },
+  "root": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "dim_bg": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.52,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "screen_exit_layer": {
+          "type": "collection_panel",
+          "collection_name": "form_buttons",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 60,
+          "controls": [
+            {
+              "mobile_exit_btn@common.button": {
+                "collection_index": 0,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  6,
+                  6
+                ],
+                "size": [
+                  22,
+                  22
+                ],
+                "layer": 60,
+                "$focus_enabled": false,
+                "$pressed_button_name": "button.form_button_click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "default@pa_user_shop.close_button_face": {
+                      "$close_tex": "textures/ui/pa_exchange/close_idle"
+                    }
+                  },
+                  {
+                    "hover@pa_user_shop.close_button_face": {
+                      "$close_tex": "textures/ui/pa_exchange/close_hover"
+                    }
+                  },
+                  {
+                    "pressed@pa_user_shop.close_button_face": {
+                      "$close_tex": "textures/ui/pa_exchange/close_hover"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "trade_container": {
+          "type": "panel",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            280,
+            180
+          ],
+          "max_size": [
+            "94%",
+            "92%"
+          ],
+          "layer": 5,
+          "controls": [
+            {
+              "panels_row": {
+                "type": "panel",
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "size": [
+                  280,
+                  142
+                ],
+                "layer": 5,
+                "controls": [
+                  {
+                    "left_panel": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_exchange/frame_bg",
+                      "nineslice_size": 6,
+                      "bilinear": false,
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
+                      "size": [
+                        124,
+                        142
+                      ],
+                      "layer": 5,
+                      "controls": [
+                        {
+                          "nick_bar": {
+                            "type": "collection_panel",
+                            "collection_name": "form_buttons",
+                            "anchor_from": "top_middle",
+                            "anchor_to": "top_middle",
+                            "offset": [
+                              0,
+                              8
+                            ],
+                            "size": [
+                              108,
+                              20
+                            ],
+                            "layer": 10,
+                            "controls": [
+                              {
+                                "nick_bg": {
+                                  "type": "image",
+                                  "texture": "textures/ui/pa_exchange/header_bar",
+                                  "nineslice_size": 4,
+                                  "bilinear": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "nick_label": {
+                                  "type": "label",
+                                  "collection_index": 1,
+                                  "text": "#form_button_text",
+                                  "localize": false,
+                                  "size": [
+                                    "100% - 8px",
+                                    "default"
+                                  ],
+                                  "anchor_from": "center",
+                                  "anchor_to": "center",
+                                  "font_type": "MinecraftRegular",
+                                  "font_scale_factor": 0.92,
+                                  "text_alignment": "center",
+                                  "shadow": true,
+                                  "color": [
+                                    0.98,
+                                    0.95,
+                                    0.88
+                                  ],
+                                  "layer": 5,
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#form_button_text",
+                                      "binding_type": "collection",
+                                      "binding_collection_name": "form_buttons",
+                                      "binding_condition": "always_when_visible"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "grid_box": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.06,
+                              0.06,
+                              0.08
+                            ],
+                            "anchor_from": "top_middle",
+                            "anchor_to": "top_middle",
+                            "offset": [
+                              0,
+                              32
+                            ],
+                            "size": [
+                              108,
+                              82
+                            ],
+                            "layer": 10,
+                            "controls": [
+                              {
+                                "grid_rows": {
+                                  "type": "stack_panel",
+                                  "orientation": "vertical",
+                                  "anchor_from": "center",
+                                  "anchor_to": "center",
+                                  "size": [
+                                    104,
+                                    78
+                                  ],
+                                  "layer": 12,
+                                  "controls": [
+                                    {
+                                      "row_0": {
+                                        "type": "stack_panel",
+                                        "orientation": "horizontal",
+                                        "collection_name": "form_buttons",
+                                        "size": [
+                                          104,
+                                          26
+                                        ],
+                                        "controls": [
+                                          {
+                                            "slot_3@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 3
+                                            }
+                                          },
+                                          {
+                                            "slot_4@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 4
+                                            }
+                                          },
+                                          {
+                                            "slot_5@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 5
+                                            }
+                                          },
+                                          {
+                                            "slot_6@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 6
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "row_1": {
+                                        "type": "stack_panel",
+                                        "orientation": "horizontal",
+                                        "collection_name": "form_buttons",
+                                        "size": [
+                                          104,
+                                          26
+                                        ],
+                                        "controls": [
+                                          {
+                                            "slot_7@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 7
+                                            }
+                                          },
+                                          {
+                                            "slot_8@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 8
+                                            }
+                                          },
+                                          {
+                                            "slot_9@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 9
+                                            }
+                                          },
+                                          {
+                                            "slot_10@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 10
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "row_2": {
+                                        "type": "stack_panel",
+                                        "orientation": "horizontal",
+                                        "collection_name": "form_buttons",
+                                        "size": [
+                                          104,
+                                          26
+                                        ],
+                                        "controls": [
+                                          {
+                                            "slot_11@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 11
+                                            }
+                                          },
+                                          {
+                                            "slot_12@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 12
+                                            }
+                                          },
+                                          {
+                                            "slot_13@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 13
+                                            }
+                                          },
+                                          {
+                                            "slot_14@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 14
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "status_holder": {
+                            "type": "collection_panel",
+                            "collection_name": "form_buttons",
+                            "anchor_from": "bottom_middle",
+                            "anchor_to": "bottom_middle",
+                            "offset": [
+                              0,
+                              -7
+                            ],
+                            "size": [
+                              18,
+                              18
+                            ],
+                            "layer": 15,
+                            "controls": [
+                              {
+                                "status_btn@pa_trade.status_lamp_btn": {
+                                  "collection_index": 27
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "center_arrows": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_trade/exchange_arrows",
+                      "bilinear": false,
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": [
+                        24,
+                        40
+                      ],
+                      "layer": 10
+                    }
+                  },
+                  {
+                    "right_panel": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_exchange/frame_bg",
+                      "nineslice_size": 6,
+                      "bilinear": false,
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle",
+                      "size": [
+                        124,
+                        142
+                      ],
+                      "layer": 5,
+                      "controls": [
+                        {
+                          "nick_bar": {
+                            "type": "collection_panel",
+                            "collection_name": "form_buttons",
+                            "anchor_from": "top_middle",
+                            "anchor_to": "top_middle",
+                            "offset": [
+                              0,
+                              8
+                            ],
+                            "size": [
+                              108,
+                              20
+                            ],
+                            "layer": 10,
+                            "controls": [
+                              {
+                                "nick_bg": {
+                                  "type": "image",
+                                  "texture": "textures/ui/pa_exchange/header_bar",
+                                  "nineslice_size": 4,
+                                  "bilinear": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "nick_label": {
+                                  "type": "label",
+                                  "collection_index": 2,
+                                  "text": "#form_button_text",
+                                  "localize": false,
+                                  "size": [
+                                    "100% - 8px",
+                                    "default"
+                                  ],
+                                  "anchor_from": "center",
+                                  "anchor_to": "center",
+                                  "font_type": "MinecraftRegular",
+                                  "font_scale_factor": 0.92,
+                                  "text_alignment": "center",
+                                  "shadow": true,
+                                  "color": [
+                                    0.98,
+                                    0.95,
+                                    0.88
+                                  ],
+                                  "layer": 5,
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#form_button_text",
+                                      "binding_type": "collection",
+                                      "binding_collection_name": "form_buttons",
+                                      "binding_condition": "always_when_visible"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "grid_box": {
+                            "type": "image",
+                            "texture": "textures/ui/White",
+                            "color": [
+                              0.06,
+                              0.06,
+                              0.08
+                            ],
+                            "anchor_from": "top_middle",
+                            "anchor_to": "top_middle",
+                            "offset": [
+                              0,
+                              32
+                            ],
+                            "size": [
+                              108,
+                              82
+                            ],
+                            "layer": 10,
+                            "controls": [
+                              {
+                                "grid_rows": {
+                                  "type": "stack_panel",
+                                  "orientation": "vertical",
+                                  "anchor_from": "center",
+                                  "anchor_to": "center",
+                                  "size": [
+                                    104,
+                                    78
+                                  ],
+                                  "layer": 12,
+                                  "controls": [
+                                    {
+                                      "row_0": {
+                                        "type": "stack_panel",
+                                        "orientation": "horizontal",
+                                        "collection_name": "form_buttons",
+                                        "size": [
+                                          104,
+                                          26
+                                        ],
+                                        "controls": [
+                                          {
+                                            "slot_15@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 15
+                                            }
+                                          },
+                                          {
+                                            "slot_16@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 16
+                                            }
+                                          },
+                                          {
+                                            "slot_17@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 17
+                                            }
+                                          },
+                                          {
+                                            "slot_18@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 18
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "row_1": {
+                                        "type": "stack_panel",
+                                        "orientation": "horizontal",
+                                        "collection_name": "form_buttons",
+                                        "size": [
+                                          104,
+                                          26
+                                        ],
+                                        "controls": [
+                                          {
+                                            "slot_19@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 19
+                                            }
+                                          },
+                                          {
+                                            "slot_20@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 20
+                                            }
+                                          },
+                                          {
+                                            "slot_21@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 21
+                                            }
+                                          },
+                                          {
+                                            "slot_22@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 22
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "row_2": {
+                                        "type": "stack_panel",
+                                        "orientation": "horizontal",
+                                        "collection_name": "form_buttons",
+                                        "size": [
+                                          104,
+                                          26
+                                        ],
+                                        "controls": [
+                                          {
+                                            "slot_23@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 23
+                                            }
+                                          },
+                                          {
+                                            "slot_24@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 24
+                                            }
+                                          },
+                                          {
+                                            "slot_25@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 25
+                                            }
+                                          },
+                                          {
+                                            "slot_26@pa_user_shop.grid_slot_cell": {
+                                              "collection_index": 26
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "status_holder": {
+                            "type": "collection_panel",
+                            "collection_name": "form_buttons",
+                            "anchor_from": "bottom_middle",
+                            "anchor_to": "bottom_middle",
+                            "offset": [
+                              0,
+                              -7
+                            ],
+                            "size": [
+                              18,
+                              18
+                            ],
+                            "layer": 15,
+                            "controls": [
+                              {
+                                "status_btn@pa_trade.status_lamp_btn": {
+                                  "collection_index": 28
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "actions_bar": {
+                "type": "collection_panel",
+                "collection_name": "form_buttons",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "size": [
+                  112,
+                  28
+                ],
+                "layer": 20,
+                "controls": [
+                  {
+                    "btn_add@pa_trade.action_icon_btn": {
+                      "collection_index": 29,
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
+                      "$idle_tex": "textures/ui/pa_trade/btn_add_idle",
+                      "$hover_tex": "textures/ui/pa_trade/btn_add_hover",
+                      "$pressed_tex": "textures/ui/pa_trade/btn_add_pressed"
+                    }
+                  },
+                  {
+                    "btn_accept@pa_trade.action_icon_btn": {
+                      "collection_index": 30,
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "$idle_tex": "textures/ui/pa_trade/btn_accept_idle",
+                      "$hover_tex": "textures/ui/pa_trade/btn_accept_hover",
+                      "$pressed_tex": "textures/ui/pa_trade/btn_accept_pressed"
+                    }
+                  },
+                  {
+                    "btn_reject@pa_trade.action_icon_btn": {
+                      "collection_index": 31,
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle",
+                      "$idle_tex": "textures/ui/pa_trade/btn_reject_idle",
+                      "$hover_tex": "textures/ui/pa_trade/btn_reject_hover",
+                      "$pressed_tex": "textures/ui/pa_trade/btn_reject_pressed"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

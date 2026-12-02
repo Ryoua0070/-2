@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.opal_angel.wings": {
+      "materials": [
+        {
+          "*": "query.is_enchanted ? Material.opal_angel_enchanted : Material.opal_angel"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_10",
+        "Texture.enchanted"
+      ],
+      "geometry": "Geometry.opal_angel"
+    }
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "namespace": "chat",
+  "chat_bottom_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_after",
+        "control_name": "chat_settings",
+        "value": [
+          {
+            "detection_channel@chat.detection_channel_selector": {}
+          }
+        ]
+      }
+    ]
+  },
+  "detection_channel_selector": {
+    "type": "panel",
+    "size": [
+      62,
+      27
+    ],
+    "layer": 120,
+    "controls": [
+      {
+        "open@common_toggles.light_text_toggle": {
+          "$toggle_view_binding_name": "detection_channel_open_state",
+          "$toggle_group_forced_index": 0,
+          "$toggle_group_default_selected": 1,
+          "size": [
+            "96.77419%",
+            "100%"
+          ],
+          "$radio_toggle_group": true,
+          "$button_text": "채널 ▲",
+          "$toggle_name": "detection_channel_visibility"
+        }
+      },
+      {
+        "close_panel": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "target_property_name": "#visible",
+              "source_property_name": "#toggle_state",
+              "source_control_name": "detection_channel_open_state"
+            }
+          ],
+          "type": "panel",
+          "layer": 2,
+          "size": [
+            "96.77419%",
+            "100%"
+          ],
+          "controls": [
+            {
+              "close@common_toggles.light_text_toggle": {
+                "$toggle_view_binding_name": "detection_channel_header_closed_state",
+                "$toggle_group_forced_index": 2,
+                "$toggle_group_default_selected": 1,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "$radio_toggle_group": true,
+                "$button_text": "채널 ▼",
+                "$toggle_name": "detection_channel_visibility"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "detection_channel_menu": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "125%y",
+      "39.02439%"
+    ],
+    "layer": 110,
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "offset": [
+      0,
+      "-8.23171%"
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "target_property_name": "#visible",
+        "source_property_name": "#toggle_state",
+        "source_control_name": "detection_channel_open_state"
+      }
+    ],
+    "controls": [
+      {
+        "normal@chat.detection_channel_choice": {
+          "$channel_label": "현재 장소",
+          "$channel_command": "", "size": ["100%","20%x"]
+        }
+      },
+      {
+        "megaphone@chat.detection_channel_choice": {
+          "$channel_label": "확성기",
+          "$channel_command": "", "size": ["100%","20%x"]
+        }
+      },
+      {
+        "whisper@chat.detection_whisper_toggle": {"size": ["100%","20%x"]}
+      },
+      {
+        "save@chat.detection_channel_save": {"size": ["100%","20%x"]}
+      }
+    ]
+  },
+  "detection_channel_dismiss": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 100,
+    "bindings": [
+      {
+        "binding_type": "view",
+        "target_property_name": "#visible",
+        "source_property_name": "#toggle_state",
+        "source_control_name": "detection_channel_open_state"
+      }
+    ],
+    "controls": [
+      {
+        "outside_click@common_toggles.light_template_toggle": {
+          "$unchecked_control": "common.empty_panel",
+          "$checked_hover_control": "common.empty_panel",
+          "$unchecked_locked_control": "common.empty_panel",
+          "$toggle_group_forced_index": 1,
+          "$unchecked_locked_hover_control": "common.empty_panel",
+          "$toggle_name": "detection_channel_visibility",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "$checked_locked_hover_control": "common.empty_panel",
+          "$checked_control": "common.empty_panel",
+          "$radio_toggle_group": true,
+          "$toggle_group_default_selected": 1,
+          "$checked_locked_control": "common.empty_panel",
+          "$button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "mapping_type": "pressed",
+              "to_button_id": "button.menu_select",
+              "consume_event": true
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "mapping_type": "focused",
+              "to_button_id": "button.menu_ok",
+              "consume_event": true
+            }
+          ],
+          "$unchecked_hover_control": "common.empty_panel"
+        }
+      }
+    ]
+  },
+  "chat_screen_content": {
+    "modifications": [
+      {
+        "value": [
+          {
+            "detection_channel_dismiss@chat.detection_channel_dismiss": {}
+          },
+          {
+            "detection_channel_menu@chat.detection_channel_menu": {}
+          },
+          {
+            "detection_whisper_picker@chat.detection_whisper_picker": {}
+          }
+        ],
+        "operation": "insert_back",
+        "array_name": "controls"
+      }
+    ]
+  },
+  "detection_channel_choice": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "20%x"
+    ],
+    "controls": [
+      {
+        "choose@host_options.main_light_button": {
+          "button_mappings": [],
+          "size": [
+            "100%",
+            "93.75%"
+          ],
+          "$button_text": "$channel_label",
+          "$button_offset": [
+            0,
+            0
+          ],
+          "$button_label_offset": [
+            10,
+            0
+          ],
+          "$button_glyph_visible": false,
+          "focus_enabled": false
+        }
+      },
+      {
+        "channel_command_input": {
+          "type": "edit_box",
+          "size": [
+            "100%",
+            "93.75%"
+          ],
+          "text_box_name": "#message_text_box",
+          "text_control": "channel_command_text",
+          "max_length": 256,
+          "focus_enabled": true,
+          "can_be_deselected": true,
+          "always_listening": true,
+          "consume_hover_events": false,
+          "controls": [
+            {
+              "channel_command_text": {
+                "type": "label",
+                "size": [
+                  0,
+                  0
+                ],
+                "visible": false,
+                "localize": false,
+                "text": "#item_name",
+                "property_bag": {
+                  "#channel_command": "$channel_command",
+                  "#property_field": "#item_name"
+                },
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#channel_command",
+                    "target_property_name": "#item_name"
+                  }
+                ]
+              }
+            }
+          ],
+          "button_mappings": [
+            {
+              "handle_select": true,
+              "mapping_type": "pressed",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": false,
+              "from_button_id": "button.menu_select"
+            },
+            {
+              "handle_select": false,
+              "mapping_type": "pressed",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": true,
+              "from_button_id": "button.menu_select"
+            },
+            {
+              "handle_select": true,
+              "mapping_type": "focused",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": false,
+              "from_button_id": "button.menu_ok"
+            },
+            {
+              "handle_select": false,
+              "mapping_type": "focused",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": true,
+              "from_button_id": "button.menu_ok"
+            },
+            {
+              "handle_select": false,
+              "mapping_type": "global",
+              "to_button_id": "button.menu_select",
+              "handle_deselect": true,
+              "from_button_id": "button.menu_cancel"
+            }
+          ],
+          "layer": 10,
+          "selected": "#selected",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#selected and not #selected)",
+              "target_property_name": "#selected"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "detection_channel_save": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "20%x"
+    ],
+    "controls": [
+      {
+        "save_button@host_options.main_light_button": {
+          "$button_glyph_visible": false,
+          "$button_offset": [
+            0,
+            0
+          ],
+          "$button_text": "채널 저장",
+          "button_mappings": [
+            {
+              "mapping_type": "pressed",
+              "from_button_id": "button.menu_select",
+              "scope": "global",
+              "to_button_id": "button.send"
+            },
+            {
+              "mapping_type": "focused",
+              "from_button_id": "button.menu_ok",
+              "scope": "global",
+              "to_button_id": "button.send"
+            }
+          ],
+          "size": [
+            "100%",
+            "93.75%"
+          ],
+          "$button_label_offset": [
+            10,
+            0
+          ],
+          "$default_button_texture": "textures/ui/button_borderless_lighthover",
+          "$default_text_color": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "detection_whisper_toggle": {
+    "size": [
+      "100%",
+      "20%x"
+    ],
+    "controls": [
+      {
+        "toggle@common_toggles.light_text_toggle": {
+          "$button_text": "귓속말 ▶",
+          "$button_type_panel": "host_options.button_content",
+          "$button_label_offset": [10, 0],
+          "$button_glyph_visible": false,
+          "$toggle_name": "detection_whisper_visibility",
+          "size": [
+            "100%",
+            "93.75%"
+          ],
+          "$toggle_view_binding_name": "detection_whisper_open_state",
+          "$toggle_default_state": false
+        }
+      }
+    ],
+    "type": "panel"
+  },
+  "detection_whisper_picker": {
+    "type": "panel",
+    "layer": 115,
+    "offset": [
+      "136.66667%y",
+      "-8.23171%"
+    ],
+    "anchor_to": "bottom_left",
+    "anchor_from": "bottom_left",
+    "size": [
+      "133.33333%y",
+      "36.58537%"
+    ],
+    "controls": [
+      {
+        "title": {
+          "shadow": true,
+          "anchor_to": "top_left",
+          "text": "귓속말 대상 선택",
+          "type": "label",
+          "localize": false,
+          "anchor_from": "top_left",
+          "size": [
+            "100%",
+            "13.33333%"
+          ]
+        }
+      },
+      {
+        "players@host_options.scrolling_panel": {
+          "size": [
+            "100%",
+            "100% - 16px"
+          ],
+          "$main_scrolling_content": "chat.detection_whisper_players"
+        }
+      }
+    ],
+    "property_bag": {
+      "#whisper_menu_open": false,
+      "#channel_menu_open": false
+    },
+    "bindings": [
+      {
+        "source_control_name": "detection_channel_open_state",
+        "binding_type": "view",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#channel_menu_open"
+      },
+      {
+        "source_control_name": "detection_whisper_open_state",
+        "binding_type": "view",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#whisper_menu_open"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#channel_menu_open and #whisper_menu_open)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "detection_whisper_players": {
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "players_grid@host_options.host_grid": {
+          "$grid_item_template": "chat.detection_whisper_player",
+          "$grid_collection_name": "players_collection",
+          "$grid_dimension_binding": "#players_grid_dimension"
+        }
+      }
+    ],
+    "type": "panel"
+  },
+  "detection_whisper_player": {
+    "size": [
+      "100%",
+      "18.75%x"
+    ],
+    "controls": [
+      {
+        "player_banner@host_options.main_dark_button": {
+          "$button_text": "#gamertag",
+          "focus_enabled": false,
+          "$button_content": "host_options.player_button_content",
+          "button_mappings": []
+        }
+      },
+      {
+        "channel_command_input": {
+          "type": "edit_box",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "text_box_name": "#message_text_box",
+          "text_control": "channel_command_text",
+          "max_length": 256,
+          "focus_enabled": true,
+          "can_be_deselected": true,
+          "always_listening": true,
+          "consume_hover_events": false,
+          "controls": [
+            {
+              "channel_command_text": {
+                "type": "label",
+                "size": [
+                  0,
+                  0
+                ],
+                "visible": false,
+                "localize": false,
+                "text": "#item_name",
+                "property_bag": {
+                  "#property_field": "#item_name",
+                  "#gamertag": ""
+                },
+                "bindings": [
+                  {
+                    "binding_name": "#gamertag",
+                    "binding_collection_name": "players_collection",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "('(@' + #gamertag + ')')",
+                    "target_property_name": "#item_name"
+                  }
+                ]
+              }
+            }
+          ],
+          "button_mappings": [
+            {
+              "handle_select": true,
+              "mapping_type": "pressed",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": false,
+              "from_button_id": "button.menu_select"
+            },
+            {
+              "handle_select": false,
+              "mapping_type": "pressed",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": true,
+              "from_button_id": "button.menu_select"
+            },
+            {
+              "handle_select": true,
+              "mapping_type": "focused",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": false,
+              "from_button_id": "button.menu_ok"
+            },
+            {
+              "handle_select": false,
+              "mapping_type": "focused",
+              "to_button_id": "button.keyboard_toggle",
+              "handle_deselect": true,
+              "from_button_id": "button.menu_ok"
+            },
+            {
+              "handle_select": false,
+              "mapping_type": "global",
+              "to_button_id": "button.menu_select",
+              "handle_deselect": true,
+              "from_button_id": "button.menu_cancel"
+            }
+          ],
+          "layer": 10,
+          "selected": "#selected",
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(#selected and not #selected)",
+              "target_property_name": "#selected"
+            }
+          ],
+          "text_edit_box_grid_collection_name": "players_collection"
+        }
+      }
+    ],
+    "type": "panel"
+  }
+}

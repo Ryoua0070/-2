@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pa:end_raid_open_sign",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pa_end_raid_open_sign"
+      },
+      "geometry": {
+        "default": "geometry.pa.end_raid_open_sign"
+      },
+      "animations": {
+        "face_camera": "animation.pa.end_raid_open_sign.face_camera"
+      },
+      "scripts": {
+        "animate": [
+          "face_camera"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

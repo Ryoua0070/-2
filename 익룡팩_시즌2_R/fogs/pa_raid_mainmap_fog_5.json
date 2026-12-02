@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "pa:raid_mainmap_fog_5"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 59,
+        "fog_end": 124,
+        "fog_color": "#4A285E",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

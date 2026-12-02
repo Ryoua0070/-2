@@ -1,0 +1,26 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.trash.bin",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 5,
+				"visible_bounds_height": 4.5,
+				"visible_bounds_offset": [0, 1.75, 0]
+			},
+			"bones": [
+				{
+					"name": "bb_main",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-5, 0, -5], "size": [10, 9, 10], "uv": [0, 14]},
+						{"origin": [-6, 9, -6], "size": [12, 2, 12], "uv": [0, 0]},
+						{"origin": [-1, 11, -1], "size": [2, 2, 2], "uv": [0, 33]}
+					]
+				}
+			]
+		}
+	]
+}

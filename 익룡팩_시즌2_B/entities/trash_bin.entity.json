@@ -1,0 +1,62 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "pa:trash_bin",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "misc"
+    },
+
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "trash_bin"
+        ]
+      },
+
+      "minecraft:collision_box": {
+        "width": 0.8,
+        "height": 1.0
+      },
+
+      "minecraft:inventory": {
+        "container_type": "container",
+        "inventory_size": 27,
+        "can_be_siphoned_from": false,
+        "private": false,
+        "restrict_to_owner": false
+        },
+
+      "minecraft:health": {
+        "value": 1,
+        "max": 1
+      },
+
+      "minecraft:movement": {
+        "value": 0.0
+      },
+
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+
+      "minecraft:nameable": {},
+
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      }
+    }
+  }
+}

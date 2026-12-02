@@ -1,0 +1,33 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "custom:shop_temp_storage",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false
+		},
+		"components": {
+			"minecraft:physics": {
+				"has_gravity": true,
+				"has_collision": true
+			},
+			"minecraft:pushable": {
+				"is_pushable": false
+			},
+			"minecraft:push_through": {
+				"value": 1
+			},
+			"minecraft:inventory": {
+			"container_type": "container",
+			"inventory_size": 27,
+			"can_be_siphoned_from": false,
+			"private": false,
+			"restrict_to_owner": false
+			},
+			"minecraft:knockback_resistance": {
+				"value": 1.0
+			}
+		}
+	}
+}

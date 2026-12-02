@@ -1,0 +1,50 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "익룡팩_시즌2_B",
+    "description": "detection + 익룡 콘텐츠팩(행동팩)",
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ],
+    "uuid": "9a262b61-db41-42d5-90cc-d243eb5a7947",
+    "version": [
+      1,
+      0,
+      7
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "13ce075d-875a-4b18-b4ac-0d67d84a0bcb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "55c05ec7-95ee-492c-b056-c33fff5adb06",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "beta"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "beta"
+    }
+  ]
+}

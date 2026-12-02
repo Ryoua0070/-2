@@ -1,0 +1,37 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pa.enhanced_potion.first": {
+      "loop": true,
+      "bones": {
+        "bottle": {
+          "position": [
+            "-3.0 * v.pa_drink_t",
+            "25.0 + 5.2 * v.pa_drink_t + 0.55 * v.pa_drink_bob",
+            "-1.5 * v.pa_drink_t + 0.2 * v.pa_drink_bob"
+          ],
+          "rotation": [
+            "85.0 - 35.0 * v.pa_drink_t - 5.0 * v.pa_drink_bob",
+            "45.0 - 20.0 * v.pa_drink_t",
+            "-10.0 + 38.0 * v.pa_drink_t + 3.5 * v.pa_drink_bob"
+          ],
+          "scale": 0.95
+        }
+      }
+    },
+    "animation.pa.enhanced_potion.third": {
+      "loop": true,
+      "bones": {
+        "bottle": {
+          "position": [0, 24, -2.5],
+          "rotation": [
+            "50.0 - 70.0 * v.pa_drink_t - 4.0 * v.pa_drink_bob",
+            0,
+            0
+          ],
+          "scale": 0.9
+        }
+      }
+    }
+  }
+}

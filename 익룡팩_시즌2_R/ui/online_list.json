@@ -1,0 +1,143 @@
+{
+  "namespace": "pa_online",
+  "root": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "layer": 40,
+    "controls": [
+      { "toggle@pa_online.toggle": {} },
+      { "window@pa_online.window": {} }
+    ]
+  },
+  "toggle@common_toggles.light_text_toggle": {
+    "size": [0, 0],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": ["9.0625%", "0.60976%"],
+    "layer": 4,
+    "$button_text": "접속자",
+    "$toggle_name": "pa_online_visible",
+    "$toggle_view_binding_name": "pa_online_state",
+    "$toggle_default_state": false,
+    "$toggle_group_default_selected": -1,
+    "$radio_toggle_group": false,
+    "$template_toggle": "pa_online.input_toggle",
+    "$toggle_binding_type": "none",
+    "$toggle_property_bag": { "#toggle_state": false },
+    "$toggle_focus_enabled": false,
+    "$toggle_focus_magnet_enabled": false,
+    "$button_mappings": [
+      { "from_button_id": "button.menu_select", "to_button_id": "button.menu_select", "mapping_type": "pressed", "button_up_right_of_first_refusal": true },
+      { "from_button_id": "button.scoreboard", "to_button_id": "button.menu_select", "mapping_type": "global", "consume_event": true }
+    ],
+    "$unchecked_control": "pa_online.touch_unchecked",
+    "$checked_control": "pa_online.touch_checked",
+    "$unchecked_hover_control": "pa_online.touch_unchecked_hover",
+    "$checked_hover_control": "pa_online.touch_checked_hover",
+    "$unchecked_locked_control": "pa_online.touch_locked",
+    "$checked_locked_control": "pa_online.touch_locked",
+    "$unchecked_locked_hover_control": "pa_online.touch_locked",
+    "$checked_locked_hover_control": "pa_online.touch_locked"
+  },
+  "input_toggle@common_toggles.light_template_toggle": {
+    "always_listen_to_input": true,
+    "always_handle_pointer": false,
+    "prevent_touch_input": false
+  },
+  "touch_visual": { "type": "panel", "size": [0, 0] },
+  "touch_unchecked@pa_online.touch_visual": {
+    "$touch_appearance": "common_toggles.toggle_unchecked"
+  },
+  "touch_checked@pa_online.touch_visual": {
+    "$button_text": "닫기",
+    "$touch_appearance": "common_toggles.toggle_checked"
+  },
+  "touch_unchecked_hover@pa_online.touch_visual": {
+    "$touch_appearance": "common_toggles.toggle_unchecked_hover"
+  },
+  "touch_checked_hover@pa_online.touch_visual": {
+    "$button_text": "닫기",
+    "$touch_appearance": "common_toggles.toggle_checked_hover"
+  },
+  "touch_locked@pa_online.touch_visual": {
+    "$touch_appearance": "common_toggles.toggle_locked"
+  },
+  "window": {
+    "type": "panel",
+    "size": ["162.60163%y", "60%"],
+    "max_size": ["96%", "100%"],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, "9.7561%"],
+    "property_bag": { "#list_open": false },
+    "bindings": [
+      { "binding_type": "view", "source_control_name": "pa_online_state", "source_property_name": "#toggle_state", "target_property_name": "#list_open" },
+      { "binding_type": "view", "source_property_name": "#list_open", "target_property_name": "#visible" }
+    ],
+    "controls": [
+      { "backdrop": { "type": "image", "texture": "textures/ui/Black", "alpha": 0.85, "size": ["100%", "100%"], "layer": -1 } },
+      {
+        "heading": {
+          "type": "label", "text": "#text", "localize": false,
+          "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, "4.57317%"], "layer": 2,
+          "bindings": [
+            { "binding_name": "#scoreboard_sidebar_size", "binding_type": "global", "binding_condition": "always" },
+            { "binding_type": "view", "source_property_name": "('§b온라인 플레이어 · ' + #scoreboard_sidebar_size + '명')", "target_property_name": "#text" }
+          ]
+        }
+      },
+      {
+        "body": {
+          "type": "panel", "size": ["100% - 16px", "100% - 50px"],
+          "anchor_from": "top_middle", "anchor_to": "top_middle", "offset": [0, "13.71951%"],
+          "bindings": [
+            { "binding_name": "#objective_sidebar_name", "binding_type": "global", "binding_condition": "always" },
+            { "binding_type": "view", "source_property_name": "(#objective_sidebar_name = '§b접속자 목록')", "target_property_name": "#visible" }
+          ],
+          "controls": [
+            {
+              "scroll@common.scrolling_panel": {
+                "size": ["100%", "100%"],
+                "$scrolling_content": "pa_online.rows",
+                "$show_background": false,
+                "$scroll_view_port_size": ["100% - 6px", "100%"],
+                "$scroll_view_port_size_touch": ["100% - 6px", "100%"]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "unavailable": {
+          "type": "label", "text": "목록 연결 대기 중\n/custom:접속자 로 확인할 수 있어요.",
+          "localize": false, "text_alignment": "center", "size": ["100% - 16px", "16.26016%"],
+          "bindings": [
+            { "binding_name": "#objective_sidebar_name", "binding_type": "global", "binding_condition": "always" },
+            { "binding_type": "view", "source_property_name": "(not (#objective_sidebar_name = '§b접속자 목록'))", "target_property_name": "#visible" }
+          ]
+        }
+      },
+      { "hint": { "type": "label", "text": "Tab으로 닫기", "localize": false, "color": [0.65, 0.7, 0.75], "font_scale_factor": 0.8, "anchor_from": "bottom_middle", "anchor_to": "bottom_middle", "offset": [0, "-3.55691%"] } }
+    ]
+  },
+  "rows": {
+    "type": "stack_panel", "orientation": "vertical", "size": ["100%", "100%c"],
+    "anchor_from": "top_left", "anchor_to": "top_left", "collection_name": "scoreboard_players",
+    "factory": { "name": "player_list_factory", "control_name": "pa_online.row" },
+    "bindings": [ { "binding_name": "#scoreboard_sidebar_size", "binding_type": "global", "binding_condition": "always", "binding_name_override": "#collection_length" } ]
+  },
+  "row": {
+    "type": "panel", "size": ["100%", "5.92105%x"],
+    "controls": [
+      { "dot": { "type": "label", "text": "●", "color": [0.3, 0.9, 0.55], "anchor_from": "left_middle", "anchor_to": "left_middle", "offset": ["1.00671%", 0] } },
+      {
+        "name": {
+          "type": "label", "text": "#player_name_sidebar", "localize": false,
+          "size": ["100% - 22px", "66.66667%"], "anchor_from": "left_middle", "anchor_to": "left_middle", "offset": ["5.7047%", 0],
+          "shadow": true, "layer": 2,
+          "bindings": [ { "binding_name": "#player_name_sidebar", "binding_type": "collection", "binding_collection_name": "scoreboard_players" } ]
+        }
+      }
+    ]
+  }
+}

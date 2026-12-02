@@ -1,0 +1,140 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "minecraft:elytra",
+      "materials": {
+        "default": "elytra",
+        "enchanted": "elytra_glint",
+        "golden_clock": "entity_alphatest",
+        "golden_clock_enchanted": "entity_alphatest_glint",
+        "midnight_silver": "entity_alphatest",
+        "midnight_silver_enchanted": "entity_alphatest_glint",
+        "opal_angel": "entity_alphatest",
+        "opal_angel_enchanted": "entity_alphatest_glint",
+        "crescent_moon": "entity_alphatest",
+        "crescent_moon_enchanted": "entity_alphatest_glint",
+        "void_dragon": "entity_alphatest",
+        "void_dragon_enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/models/armor/elytra",
+        "enchanted": "textures/misc/enchanted_actor_glint",
+        "elytra_skin_01": "textures/models/armor/estex_elytra_skins/skin_01.png",
+        "elytra_skin_02": "textures/models/armor/estex_elytra_skins/skin_02.png",
+        "elytra_skin_03": "textures/models/armor/estex_elytra_skins/skin_03.png",
+        "elytra_skin_04": "textures/models/armor/estex_elytra_skins/skin_04.png",
+        "elytra_skin_05": "textures/models/armor/estex_elytra_skins/skin_05.png",
+        "elytra_skin_06": "textures/models/armor/estex_elytra_skins/skin_06.png",
+        "elytra_skin_07": "textures/models/armor/estex_elytra_skins/skin_07.png",
+        "elytra_skin_08": "textures/models/armor/estex_elytra_skins/skin_08.png",
+        "elytra_skin_09": "textures/models/armor/estex_elytra_skins/skin_09.png",
+        "elytra_skin_10": "textures/models/armor/estex_elytra_skins/skin_10.png",
+        "elytra_skin_11": "textures/models/armor/estex_elytra_skins/skin_11.png",
+        "elytra_skin_12": "textures/models/armor/estex_elytra_skins/skin_12.png"
+      },
+      "geometry": {
+        "default": "geometry.elytra",
+        "golden_clock": "geometry.lost_explorer.clock",
+        "midnight_silver": "geometry.midnight_silver.cape",
+        "opal_angel": "geometry.opal_angel.four_wings",
+        "crescent_moon": "geometry.pa.crescent_moon_elytra",
+        "void_dragon": "geometry.pa.void_dragon_elytra"
+      },
+      "animations": {
+        "default_controller": "controller.animation.elytra.default",
+        "default": "animation.elytra.default",
+        "gliding": "animation.elytra.gliding",
+        "sneaking": "animation.elytra.sneaking",
+        "sleeping": "animation.elytra.sleeping",
+        "swimming": "animation.elytra.swimming",
+        "golden_clock_tick": "animation.lost_explorer.clock.tick",
+        "midnight_silver_idle": "animation.midnight_silver.cape.idle",
+        "midnight_silver_gliding": "animation.midnight_silver.cape.gliding",
+        "midnight_silver_controller": "controller.animation.midnight_silver.cape",
+        "midnight_silver_running": "animation.midnight_silver.cape.running",
+        "midnight_silver_walking": "animation.midnight_silver.cape.walking",
+        "opal_runtime": "animation.opal_angel.wings.runtime",
+        "opal_controller": "controller.animation.opal_angel.wings",
+        "opal_idle": "animation.opal_angel.wings.idle",
+        "opal_gliding": "animation.opal_angel.wings.gliding",
+        "golden_clock_boost": "animation.pa.clock.boost",
+        "crescent_moon_idle": "animation.pa.crescent_moon.idle",
+        "crescent_moon_spin": "animation.pa.crescent_moon.spin",
+        "void_dragon_idle": "animation.pa.void_dragon.idle"
+      },
+      "scripts": {
+        "parent_setup": "variable.chest_layer_visible = 0.0;",
+        "animate": [
+          {
+            "default_controller": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) < 8"
+          },
+          {
+            "golden_clock_tick": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 8"
+          },
+          {
+            "midnight_silver_controller": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 9"
+          },
+          {
+            "opal_controller": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 10"
+          },
+          {
+            "golden_clock_boost": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 8"
+          },
+          {
+            "crescent_moon_idle": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 11"
+          },
+          {
+            "crescent_moon_spin": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 11"
+          },
+          {
+            "void_dragon_idle": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 12"
+          }
+        ],
+        "pre_animation": [
+          "variable.opal_blend = math.clamp((variable.opal_blend ?? 0.0) + (query.is_gliding ? 1.0 : -1.0) * query.delta_time / 0.5, 0.0, 1.0);",
+          "variable.opal_ease = variable.opal_blend * variable.opal_blend * (3.0 - 2.0 * variable.opal_blend);",
+          "variable.opal_phase = math.mod((variable.opal_phase ?? 0.0) + query.delta_time * (216.0 + 540.0 * variable.opal_ease), 360.0);",
+          "variable.clock_boost_serial = query.has_property('pa:clock_boost_serial') ? query.property('pa:clock_boost_serial') : 0;",
+          "variable.clock_boost_changed = variable.clock_boost_serial != variable.clock_boost_seen;",
+          "variable.clock_boost_base = variable.clock_boost_changed ? math.mod(variable.clock_boost_angle, 360.0) : variable.clock_boost_base;",
+          "variable.clock_boost_time = variable.clock_boost_changed ? 0.0 : math.min(1.6, variable.clock_boost_time + query.delta_time);",
+          "variable.clock_boost_seen = variable.clock_boost_serial;",
+          "variable.clock_boost_angle = variable.clock_boost_base + 720.0 * (1.0 - math.pow(1.0 - variable.clock_boost_time / 1.6, 3.0));",
+          "variable.moon_spin_base = variable.clock_boost_changed ? math.mod(variable.moon_spin_angle, 360.0) : variable.moon_spin_base;",
+          "variable.moon_spin_time = variable.clock_boost_changed ? 0.0 : math.min(2.2, variable.moon_spin_time + query.delta_time);",
+          "variable.moon_spin_angle = variable.moon_spin_base + 1080.0 * (1.0 - math.pow(1.0 - variable.moon_spin_time / 2.2, 4.0));"
+        ],
+        "initialize": [
+          "variable.clock_boost_seen = query.has_property('pa:clock_boost_serial') ? query.property('pa:clock_boost_serial') : 0;",
+          "variable.clock_boost_time = 1.6;",
+          "variable.clock_boost_base = 0.0;",
+          "variable.clock_boost_angle = 0.0;",
+          "variable.moon_spin_time = 2.2;",
+          "variable.moon_spin_base = 0.0;",
+          "variable.moon_spin_angle = 0.0;"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.estex_elytra_skins": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) < 8"
+        },
+        {
+          "controller.render.pa_golden_clock_elytra": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 8"
+        },
+        {
+          "controller.render.pa_midnight_silver": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 9"
+        },
+        {
+          "controller.render.opal_angel.wings": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 10"
+        },
+        {
+          "controller.render.pa_crescent_moon_elytra": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 11"
+        },
+        {
+          "controller.render.pa_void_dragon_elytra": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 12"
+        }
+      ]
+    }
+  }
+}

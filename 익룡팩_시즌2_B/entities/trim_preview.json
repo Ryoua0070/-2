@@ -1,0 +1,139 @@
+{
+  "minecraft:entity": {
+    "component_groups": {
+      "pa:expired": {
+        "minecraft:instant_despawn": {}
+      },
+      "pa:preview_lifetime": {
+        "minecraft:timer": {
+          "time_down_event": {
+            "event": "pa:expire",
+            "target": "self"
+          },
+          "time": 30,
+          "looping": false
+        }
+      }
+    },
+    "components": {
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "deals_damage": "no",
+            "cause": "all"
+          }
+        ]
+      },
+      "minecraft:pushable": {
+        "is_pushable_by_piston": false,
+        "is_pushable": false
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:type_family": {
+        "family": [
+          "pa_trim_preview"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.0,
+        "height": 0.0
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      }
+    },
+    "description": {
+      "is_summonable": true,
+      "properties": {
+        "pa:preview_visible": {
+          "client_sync": true,
+          "default": false,
+          "type": "bool"
+        },
+        "pa:preview_armor": {
+          "client_sync": true,
+          "default": 5,
+          "range": [
+            0,
+            6
+          ],
+          "type": "int"
+        },
+        "pa:trim_head": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            180
+          ],
+          "type": "int"
+        },
+        "pa:trim_chest": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            180
+          ],
+          "type": "int"
+        },
+        "pa:trim_legs": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            180
+          ],
+          "type": "int"
+        },
+        "pa:trim_feet": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            180
+          ],
+          "type": "int"
+        }
+      },
+      "is_spawnable": false,
+      "identifier": "pa:trim_preview"
+    },
+    "events": {
+      "pa:keep_preview": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "pa:preview_lifetime"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "pa:preview_lifetime"
+              ]
+            }
+          }
+        ]
+      },
+      "pa:expire": {
+        "add": {
+          "component_groups": [
+            "pa:expired"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "pa:preview_lifetime"
+          ]
+        }
+      }
+    }
+  },
+  "format_version": "1.21.0"
+}

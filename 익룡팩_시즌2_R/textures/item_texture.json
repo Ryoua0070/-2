@@ -1,0 +1,396 @@
+{
+  "resource_pack_name": "vanilla",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "egg_camel": {
+      "textures": "textures/items/egg_camel"
+    },
+    "egg_lion": {
+      "textures": "textures/items/egg_lion"
+    },
+    "egg_penguin": {
+      "textures": "textures/items/egg_penguin"
+    },
+    "egg_tiger": {
+      "textures": "textures/items/egg_tiger"
+    },
+    "egg_elephant": {
+      "textures": "textures/items/egg_elephant"
+    },
+    "egg_deer": {
+      "textures": "textures/items/egg_deer"
+    },
+    "egg_panther": {
+      "textures": "textures/items/egg_panther"
+    },
+    "egg_frog": {
+      "textures": "textures/items/egg_frog"
+    },
+    "egg_crocodile": {
+      "textures": "textures/items/egg_crocodile"
+    },
+    "egg_mouse": {
+      "textures": "textures/items/egg_mouse"
+    },
+    "gallardo": {
+      "textures": "textures/items/gallardo"
+    },
+    "bench": {
+      "textures": "textures/items/bench"
+    },
+    "christmas_tree": {
+      "textures": "textures/items/christmas_tree"
+    },
+    "tivi": {
+      "textures": "textures/items/tivi"
+    },
+    "closet": {
+      "textures": "textures/items/closet"
+    },
+    "laptop": {
+      "textures": "textures/items/laptop"
+    },
+    "piano": {
+      "textures": "textures/items/piano"
+    },
+    "armchairs": {
+      "textures": "textures/items/armchairs"
+    },
+    "chair": {
+      "textures": "textures/items/chair"
+    },
+    "big_table": {
+      "textures": "textures/items/big_table"
+    },
+    "small_table": {
+      "textures": "textures/items/small_table"
+    },
+    "drone": {
+      "textures": "textures/items/drone"
+    },
+    "colorful_gifts": {
+      "textures": "textures/items/colorful_gifts"
+    },
+    "pa:blank": {
+      "textures": "textures/items/pamobile/pa_blank"
+    },
+    "pa:card_ace": {
+      "textures": "textures/items/pamobile/pa_card_ace"
+    },
+    "pa:card_joker": {
+      "textures": "textures/items/pamobile/pa_card_joker"
+    },
+    "pa:card_king": {
+      "textures": "textures/items/pamobile/pa_card_king"
+    },
+    "pa:card_queen": {
+      "textures": "textures/items/pamobile/pa_card_queen"
+    },
+    "pa:chip_1": {
+      "textures": "textures/items/pamobile/pa_chip_1"
+    },
+    "pa:chip_10": {
+      "textures": "textures/items/pamobile/pa_chip_10"
+    },
+    "pa:chip_100": {
+      "textures": "textures/items/pamobile/pa_chip_100"
+    },
+    "pa:chip_5": {
+      "textures": "textures/items/pamobile/pa_chip_5"
+    },
+    "pa:chip_50": {
+      "textures": "textures/items/pamobile/pa_chip_50"
+    },
+    "pa:clover": {
+      "textures": "textures/items/pamobile/pa_clover"
+    },
+    "pa:coin": {
+      "textures": "textures/items/pamobile/pa_coin"
+    },
+    "pa:reforge_coin": {
+      "textures": "textures/items/pamobile/pa_reforge_coin"
+    },
+    "pa:coupon": {
+      "textures": "textures/items/pamobile/pa_coupon"
+    },
+    "pa:end_capsule": {
+      "textures": "textures/items/pamobile/pa_end_capsule"
+    },
+    "pa:end_feather": {
+      "textures": "textures/items/pamobile/pa_end_feather"
+    },
+    "pa:end_feathers_bundle": {
+      "textures": "textures/items/pamobile/pa_end_feathers_bundle"
+    },
+    "pa:gacha_coupon": {
+      "textures": "textures/items/pamobile/pa_gacha_coupon"
+    },
+    "pa:golden_beetroot": {
+      "textures": "textures/items/pamobile/pa_golden_beetroot"
+    },
+    "pa:golden_carrot": {
+      "textures": "textures/items/pamobile/pa_golden_carrot"
+    },
+    "pa:golden_potato": {
+      "textures": "textures/items/pamobile/pa_golden_potato"
+    },
+    "pa:golden_wheat": {
+      "textures": "textures/items/pamobile/pa_golden_wheat"
+    },
+    "pa:key_01": {
+      "textures": "textures/items/pamobile/pa_key_01"
+    },
+    "pa:levitaion_stone": {
+      "textures": "textures/items/pamobile/pa_levitaion_stone"
+    },
+    "pa:rainbow_beetroot": {
+      "textures": "textures/items/pamobile/pa_rainbow_beetroot"
+    },
+    "pa:rainbow_carrot": {
+      "textures": "textures/items/pamobile/pa_rainbow_carrot"
+    },
+    "pa:rainbow_potato": {
+      "textures": "textures/items/pamobile/pa_rainbow_potato"
+    },
+    "pa:rainbow_wheat": {
+      "textures": "textures/items/pamobile/pa_rainbow_wheat"
+    },
+    "pa:sharttered_flightstone_fragment": {
+      "textures": "textures/items/pamobile/pa_sharttered_flightstone_fragment"
+    },
+    "pa:wind_crystal": {
+      "textures": "textures/items/pamobile/pa_wind_crystal"
+    },
+    "pa:artifact01": {
+      "textures": "textures/items/pamobile/pa_artifact01"
+    },
+    "pa:artifact21": {
+      "textures": "textures/items/pamobile/pa_artifact21"
+    },
+    "pa:u_firework": {
+      "textures": "textures/items/pamobile/pa_u_firework"
+    },
+    "pa:elytra_skin_01": {
+      "textures": "textures/items/elytra_skin_01"
+    },
+    "pa:gacha_capsule01": {
+      "textures": "textures/items/pamobile/gacha_capsule01"
+    },
+    "pa_leather_helmet_icon": {
+      "textures": "textures/items/leather_helmet"
+    },
+    "pa_leather_chestplate_icon": {
+      "textures": "textures/items/leather_chestplate"
+    },
+    "pa_leather_leggings_icon": {
+      "textures": "textures/items/leather_leggings"
+    },
+    "pa_leather_boots_icon": {
+      "textures": "textures/items/leather_boots"
+    },
+    "pa_chainmail_helmet_icon": {
+      "textures": "textures/items/chainmail_helmet"
+    },
+    "pa_chainmail_chestplate_icon": {
+      "textures": "textures/items/chainmail_chestplate"
+    },
+    "pa_chainmail_leggings_icon": {
+      "textures": "textures/items/chainmail_leggings"
+    },
+    "pa_chainmail_boots_icon": {
+      "textures": "textures/items/chainmail_boots"
+    },
+    "pa_iron_helmet_icon": {
+      "textures": "textures/items/iron_helmet"
+    },
+    "pa_iron_chestplate_icon": {
+      "textures": "textures/items/iron_chestplate"
+    },
+    "pa_iron_leggings_icon": {
+      "textures": "textures/items/iron_leggings"
+    },
+    "pa_iron_boots_icon": {
+      "textures": "textures/items/iron_boots"
+    },
+    "pa_golden_helmet_icon": {
+      "textures": "textures/items/gold_helmet"
+    },
+    "pa_golden_chestplate_icon": {
+      "textures": "textures/items/gold_chestplate"
+    },
+    "pa_golden_leggings_icon": {
+      "textures": "textures/items/gold_leggings"
+    },
+    "pa_golden_boots_icon": {
+      "textures": "textures/items/gold_boots"
+    },
+    "pa_diamond_helmet_icon": {
+      "textures": "textures/items/diamond_helmet"
+    },
+    "pa_diamond_chestplate_icon": {
+      "textures": "textures/items/diamond_chestplate"
+    },
+    "pa_diamond_leggings_icon": {
+      "textures": "textures/items/diamond_leggings"
+    },
+    "pa_diamond_boots_icon": {
+      "textures": "textures/items/diamond_boots"
+    },
+    "pa_netherite_helmet_icon": {
+      "textures": "textures/items/netherite_helmet"
+    },
+    "pa_netherite_chestplate_icon": {
+      "textures": "textures/items/netherite_chestplate"
+    },
+    "pa_netherite_leggings_icon": {
+      "textures": "textures/items/netherite_leggings"
+    },
+    "pa_netherite_boots_icon": {
+      "textures": "textures/items/netherite_boots"
+    },
+    "pa_copper_helmet_icon": {
+      "textures": "textures/items/copper_helmet"
+    },
+    "pa_copper_chestplate_icon": {
+      "textures": "textures/items/copper_chestplate"
+    },
+    "pa_copper_leggings_icon": {
+      "textures": "textures/items/copper_leggings"
+    },
+    "pa_copper_boots_icon": {
+      "textures": "textures/items/copper_boots"
+    },
+    "pa:mine_ticket": {
+      "textures": "textures/items/pamobile/pa_mine_ticket"
+    },
+    "pa:fly_ticket": {
+      "textures": "textures/items/pamobile/pa_fly_ticket"
+    },
+    "pa:auto_plant_ticket": {
+      "textures": "textures/items/pamobile/pa_auto_plant_ticket"
+    },
+    "pa:condensed_echo_core": {
+      "textures": "textures/items/pamobile/pa_condensed_echo_core"
+    },
+    "pa:potion_strength_3": {
+      "textures": "textures/items/potion_bottle_damageBoost"
+    },
+    "pa:trial_seal_beginner": {
+      "textures": "textures/items/pamobile/pa_trial_seal_beginner"
+    },
+    "pa:trial_seal_intermediate": {
+      "textures": "textures/items/pamobile/pa_trial_seal_intermediate"
+    },
+    "pa:trial_seal_advanced": {
+      "textures": "textures/items/pamobile/pa_trial_seal_advanced"
+    },
+    "pa:sapphire": {
+      "textures": "textures/items/pa_sapphire"
+    },
+    "pa:ruby": {
+      "textures": "textures/items/pa_ruby"
+    },
+    "pa:opal": {
+      "textures": "textures/items/pa_opal"
+    },
+    "pa:armor_trim_ticket": {
+      "textures": "textures/items/pa_armor_trim_ticket"
+    },
+    "pa:elytra_skin_08": {
+      "textures": "textures/items/elytra_skin_01"
+    },
+    "pa_clock_wooden_sword": {
+      "textures": "textures/items/wood_sword"
+    },
+    "pa_clock_stone_sword": {
+      "textures": "textures/items/stone_sword"
+    },
+    "pa_clock_copper_sword": {
+      "textures": "textures/items/copper_sword"
+    },
+    "pa_clock_iron_sword": {
+      "textures": "textures/items/iron_sword"
+    },
+    "pa_clock_golden_sword": {
+      "textures": "textures/items/gold_sword"
+    },
+    "pa_clock_diamond_sword": {
+      "textures": "textures/items/diamond_sword"
+    },
+    "pa_clock_netherite_sword": {
+      "textures": "textures/items/netherite_sword"
+    },
+    "wood_spear": {
+      "textures": "textures/items/spear/wood_spear"
+    },
+    "stone_spear": {
+      "textures": "textures/items/spear/stone_spear"
+    },
+    "copper_spear": {
+      "textures": "textures/items/spear/copper_spear"
+    },
+    "iron_spear": {
+      "textures": "textures/items/spear/iron_spear"
+    },
+    "gold_spear": {
+      "textures": "textures/items/spear/gold_spear"
+    },
+    "diamond_spear": {
+      "textures": "textures/items/spear/diamond_spear"
+    },
+    "netherite_spear": {
+      "textures": "textures/items/spear/netherite_spear"
+    },
+    "wolf_armor": {
+      "textures": "textures/items/wolf_armor"
+    },
+    "chef_recipe_icon": {
+      "textures": "textures/items/chef_recipe_icon"
+    },
+    "pa:potion_swiftness_3": {
+      "textures": "textures/items/potion_bottle_moveSpeed"
+    },
+    "pa:potion_leaping_3": {
+      "textures": "textures/items/potion_bottle_jump"
+    },
+    "pa:potion_regeneration_3": {
+      "textures": "textures/items/potion_bottle_regeneration"
+    },
+    "pa:potion_healing_3": {
+      "textures": "textures/items/potion_bottle_heal"
+    },
+    "pa:potion_harming_3": {
+      "textures": "textures/items/potion_bottle_harm"
+    },
+    "pa:potion_poison_3": {
+      "textures": "textures/items/potion_bottle_poison"
+    },
+    "pa:potion_slowness_5": {
+      "textures": "textures/items/potion_bottle_moveSlowdown"
+    },
+    "pa:potion_turtle_master_3": {
+      "textures": "textures/items/potion_bottle_turtleMaster"
+    },
+    "pa_dragon_wooden_axe": {
+      "textures": "textures/items/wood_axe"
+    },
+    "pa_dragon_stone_axe": {
+      "textures": "textures/items/stone_axe"
+    },
+    "pa_dragon_copper_axe": {
+      "textures": "textures/items/copper_axe"
+    },
+    "pa_dragon_iron_axe": {
+      "textures": "textures/items/iron_axe"
+    },
+    "pa_dragon_golden_axe": {
+      "textures": "textures/items/gold_axe"
+    },
+    "pa_dragon_diamond_axe": {
+      "textures": "textures/items/diamond_axe"
+    },
+    "pa_dragon_netherite_axe": {
+      "textures": "textures/items/netherite_axe"
+    }
+  }
+}

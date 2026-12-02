@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "익룡팩_시즌2_R",
+    "description": "klaude clyph + 익룡 콘텐츠팩 (리소스팩)",
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ],
+    "uuid": "3941171c-4d68-44fd-8d7f-d080dd620143",
+    "version": [
+      1,
+      0,
+      6
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6de4a561-3971-4195-b2a8-3c60a8085da4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9a262b61-db41-42d5-90cc-d243eb5a7947",
+      "version": [
+        1,
+        0,
+        7
+      ]
+    }
+  ]
+}

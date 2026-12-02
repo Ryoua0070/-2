@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:elytra_skin_08",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "전설 겉날개 스킨 각인서 [황금의 시간]"
+      },
+      "minecraft:glint": true,
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": "pa:elytra_skin_01"
+    }
+  }
+}

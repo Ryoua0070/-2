@@ -1,0 +1,628 @@
+{
+  "namespace": "pa_tier_promotion",
+  "popup_offset": {
+    "anim_type": "offset",
+    "easing": "out_back",
+    "duration": 0.22,
+    "from": [
+      0,
+      16
+    ],
+    "to": [
+      0,
+      0
+    ]
+  },
+  "checklist_row": {
+    "type": "image",
+    "texture": "textures/assets/job_info/levelinfo",
+    "nineslice_size": 7,
+    "bilinear": false,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      "100%",
+      "100%cm + 10px"
+    ],
+    "min_size": [
+      "100%",
+      24
+    ],
+    "layer": 10,
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always_when_visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = ''))",
+        "target_property_name": "#visible",
+        "binding_condition": "always_when_visible"
+      }
+    ],
+    "controls": [
+      {
+        "status_icon": {
+          "type": "image",
+          "size": [
+            14,
+            14
+          ],
+          "offset": [
+            7,
+            0
+          ],
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "bilinear": false,
+          "layer": 12,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "row_text": {
+          "type": "label",
+          "size": [
+            "100% - 30px",
+            "default"
+          ],
+          "offset": [
+            25,
+            0
+          ],
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "text": "#form_button_text",
+          "localize": false,
+          "font_type": "MinecraftRegular",
+          "font_scale_factor": 0.88,
+          "text_alignment": "left",
+          "shadow": false,
+          "color": [
+            0.22,
+            0.16,
+            0.1
+          ],
+          "layer": 12,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "action_button_face": {
+    "$btn_texture|default": "textures/assets/quest_book/olive",
+    "$btn_text_color|default": [
+      1,
+      0.96,
+      0.84
+    ],
+    "type": "image",
+    "texture": "$btn_texture",
+    "nineslice_size": 7,
+    "bilinear": false,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 1,
+    "controls": [
+      {
+        "btn_label": {
+          "type": "label",
+          "text": "#form_button_text",
+          "localize": false,
+          "size": [
+            "100% - 10px",
+            "default"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "font_type": "MinecraftRegular",
+          "font_scale_factor": 0.95,
+          "text_alignment": "center",
+          "shadow": true,
+          "color": "$btn_text_color",
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "action_button@common.button": {
+    "$default_texture|default": "textures/assets/quest_book/olive",
+    "$hover_texture|default": "textures/assets/job_info/title",
+    "$btn_text_color|default": [
+      1,
+      0.96,
+      0.84
+    ],
+    "$focus_enabled": false,
+    "$pressed_button_name": "button.form_button_click",
+    "size": [
+      "48%",
+      26
+    ],
+    "layer": 20,
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always_when_visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = ''))",
+        "target_property_name": "#visible",
+        "binding_condition": "always_when_visible"
+      }
+    ],
+    "controls": [
+      {
+        "default@pa_tier_promotion.action_button_face": {
+          "$btn_texture": "$default_texture",
+          "$btn_text_color": "$btn_text_color"
+        }
+      },
+      {
+        "hover@pa_tier_promotion.action_button_face": {
+          "$btn_texture": "$hover_texture",
+          "$btn_text_color": "$btn_text_color"
+        }
+      },
+      {
+        "pressed@pa_tier_promotion.action_button_face": {
+          "$btn_texture": "$hover_texture",
+          "$btn_text_color": "$btn_text_color"
+        }
+      }
+    ]
+  },
+  "root": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "dim_bg": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.45,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "popup_holder": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "anims": [
+            "@pa_tier_promotion.popup_offset"
+          ],
+          "layer": 2,
+          "controls": [
+            {
+              "clipboard_board": {
+                "type": "image",
+                "texture": "textures/assets/job_info/mainpanel",
+                "nineslice_size": 8,
+                "bilinear": false,
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  0,
+                  5
+                ],
+                "size": [
+                  228,
+                  "100%cm + 28px"
+                ],
+                "max_size": [
+                  "92%",
+                  "88%"
+                ],
+                "layer": 5,
+                "controls": [
+                  {
+                    "clipboard_clip": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_tier_promotion/clipboard_clip",
+                      "bilinear": false,
+                      "size": [
+                        76,
+                        26
+                      ],
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        -11
+                      ],
+                      "layer": 40
+                    }
+                  },
+                  {
+                    "paper_sheet": {
+                      "type": "image",
+                      "texture": "textures/assets/job_info/leftpanel",
+                      "nineslice_size": 8,
+                      "bilinear": false,
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        14
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        "100%c + 24px"
+                      ],
+                      "layer": 8,
+                      "controls": [
+                        {
+                          "paper_stack": {
+                            "type": "stack_panel",
+                            "orientation": "vertical",
+                            "collection_name": "form_buttons",
+                            "anchor_from": "top_middle",
+                            "anchor_to": "top_middle",
+                            "offset": [
+                              0,
+                              12
+                            ],
+                            "size": [
+                              "100% - 20px",
+                              "100%c"
+                            ],
+                            "layer": 10,
+                            "controls": [
+                              {
+                                "title_label": {
+                                  "type": "label",
+                                  "collection_index": 0,
+                                  "text": "#form_button_text",
+                                  "localize": false,
+                                  "size": [
+                                    "100%",
+                                    "default"
+                                  ],
+                                  "font_type": "MinecraftRegular",
+                                  "font_scale_factor": 1.35,
+                                  "text_alignment": "center",
+                                  "shadow": false,
+                                  "color": [
+                                    0.2,
+                                    0.13,
+                                    0.07
+                                  ],
+                                  "layer": 12,
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#form_button_text",
+                                      "binding_type": "collection",
+                                      "binding_collection_name": "form_buttons",
+                                      "binding_condition": "always_when_visible"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "gap_title": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    3
+                                  ]
+                                }
+                              },
+                              {
+                                "subtitle_label": {
+                                  "type": "label",
+                                  "collection_index": 1,
+                                  "text": "#form_button_text",
+                                  "localize": false,
+                                  "size": [
+                                    "100%",
+                                    "default"
+                                  ],
+                                  "font_type": "MinecraftRegular",
+                                  "font_scale_factor": 0.9,
+                                  "text_alignment": "center",
+                                  "shadow": false,
+                                  "color": [
+                                    0.36,
+                                    0.25,
+                                    0.14
+                                  ],
+                                  "layer": 12,
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#form_button_text",
+                                      "binding_type": "collection",
+                                      "binding_collection_name": "form_buttons",
+                                      "binding_condition": "always_when_visible"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "gap_rule_top": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    6
+                                  ]
+                                }
+                              },
+                              {
+                                "divider_rule": {
+                                  "type": "image",
+                                  "texture": "textures/ui/White",
+                                  "color": [
+                                    0.54,
+                                    0.41,
+                                    0.26
+                                  ],
+                                  "alpha": 0.65,
+                                  "size": [
+                                    "100%",
+                                    1
+                                  ],
+                                  "layer": 12
+                                }
+                              },
+                              {
+                                "gap_rule_bottom": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    6
+                                  ]
+                                }
+                              },
+                              {
+                                "check_0@pa_tier_promotion.checklist_row": {
+                                  "collection_index": 2
+                                }
+                              },
+                              {
+                                "gap_c0": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    3
+                                  ]
+                                }
+                              },
+                              {
+                                "check_1@pa_tier_promotion.checklist_row": {
+                                  "collection_index": 3
+                                }
+                              },
+                              {
+                                "gap_c1": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    3
+                                  ]
+                                }
+                              },
+                              {
+                                "check_2@pa_tier_promotion.checklist_row": {
+                                  "collection_index": 4
+                                }
+                              },
+                              {
+                                "gap_c2": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    3
+                                  ]
+                                }
+                              },
+                              {
+                                "check_3@pa_tier_promotion.checklist_row": {
+                                  "collection_index": 5
+                                }
+                              },
+                              {
+                                "gap_c3": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    3
+                                  ]
+                                }
+                              },
+                              {
+                                "check_4@pa_tier_promotion.checklist_row": {
+                                  "collection_index": 6
+                                }
+                              },
+                              {
+                                "reward_banner": {
+                                  "type": "panel",
+                                  "collection_index": 7,
+                                  "size": [
+                                    "100%",
+                                    "100%c + 6px"
+                                  ],
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#form_button_text",
+                                      "binding_type": "collection",
+                                      "binding_collection_name": "form_buttons",
+                                      "binding_condition": "always_when_visible"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not (#form_button_text = ''))",
+                                      "target_property_name": "#visible",
+                                      "binding_condition": "always_when_visible"
+                                    }
+                                  ],
+                                  "controls": [
+                                    {
+                                      "reward_text": {
+                                        "type": "label",
+                                        "text": "#form_button_text",
+                                        "localize": false,
+                                        "size": [
+                                          "100%",
+                                          "default"
+                                        ],
+                                        "offset": [
+                                          0,
+                                          4
+                                        ],
+                                        "anchor_from": "top_middle",
+                                        "anchor_to": "top_middle",
+                                        "font_type": "MinecraftRegular",
+                                        "font_scale_factor": 0.88,
+                                        "text_alignment": "center",
+                                        "shadow": false,
+                                        "color": [
+                                          0.46,
+                                          0.3,
+                                          0.06
+                                        ],
+                                        "layer": 12,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_condition": "always_when_visible"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "gap_actions": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    14
+                                  ]
+                                }
+                              },
+                              {
+                                "actions_row": {
+                                  "type": "collection_panel",
+                                  "collection_name": "form_buttons",
+                                  "size": [
+                                    "100%",
+                                    26
+                                  ],
+                                  "layer": 15,
+                                  "controls": [
+                                    {
+                                      "confirm_btn@pa_tier_promotion.action_button": {
+                                        "collection_index": 8,
+                                        "anchor_from": "left_middle",
+                                        "anchor_to": "left_middle",
+                                        "$default_texture": "textures/assets/quest_book/olive",
+                                        "$hover_texture": "textures/assets/job_info/title",
+                                        "$btn_text_color": [
+                                          1,
+                                          0.96,
+                                          0.84
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "cancel_btn@pa_tier_promotion.action_button": {
+                                        "collection_index": 9,
+                                        "anchor_from": "right_middle",
+                                        "anchor_to": "right_middle",
+                                        "$default_texture": "textures/assets/quest_book/olive_gray",
+                                        "$hover_texture": "textures/assets/quest_book/olive_gray",
+                                        "$btn_text_color": [
+                                          0.92,
+                                          0.89,
+                                          0.82
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

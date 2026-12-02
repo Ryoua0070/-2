@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pa:invisible_iron_chestplate",
+      "materials": {
+        "default": "armor"
+      },
+      "textures": {
+        "default": "textures/pa/models/armor/invisible"
+      },
+      "geometry": {
+        "default": "geometry.humanoid.armor.chestplate"
+      },
+      "render_controllers": [
+        "controller.render.pa_invisible_armor"
+      ],
+      "scripts": {
+        "pre_animation": [
+          "variable.use_baby_geo = query.is_baby;"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.pa_crescent_moon_elytra": {
+      "materials": [
+        {
+          "*": "query.is_enchanted ? Material.crescent_moon_enchanted : Material.crescent_moon"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_11",
+        "Texture.enchanted"
+      ],
+      "geometry": "Geometry.crescent_moon"
+    }
+  }
+}

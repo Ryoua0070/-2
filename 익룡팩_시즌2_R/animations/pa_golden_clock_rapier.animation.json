@@ -1,0 +1,41 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pa.golden_clock_rapier.third": {
+      "loop": true,
+      "bones": {
+        "rapier": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            24,
+            0
+          ],
+          "scale": 0.95
+        }
+      }
+    },
+    "animation.pa.golden_clock_rapier.first": {
+      "loop": true,
+      "bones": {
+        "rapier": {
+          "rotation": [
+            90,
+            60,
+            -10
+          ],
+          "position": [
+            0,
+            25,
+            0
+          ],
+          "scale": 0.72
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.pa_void_dragon_elytra": {
+      "materials": [
+        {
+          "*": "query.is_enchanted ? Material.void_dragon_enchanted : Material.void_dragon"
+        }
+      ],
+      "textures": [
+        "Texture.elytra_skin_12",
+        "Texture.enchanted"
+      ],
+      "geometry": "Geometry.void_dragon"
+    }
+  }
+}

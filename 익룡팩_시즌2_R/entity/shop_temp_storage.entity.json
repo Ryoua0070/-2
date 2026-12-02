@@ -1,0 +1,18 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "custom:shop_temp_storage",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/shop_temp_storage"
+			},
+			"geometry": {
+				"default": "geometry.shop_temp_storage"
+			},
+			"render_controllers": ["controller.render.default"]
+		}
+	}
+}

@@ -1,0 +1,2165 @@
+{
+  "namespace": "76n2uznamespace",
+  "custom_button": {
+    "$default_button_background_texture|default": "textures/ui/glass_pane",
+    "$hover_button_background_texture|default": "textures/ui/glass_pane_hover",
+    "$pressed_button_background_texture|default": "textures/ui/button_black_hover",
+    "$button_size|default": [
+      "76%",
+      "27%"
+    ],
+    "$button_offset|default": [
+      "12%",
+      "70%"
+    ],
+    "$icon_size|default": [
+      45,
+      45
+    ],
+    "$icon_offset|default": [
+      0,
+      -5
+    ],
+    "$text_offset|default": [
+      0,
+      0
+    ],
+    "$font_size|default": 1,
+    "$font_type|default": "MinecraftRegular",
+    "$shadow|default": false,
+    "$text_alignment|default": "left",
+    "$show_hover_text|default": true,
+    "$pressed_button_name|default": "button.form_button_click",
+    "$enabled|default": false,
+    "$nineslice_size|default": -1,
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "panel_name": {
+          "type": "panel",
+          "size": "$button_size",
+          "offset": "$button_offset",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [],
+          "controls": [
+            {
+              "npc_choice_background": {
+                "type": "image",
+                "texture": "textures/assets/npc_dialog/select_background",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "offset": [
+                  "25%",
+                  0
+                ],
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "layer": 0,
+                "uv": [
+                  21,
+                  0
+                ],
+                "uv_size": [
+                  140,
+                  15
+                ]
+              }
+            },
+            {
+              "image": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "type": "image",
+                "layer": 200,
+                "size": "$icon_size",
+                "offset": "$icon_offset",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "text": {
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "type": "label",
+                "text": "#form_button_text",
+                "font_type": "$font_type",
+                "font_scale_factor": "$font_size",
+                "layer": 5,
+                "text_alignment": "$text_alignment",
+                "shadow": "$shadow",
+                "size": [
+                  "default",
+                  "default"
+                ],
+                "offset": "$text_offset",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_condition": "always_when_visible"
+                  }
+                ],
+                "visible": "$show_text"
+              }
+            },
+            {
+              "npc_choice_hit_area@76n2uznamespace.npc_choice_hit_area": {}
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "always_when_visible"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_text = '') )",
+        "target_property_name": "#visible",
+        "binding_condition": "always_when_visible"
+      }
+    ],
+    "$show_text|default": true
+  },
+  "76n2uznamespace": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      "195.12195%y",
+      "100%"
+    ],
+    "layer": 0,
+    "type": "panel",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [],
+    "controls": [
+      {
+        "npc_live_typing": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "npc_skip_state",
+              "source_property_name": "(not #toggle_state)",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "70miy8ub-panel": {
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 2,
+                "type": "panel",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "bindings": [],
+                "controls": [
+                  {
+                    "form_buttons_panel": {
+                      "type": "collection_panel",
+                      "collection_name": "form_buttons",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [],
+                      "controls": [
+                        {
+                          "jxku8v5k-button@76n2uznamespace.custom_button": {
+                            "$default_button_background_texture": "textures/assets/npc_dialog/panel",
+                            "$hover_button_background_texture": "textures/assets/npc_dialog/panel",
+                            "$pressed_button_background_texture": "textures/assets/npc_dialog/panel",
+                            "$button_offset": [
+                              "12%",
+                              "70%"
+                            ],
+                            "$button_size": [
+                              "76%",
+                              "27%"
+                            ],
+                            "layer": 4,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_index": 0,
+                            "$icon_offset": [
+                              "0.41118%",
+                              "2.25836%"
+                            ],
+                            "$icon_size": [
+                              "9.25164%",
+                              "50.81301%"
+                            ],
+                            "$font_size": 1.2,
+                            "$text_offset": [
+                              0,
+                              0
+                            ],
+                            "$font_type": "MinecraftRegular",
+                            "$shadow": false,
+                            "$text_alignment": "left",
+                            "$show_hover_text": false,
+                            "bindings": [],
+                            "$nineslice_size": 12,
+                            "$show_text": false,
+                            "visible": false
+                          }
+                        },
+                        {
+                          "inz6yyz0-button@76n2uznamespace.custom_button": {
+                            "$default_button_background_texture": "textures/assets/transparent_button",
+                            "$hover_button_background_texture": "textures/assets/transparent_button",
+                            "$pressed_button_background_texture": "textures/assets/transparent_button",
+                            "$button_offset": [
+                              "10.75123%",
+                              "54.11585%"
+                            ],
+                            "$button_size": [
+                              "17.4375%",
+                              "45.43902%"
+                            ],
+                            "layer": 4,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_index": 1,
+                            "visible": false,
+                            "$icon_offset": [
+                              0,
+                              0
+                            ],
+                            "$icon_size": [
+                              "99.46237%",
+                              "99.97316%"
+                            ],
+                            "$font_size": 0.576,
+                            "$text_offset": [
+                              "42.36548%",
+                              "82.02228%"
+                            ],
+                            "$font_type": "MinecraftRegular",
+                            "$shadow": false,
+                            "$text_alignment": "left",
+                            "$show_hover_text": false,
+                            "bindings": [],
+                            "$nineslice_size": 12
+                          }
+                        },
+                        {
+                          "x99i6tmt-button@76n2uznamespace.custom_button": {
+                            "$default_button_background_texture": "textures/assets/transparent_button",
+                            "$hover_button_background_texture": "textures/assets/transparent_button",
+                            "$pressed_button_background_texture": "textures/assets/transparent_button",
+                            "$button_offset": [
+                              "16%",
+                              "74%"
+                            ],
+                            "$button_size": [
+                              "68%",
+                              "5%"
+                            ],
+                            "layer": 4,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_index": 2,
+                            "$icon_offset": [
+                              "0.45956%",
+                              "12.19512%"
+                            ],
+                            "$icon_size": [
+                              "10.34007%",
+                              "274.39024%"
+                            ],
+                            "$font_size": 1.44,
+                            "$text_offset": [
+                              0,
+                              0
+                            ],
+                            "$font_type": "MinecraftRegular",
+                            "$shadow": false,
+                            "$text_alignment": "left",
+                            "$show_hover_text": false,
+                            "bindings": [],
+                            "$nineslice_size": 12,
+                            "visible": false
+                          }
+                        },
+                        {
+                          "dqcvzz9c-button@76n2uznamespace.custom_button": {
+                            "$enabled": true,
+                            "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                            "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$button_offset": [
+                              "50%",
+                              "44%"
+                            ],
+                            "$button_size": [
+                              "38%",
+                              "5%"
+                            ],
+                            "layer": 4,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_index": 3,
+                            "$icon_offset": [
+                              "0.82237%",
+                              "12.19512%"
+                            ],
+                            "$icon_size": [
+                              "18.50329%",
+                              "274.39024%"
+                            ],
+                            "$font_size": 0.9792,
+                            "$text_offset": [
+                              "5% - 4px",
+                              0
+                            ],
+                            "$font_type": "MinecraftRegular",
+                            "$shadow": false,
+                            "$text_alignment": "right",
+                            "$show_hover_text": false,
+                            "$nineslice_size": -1,
+                            "offset": [
+                              0,
+                              "200%"
+                            ],
+                            "alpha": 0,
+                            "propagate_alpha": true,
+                            "anims": [
+                              "@76n2uznamespace.npc_tw_choices_wait_alpha",
+                              "@76n2uznamespace.npc_tw_choices_wait_offset"
+                            ]
+                          }
+                        },
+                        {
+                          "xmfr8u8p-button@76n2uznamespace.custom_button": {
+                            "$enabled": true,
+                            "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                            "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$button_offset": [
+                              "50%",
+                              "50%"
+                            ],
+                            "$button_size": [
+                              "38%",
+                              "5%"
+                            ],
+                            "layer": 4,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_index": 4,
+                            "$icon_offset": [
+                              "0.82237%",
+                              "12.19512%"
+                            ],
+                            "$icon_size": [
+                              "18.50329%",
+                              "274.39024%"
+                            ],
+                            "$font_size": 0.9792,
+                            "$text_offset": [
+                              "5% - 4px",
+                              0
+                            ],
+                            "$font_type": "MinecraftRegular",
+                            "$shadow": false,
+                            "$text_alignment": "right",
+                            "$show_hover_text": false,
+                            "$nineslice_size": -1,
+                            "offset": [
+                              0,
+                              "200%"
+                            ],
+                            "alpha": 0,
+                            "propagate_alpha": true,
+                            "anims": [
+                              "@76n2uznamespace.npc_tw_choices_wait_alpha",
+                              "@76n2uznamespace.npc_tw_choices_wait_offset"
+                            ]
+                          }
+                        },
+                        {
+                          "tuhcr6b6-button@76n2uznamespace.custom_button": {
+                            "$enabled": true,
+                            "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                            "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$button_offset": [
+                              "50%",
+                              "56%"
+                            ],
+                            "$button_size": [
+                              "38%",
+                              "5%"
+                            ],
+                            "layer": 4,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_index": 5,
+                            "$icon_offset": [
+                              "0.82237%",
+                              "12.19512%"
+                            ],
+                            "$icon_size": [
+                              "18.50329%",
+                              "274.39024%"
+                            ],
+                            "$font_size": 0.9792,
+                            "$text_offset": [
+                              "5% - 4px",
+                              0
+                            ],
+                            "$font_type": "MinecraftRegular",
+                            "$shadow": false,
+                            "$text_alignment": "right",
+                            "$show_hover_text": false,
+                            "$nineslice_size": -1,
+                            "offset": [
+                              0,
+                              "200%"
+                            ],
+                            "alpha": 0,
+                            "propagate_alpha": true,
+                            "anims": [
+                              "@76n2uznamespace.npc_tw_choices_wait_alpha",
+                              "@76n2uznamespace.npc_tw_choices_wait_offset"
+                            ]
+                          }
+                        },
+                        {
+                          "yq5bwu0a-button@76n2uznamespace.custom_button": {
+                            "$enabled": true,
+                            "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                            "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                            "$button_offset": [
+                              "50%",
+                              "62%"
+                            ],
+                            "$button_size": [
+                              "38%",
+                              "5%"
+                            ],
+                            "layer": 4,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_index": 6,
+                            "$icon_offset": [
+                              "0.82237%",
+                              "12.19512%"
+                            ],
+                            "$icon_size": [
+                              "18.50329%",
+                              "274.39024%"
+                            ],
+                            "$font_size": 0.9792,
+                            "$text_offset": [
+                              "5% - 4px",
+                              0
+                            ],
+                            "$font_type": "MinecraftRegular",
+                            "$shadow": false,
+                            "$text_alignment": "right",
+                            "$show_hover_text": false,
+                            "$nineslice_size": -1,
+                            "offset": [
+                              0,
+                              "200%"
+                            ],
+                            "alpha": 0,
+                            "propagate_alpha": true,
+                            "anims": [
+                              "@76n2uznamespace.npc_tw_choices_wait_alpha",
+                              "@76n2uznamespace.npc_tw_choices_wait_offset"
+                            ]
+                          }
+                        },
+                        {
+                          "npc_typewriter_dialogue": {
+                            "type": "panel",
+                            "size": [
+                              "82%",
+                              "30%"
+                            ],
+                            "offset": [
+                              0,
+                              "-2%"
+                            ],
+                            "anchor_from": "bottom_middle",
+                            "anchor_to": "bottom_middle",
+                            "controls": [
+                              {
+                                "background": {
+                                  "type": "image",
+                                  "texture": "textures/assets/npc_dialog/panel",
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 4,
+                                  "nineslice_size": 16,
+                                  "bilinear": false
+                                }
+                              },
+                              {
+                                "speaker": {
+                                  "type": "collection_panel",
+                                  "collection_name": "form_buttons",
+                                  "size": [
+                                    "94.375%",
+                                    "18%"
+                                  ],
+                                  "offset": [
+                                    "2.8125%",
+                                    "15%"
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "layer": 10,
+                                  "controls": [
+                                    {
+                                      "name": {
+                                        "type": "label",
+                                        "collection_index": 2,
+                                        "text": "#form_button_text",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "font_type": "MinecraftRegular",
+                                        "font_scale_factor": 1.44,
+                                        "text_alignment": "left",
+                                        "shadow": false,
+                                        "bindings": [
+                                          {
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection",
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_condition": "always_when_visible"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "npc_typewriter_text": {
+                                  "type": "collection_panel",
+                                  "collection_name": "form_buttons",
+                                  "size": [
+                                    "94.375%",
+                                    "57%"
+                                  ],
+                                  "offset": [
+                                    "2.8125%",
+                                    "36%"
+                                  ],
+                                  "layer": 10,
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "clips_children": true,
+                                  "controls": [
+                                    {
+                                      "npc_typewriter_frame_0@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 7,
+                                        "$npc_tw_delay": 0.001,
+                                        "$npc_tw_control": "npc_typewriter_frame_0",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_1@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 8,
+                                        "$npc_tw_delay": 0.041,
+                                        "$npc_tw_control": "npc_typewriter_frame_1",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_2@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 9,
+                                        "$npc_tw_delay": 0.081,
+                                        "$npc_tw_control": "npc_typewriter_frame_2",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_3@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 10,
+                                        "$npc_tw_delay": 0.121,
+                                        "$npc_tw_control": "npc_typewriter_frame_3",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_4@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 11,
+                                        "$npc_tw_delay": 0.161,
+                                        "$npc_tw_control": "npc_typewriter_frame_4",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_5@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 12,
+                                        "$npc_tw_delay": 0.201,
+                                        "$npc_tw_control": "npc_typewriter_frame_5",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_6@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 13,
+                                        "$npc_tw_delay": 0.241,
+                                        "$npc_tw_control": "npc_typewriter_frame_6",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_7@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 14,
+                                        "$npc_tw_delay": 0.281,
+                                        "$npc_tw_control": "npc_typewriter_frame_7",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_8@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 15,
+                                        "$npc_tw_delay": 0.321,
+                                        "$npc_tw_control": "npc_typewriter_frame_8",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_9@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 16,
+                                        "$npc_tw_delay": 0.361,
+                                        "$npc_tw_control": "npc_typewriter_frame_9",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_10@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 17,
+                                        "$npc_tw_delay": 0.401,
+                                        "$npc_tw_control": "npc_typewriter_frame_10",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_11@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 18,
+                                        "$npc_tw_delay": 0.441,
+                                        "$npc_tw_control": "npc_typewriter_frame_11",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_12@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 19,
+                                        "$npc_tw_delay": 0.481,
+                                        "$npc_tw_control": "npc_typewriter_frame_12",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_13@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 20,
+                                        "$npc_tw_delay": 0.521,
+                                        "$npc_tw_control": "npc_typewriter_frame_13",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_14@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 21,
+                                        "$npc_tw_delay": 0.561,
+                                        "$npc_tw_control": "npc_typewriter_frame_14",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_15@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 22,
+                                        "$npc_tw_delay": 0.601,
+                                        "$npc_tw_control": "npc_typewriter_frame_15",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_16@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 23,
+                                        "$npc_tw_delay": 0.641,
+                                        "$npc_tw_control": "npc_typewriter_frame_16",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_17@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 24,
+                                        "$npc_tw_delay": 0.681,
+                                        "$npc_tw_control": "npc_typewriter_frame_17",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_18@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 25,
+                                        "$npc_tw_delay": 0.721,
+                                        "$npc_tw_control": "npc_typewriter_frame_18",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_19@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 26,
+                                        "$npc_tw_delay": 0.761,
+                                        "$npc_tw_control": "npc_typewriter_frame_19",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_20@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 27,
+                                        "$npc_tw_delay": 0.801,
+                                        "$npc_tw_control": "npc_typewriter_frame_20",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_21@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 28,
+                                        "$npc_tw_delay": 0.841,
+                                        "$npc_tw_control": "npc_typewriter_frame_21",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_22@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 29,
+                                        "$npc_tw_delay": 0.881,
+                                        "$npc_tw_control": "npc_typewriter_frame_22",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_23@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 30,
+                                        "$npc_tw_delay": 0.921,
+                                        "$npc_tw_control": "npc_typewriter_frame_23",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_24@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 31,
+                                        "$npc_tw_delay": 0.961,
+                                        "$npc_tw_control": "npc_typewriter_frame_24",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_25@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 32,
+                                        "$npc_tw_delay": 1.001,
+                                        "$npc_tw_control": "npc_typewriter_frame_25",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_26@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 33,
+                                        "$npc_tw_delay": 1.041,
+                                        "$npc_tw_control": "npc_typewriter_frame_26",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_27@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 34,
+                                        "$npc_tw_delay": 1.081,
+                                        "$npc_tw_control": "npc_typewriter_frame_27",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_28@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 35,
+                                        "$npc_tw_delay": 1.121,
+                                        "$npc_tw_control": "npc_typewriter_frame_28",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_29@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 36,
+                                        "$npc_tw_delay": 1.161,
+                                        "$npc_tw_control": "npc_typewriter_frame_29",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_30@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 37,
+                                        "$npc_tw_delay": 1.201,
+                                        "$npc_tw_control": "npc_typewriter_frame_30",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_31@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 38,
+                                        "$npc_tw_delay": 1.241,
+                                        "$npc_tw_control": "npc_typewriter_frame_31",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_32@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 39,
+                                        "$npc_tw_delay": 1.281,
+                                        "$npc_tw_control": "npc_typewriter_frame_32",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_33@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 40,
+                                        "$npc_tw_delay": 1.321,
+                                        "$npc_tw_control": "npc_typewriter_frame_33",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_34@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 41,
+                                        "$npc_tw_delay": 1.361,
+                                        "$npc_tw_control": "npc_typewriter_frame_34",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_35@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 42,
+                                        "$npc_tw_delay": 1.401,
+                                        "$npc_tw_control": "npc_typewriter_frame_35",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_36@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 43,
+                                        "$npc_tw_delay": 1.441,
+                                        "$npc_tw_control": "npc_typewriter_frame_36",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_37@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 44,
+                                        "$npc_tw_delay": 1.481,
+                                        "$npc_tw_control": "npc_typewriter_frame_37",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_38@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 45,
+                                        "$npc_tw_delay": 1.521,
+                                        "$npc_tw_control": "npc_typewriter_frame_38",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_39@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 46,
+                                        "$npc_tw_delay": 1.561,
+                                        "$npc_tw_control": "npc_typewriter_frame_39",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_40@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 47,
+                                        "$npc_tw_delay": 1.601,
+                                        "$npc_tw_control": "npc_typewriter_frame_40",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_41@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 48,
+                                        "$npc_tw_delay": 1.641,
+                                        "$npc_tw_control": "npc_typewriter_frame_41",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_42@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 49,
+                                        "$npc_tw_delay": 1.681,
+                                        "$npc_tw_control": "npc_typewriter_frame_42",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_43@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 50,
+                                        "$npc_tw_delay": 1.721,
+                                        "$npc_tw_control": "npc_typewriter_frame_43",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_44@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 51,
+                                        "$npc_tw_delay": 1.761,
+                                        "$npc_tw_control": "npc_typewriter_frame_44",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_45@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 52,
+                                        "$npc_tw_delay": 1.801,
+                                        "$npc_tw_control": "npc_typewriter_frame_45",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_46@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 53,
+                                        "$npc_tw_delay": 1.841,
+                                        "$npc_tw_control": "npc_typewriter_frame_46",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_47@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 54,
+                                        "$npc_tw_delay": 1.881,
+                                        "$npc_tw_control": "npc_typewriter_frame_47",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_48@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 55,
+                                        "$npc_tw_delay": 1.921,
+                                        "$npc_tw_control": "npc_typewriter_frame_48",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_49@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 56,
+                                        "$npc_tw_delay": 1.961,
+                                        "$npc_tw_control": "npc_typewriter_frame_49",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_50@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 57,
+                                        "$npc_tw_delay": 2.001,
+                                        "$npc_tw_control": "npc_typewriter_frame_50",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_51@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 58,
+                                        "$npc_tw_delay": 2.041,
+                                        "$npc_tw_control": "npc_typewriter_frame_51",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_52@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 59,
+                                        "$npc_tw_delay": 2.081,
+                                        "$npc_tw_control": "npc_typewriter_frame_52",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_53@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 60,
+                                        "$npc_tw_delay": 2.121,
+                                        "$npc_tw_control": "npc_typewriter_frame_53",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_54@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 61,
+                                        "$npc_tw_delay": 2.161,
+                                        "$npc_tw_control": "npc_typewriter_frame_54",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_55@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 62,
+                                        "$npc_tw_delay": 2.201,
+                                        "$npc_tw_control": "npc_typewriter_frame_55",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_56@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 63,
+                                        "$npc_tw_delay": 2.241,
+                                        "$npc_tw_control": "npc_typewriter_frame_56",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_57@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 64,
+                                        "$npc_tw_delay": 2.281,
+                                        "$npc_tw_control": "npc_typewriter_frame_57",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_58@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 65,
+                                        "$npc_tw_delay": 2.321,
+                                        "$npc_tw_control": "npc_typewriter_frame_58",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_59@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 66,
+                                        "$npc_tw_delay": 2.361,
+                                        "$npc_tw_control": "npc_typewriter_frame_59",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_60@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 67,
+                                        "$npc_tw_delay": 2.401,
+                                        "$npc_tw_control": "npc_typewriter_frame_60",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_61@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 68,
+                                        "$npc_tw_delay": 2.441,
+                                        "$npc_tw_control": "npc_typewriter_frame_61",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_62@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 69,
+                                        "$npc_tw_delay": 2.481,
+                                        "$npc_tw_control": "npc_typewriter_frame_62",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_63@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 70,
+                                        "$npc_tw_delay": 2.521,
+                                        "$npc_tw_control": "npc_typewriter_frame_63",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_64@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 71,
+                                        "$npc_tw_delay": 2.561,
+                                        "$npc_tw_control": "npc_typewriter_frame_64",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_65@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 72,
+                                        "$npc_tw_delay": 2.601,
+                                        "$npc_tw_control": "npc_typewriter_frame_65",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_66@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 73,
+                                        "$npc_tw_delay": 2.641,
+                                        "$npc_tw_control": "npc_typewriter_frame_66",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_67@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 74,
+                                        "$npc_tw_delay": 2.681,
+                                        "$npc_tw_control": "npc_typewriter_frame_67",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_68@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 75,
+                                        "$npc_tw_delay": 2.721,
+                                        "$npc_tw_control": "npc_typewriter_frame_68",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_69@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 76,
+                                        "$npc_tw_delay": 2.761,
+                                        "$npc_tw_control": "npc_typewriter_frame_69",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_70@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 77,
+                                        "$npc_tw_delay": 2.801,
+                                        "$npc_tw_control": "npc_typewriter_frame_70",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_71@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 78,
+                                        "$npc_tw_delay": 2.841,
+                                        "$npc_tw_control": "npc_typewriter_frame_71",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_72@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 79,
+                                        "$npc_tw_delay": 2.881,
+                                        "$npc_tw_control": "npc_typewriter_frame_72",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_73@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 80,
+                                        "$npc_tw_delay": 2.921,
+                                        "$npc_tw_control": "npc_typewriter_frame_73",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_74@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 81,
+                                        "$npc_tw_delay": 2.961,
+                                        "$npc_tw_control": "npc_typewriter_frame_74",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_75@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 82,
+                                        "$npc_tw_delay": 3.001,
+                                        "$npc_tw_control": "npc_typewriter_frame_75",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_76@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 83,
+                                        "$npc_tw_delay": 3.041,
+                                        "$npc_tw_control": "npc_typewriter_frame_76",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_77@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 84,
+                                        "$npc_tw_delay": 3.081,
+                                        "$npc_tw_control": "npc_typewriter_frame_77",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_78@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 85,
+                                        "$npc_tw_delay": 3.121,
+                                        "$npc_tw_control": "npc_typewriter_frame_78",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_frame_wait"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "npc_typewriter_frame_79@76n2uznamespace.npc_tw_label": {
+                                        "collection_index": 86,
+                                        "$npc_tw_delay": 3.161,
+                                        "$npc_tw_control": "npc_typewriter_frame_79",
+                                        "anims": [
+                                          "@76n2uznamespace.npc_tw_final_wait"
+                                        ]
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "npc_live_completed@76n2uznamespace.npc_dialog_completed": {
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "npc_skip_state",
+              "source_property_name": "#toggle_state",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "npc_skip_toggle@common_toggles.light_text_toggle": {
+          "size": [
+            "82%",
+            "30%"
+          ],
+          "offset": [
+            0,
+            "-2%"
+          ],
+          "layer": 1000,
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "$button_text": "",
+          "$toggle_name": "npc_dialog_skip",
+          "$toggle_view_binding_name": "npc_skip_state",
+          "$toggle_binding_type": "none",
+          "$toggle_default_state": false,
+          "$toggle_property_bag": {
+            "#toggle_state": false
+          },
+          "$radio_toggle_group": true,
+          "$toggle_group_forced_index": 0,
+          "$toggle_group_default_selected": -1,
+          "$unchecked_control": "76n2uznamespace.npc_skip_visual",
+          "$checked_control": "76n2uznamespace.npc_skip_visual",
+          "$unchecked_hover_control": "76n2uznamespace.npc_skip_visual",
+          "$checked_hover_control": "76n2uznamespace.npc_skip_visual",
+          "$unchecked_locked_control": "76n2uznamespace.npc_skip_visual",
+          "$checked_locked_control": "76n2uznamespace.npc_skip_visual",
+          "$unchecked_locked_hover_control": "76n2uznamespace.npc_skip_visual",
+          "$checked_locked_hover_control": "76n2uznamespace.npc_skip_visual"
+        }
+      }
+    ],
+    "max_size": [
+      "100%",
+      "100%"
+    ]
+  },
+  "config": {
+    "magicNumbers": {
+      "scrolling_panel_offsets": {
+        "scrolling_pane_right_offset": 2
+      },
+      "textEditor": {
+        "indentation": 4
+      },
+      "explorer": {
+        "folderIndentation": 10,
+        "nonFolderIndentation": 35,
+        "overallOffset": 15
+      },
+      "resizeHandleSize": 15,
+      "fontScalar": 1.6,
+      "fontOffsetX": 6,
+      "fontOffsetY": 6,
+      "UI_SCALAR": 0.36,
+      "buttonImageOffsetX": 2,
+      "buttonImageOffsetY": 2
+    }
+  },
+  "npc_choice_hit_area@common_buttons.light_content_button": {
+    "$default_button_texture": "textures/assets/transparent_button",
+    "$hover_button_texture": "textures/assets/transparent_button",
+    "$pressed_button_texture": "textures/assets/transparent_button",
+    "$default_state_border_visible": false,
+    "$hover_state_border_visible": false,
+    "$pressed_state_border_visible": false,
+    "$pressed_button_name": "$pressed_button_name",
+    "$enabled": "$enabled",
+    "offset": [
+      0,
+      0
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "$button_text": "#null",
+    "$button_text_binding_type": "collection",
+    "$button_text_grid_collection_name": "form_buttons",
+    "$button_text_max_size": [
+      "100%",
+      20
+    ],
+    "variables": [
+      {
+        "requires": "($show_hover_text)",
+        "$button_content": "default_namespace.hover_text_panel"
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "$button_size": [
+      "100%",
+      "100%"
+    ],
+    "$button_offset": [
+      0,
+      0
+    ],
+    "default_control": "npc_default",
+    "hover_control": "npc_hover",
+    "pressed_control": "npc_pressed",
+    "controls": [
+      {
+        "npc_default": {
+          "type": "image",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 0,
+          "texture": "textures/assets/transparent_button"
+        }
+      },
+      {
+        "npc_hover": {
+          "type": "image",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 0,
+          "texture": "textures/assets/transparent_button"
+        }
+      },
+      {
+        "npc_pressed": {
+          "type": "image",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 0,
+          "texture": "textures/assets/transparent_button"
+        }
+      }
+    ]
+  },
+  "npc_dialog_completed": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 0,
+    "type": "panel",
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "bindings": [],
+    "controls": [
+      {
+        "70miy8ub-panel": {
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 2,
+          "type": "panel",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "bindings": [],
+          "controls": [
+            {
+              "form_buttons_panel": {
+                "type": "collection_panel",
+                "collection_name": "form_buttons",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "offset": [
+                  0,
+                  0
+                ],
+                "layer": 4,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [],
+                "controls": [
+                  {
+                    "jxku8v5k-button@76n2uznamespace.custom_button": {
+                      "$default_button_background_texture": "textures/assets/npc_dialog/panel",
+                      "$hover_button_background_texture": "textures/assets/npc_dialog/panel",
+                      "$pressed_button_background_texture": "textures/assets/npc_dialog/panel",
+                      "$button_offset": [
+                        "12%",
+                        "70%"
+                      ],
+                      "$button_size": [
+                        "76%",
+                        "27%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 0,
+                      "$icon_offset": [
+                        "0.41118%",
+                        "2.25836%"
+                      ],
+                      "$icon_size": [
+                        "9.25164%",
+                        "50.81301%"
+                      ],
+                      "$font_size": 1.2,
+                      "$text_offset": [
+                        0,
+                        0
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "left",
+                      "$show_hover_text": false,
+                      "bindings": [],
+                      "$nineslice_size": 12,
+                      "$show_text": false,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "inz6yyz0-button@76n2uznamespace.custom_button": {
+                      "$default_button_background_texture": "textures/assets/transparent_button",
+                      "$hover_button_background_texture": "textures/assets/transparent_button",
+                      "$pressed_button_background_texture": "textures/assets/transparent_button",
+                      "$button_offset": [
+                        "10.75123%",
+                        "54.11585%"
+                      ],
+                      "$button_size": [
+                        "17.4375%",
+                        "45.43902%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 1,
+                      "visible": false,
+                      "$icon_offset": [
+                        0,
+                        0
+                      ],
+                      "$icon_size": [
+                        "99.46237%",
+                        "99.97316%"
+                      ],
+                      "$font_size": 0.576,
+                      "$text_offset": [
+                        "42.36548%",
+                        "82.02228%"
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "left",
+                      "$show_hover_text": false,
+                      "bindings": [],
+                      "$nineslice_size": 12
+                    }
+                  },
+                  {
+                    "x99i6tmt-button@76n2uznamespace.custom_button": {
+                      "$default_button_background_texture": "textures/assets/transparent_button",
+                      "$hover_button_background_texture": "textures/assets/transparent_button",
+                      "$pressed_button_background_texture": "textures/assets/transparent_button",
+                      "$button_offset": [
+                        "16%",
+                        "74%"
+                      ],
+                      "$button_size": [
+                        "68%",
+                        "5%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 2,
+                      "$icon_offset": [
+                        "0.45956%",
+                        "12.19512%"
+                      ],
+                      "$icon_size": [
+                        "10.34007%",
+                        "274.39024%"
+                      ],
+                      "$font_size": 1.44,
+                      "$text_offset": [
+                        0,
+                        0
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "left",
+                      "$show_hover_text": false,
+                      "bindings": [],
+                      "$nineslice_size": 12,
+                      "visible": false
+                    }
+                  },
+                  {
+                    "dqcvzz9c-button@76n2uznamespace.custom_button": {
+                      "$enabled": true,
+                      "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                      "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$button_offset": [
+                        "50%",
+                        "44%"
+                      ],
+                      "$button_size": [
+                        "38%",
+                        "5%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 3,
+                      "$icon_offset": [
+                        "0.82237%",
+                        "12.19512%"
+                      ],
+                      "$icon_size": [
+                        "18.50329%",
+                        "274.39024%"
+                      ],
+                      "$font_size": 0.9792,
+                      "$text_offset": [
+                        "5% - 4px",
+                        0
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "right",
+                      "$show_hover_text": false,
+                      "$nineslice_size": -1,
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "alpha": 1,
+                      "propagate_alpha": true
+                    }
+                  },
+                  {
+                    "xmfr8u8p-button@76n2uznamespace.custom_button": {
+                      "$enabled": true,
+                      "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                      "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$button_offset": [
+                        "50%",
+                        "50%"
+                      ],
+                      "$button_size": [
+                        "38%",
+                        "5%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 4,
+                      "$icon_offset": [
+                        "0.82237%",
+                        "12.19512%"
+                      ],
+                      "$icon_size": [
+                        "18.50329%",
+                        "274.39024%"
+                      ],
+                      "$font_size": 0.9792,
+                      "$text_offset": [
+                        "5% - 4px",
+                        0
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "right",
+                      "$show_hover_text": false,
+                      "$nineslice_size": -1,
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "alpha": 1,
+                      "propagate_alpha": true
+                    }
+                  },
+                  {
+                    "tuhcr6b6-button@76n2uznamespace.custom_button": {
+                      "$enabled": true,
+                      "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                      "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$button_offset": [
+                        "50%",
+                        "56%"
+                      ],
+                      "$button_size": [
+                        "38%",
+                        "5%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 5,
+                      "$icon_offset": [
+                        "0.82237%",
+                        "12.19512%"
+                      ],
+                      "$icon_size": [
+                        "18.50329%",
+                        "274.39024%"
+                      ],
+                      "$font_size": 0.9792,
+                      "$text_offset": [
+                        "5% - 4px",
+                        0
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "right",
+                      "$show_hover_text": false,
+                      "$nineslice_size": -1,
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "alpha": 1,
+                      "propagate_alpha": true
+                    }
+                  },
+                  {
+                    "yq5bwu0a-button@76n2uznamespace.custom_button": {
+                      "$enabled": true,
+                      "$default_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$hover_button_background_texture": "textures/assets/npc_dialog/select_background_h",
+                      "$pressed_button_background_texture": "textures/assets/npc_dialog/select_background",
+                      "$button_offset": [
+                        "50%",
+                        "62%"
+                      ],
+                      "$button_size": [
+                        "38%",
+                        "5%"
+                      ],
+                      "layer": 4,
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 6,
+                      "$icon_offset": [
+                        "0.82237%",
+                        "12.19512%"
+                      ],
+                      "$icon_size": [
+                        "18.50329%",
+                        "274.39024%"
+                      ],
+                      "$font_size": 0.9792,
+                      "$text_offset": [
+                        "5% - 4px",
+                        0
+                      ],
+                      "$font_type": "MinecraftRegular",
+                      "$shadow": false,
+                      "$text_alignment": "right",
+                      "$show_hover_text": false,
+                      "$nineslice_size": -1,
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "alpha": 1,
+                      "propagate_alpha": true
+                    }
+                  },
+                  {
+                    "npc_typewriter_dialogue": {
+                      "type": "panel",
+                      "size": [
+                        "82%",
+                        "30%"
+                      ],
+                      "offset": [
+                        0,
+                        "-2%"
+                      ],
+                      "anchor_from": "bottom_middle",
+                      "anchor_to": "bottom_middle",
+                      "controls": [
+                        {
+                          "background": {
+                            "type": "image",
+                            "texture": "textures/assets/npc_dialog/panel",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 4,
+                            "nineslice_size": 16,
+                            "bilinear": false
+                          }
+                        },
+                        {
+                          "speaker": {
+                            "type": "collection_panel",
+                            "collection_name": "form_buttons",
+                            "size": [
+                              "94.375%",
+                              "18%"
+                            ],
+                            "offset": [
+                              "2.8125%",
+                              "15%"
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "layer": 10,
+                            "controls": [
+                              {
+                                "name": {
+                                  "type": "label",
+                                  "collection_index": 2,
+                                  "text": "#form_button_text",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "font_type": "MinecraftRegular",
+                                  "font_scale_factor": 1.44,
+                                  "text_alignment": "left",
+                                  "shadow": false,
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#form_button_text",
+                                      "binding_type": "collection",
+                                      "binding_collection_name": "form_buttons",
+                                      "binding_condition": "always_when_visible"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "npc_typewriter_text": {
+                            "type": "collection_panel",
+                            "collection_name": "form_buttons",
+                            "size": [
+                              "94.375%",
+                              "57%"
+                            ],
+                            "offset": [
+                              "2.8125%",
+                              "36%"
+                            ],
+                            "layer": 10,
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "clips_children": true,
+                            "controls": [
+                              {
+                                "npc_typewriter_frame_79@76n2uznamespace.npc_tw_label": {
+                                  "collection_index": 86,
+                                  "$npc_tw_delay": 3.161,
+                                  "$npc_tw_control": "npc_typewriter_frame_79",
+                                  "anims": [],
+                                  "alpha": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "npc_tw_choices_wait_alpha": {
+    "anim_type": "wait",
+    "duration": 4.2,
+    "next": "@76n2uznamespace.npc_tw_choices_alpha"
+  },
+  "npc_tw_choices_alpha": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 1,
+    "duration": 0.15,
+    "easing": "out_quad"
+  },
+  "npc_tw_choices_wait_offset": {
+    "anim_type": "wait",
+    "duration": 4.2,
+    "next": "@76n2uznamespace.npc_tw_choices_offset"
+  },
+  "npc_tw_choices_offset": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "duration": 0.001
+  },
+  "npc_tw_label": {
+    "type": "label",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "text": "#form_button_text",
+    "font_type": "MinecraftRegular",
+    "font_scale_factor": 1.2,
+    "text_alignment": "left",
+    "shadow": false,
+    "localize": false,
+    "alpha": 0,
+    "tts_skip_message": true,
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_condition": "once"
+      }
+    ]
+  },
+  "npc_tw_frame_wait": {
+    "anim_type": "wait",
+    "duration": "$npc_tw_delay",
+    "next": "@76n2uznamespace.npc_tw_frame_show"
+  },
+  "npc_tw_frame_show": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 1,
+    "duration": 0.001,
+    "next": "@76n2uznamespace.npc_tw_frame_hold"
+  },
+  "npc_tw_frame_hold": {
+    "anim_type": "wait",
+    "duration": 0.056,
+    "next": "@76n2uznamespace.npc_tw_frame_hide"
+  },
+  "npc_tw_frame_hide": {
+    "anim_type": "alpha",
+    "from": 1,
+    "to": 1,
+    "duration": 0.001,
+    "destroy_at_end": "$npc_tw_control"
+  },
+  "npc_tw_final_wait": {
+    "anim_type": "wait",
+    "duration": "$npc_tw_delay",
+    "next": "@76n2uznamespace.npc_tw_final_show"
+  },
+  "npc_tw_final_show": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 1,
+    "duration": 0.001
+  },
+  "npc_skip_visual": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ]
+  }
+}

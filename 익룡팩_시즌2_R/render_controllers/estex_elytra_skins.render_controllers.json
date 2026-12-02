@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.estex_elytra_skins": {
+      "arrays": {
+        "textures": {
+          "Array.estex_elytra_skins": [
+            "Texture.default",
+            "Texture.elytra_skin_01",
+            "Texture.elytra_skin_02",
+            "Texture.elytra_skin_03",
+            "Texture.elytra_skin_04",
+            "Texture.elytra_skin_05",
+            "Texture.elytra_skin_06",
+            "Texture.elytra_skin_07",
+            "Texture.elytra_skin_08",
+            "Texture.elytra_skin_09",
+            "Texture.elytra_skin_10",
+            "Texture.elytra_skin_11",
+            "Texture.elytra_skin_12"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+        }
+      ],
+      "textures": [
+        "Array.estex_elytra_skins[query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0]",
+        "Texture.enchanted"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "animations": {
+    "animation.pa.trim_preview.rotate": {
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            "query.anim_time * 18.0",
+            0
+          ]
+        },
+        "baseplate": {
+          "rotation": [
+            0,
+            "query.anim_time * 18.0",
+            0
+          ]
+        }
+      },
+      "loop": true,
+      "animation_length": 20.0
+    }
+  },
+  "format_version": "1.8.0"
+}

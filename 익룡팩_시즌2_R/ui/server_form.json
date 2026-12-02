@@ -1,0 +1,1107 @@
+{
+  "namespace": "server_form",
+  "third_party_server_screen@common.base_screen": {
+    "$screen_content": "server_form.main_screen_content",
+    "$screen_animations": [],
+    "$background_animations": [],
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_cancel",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "global"
+      }
+    ]
+  },
+  "main_screen_content": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@server_form.long_form",
+            "custom_form": "@server_form.custom_form"
+          }
+        }
+      },
+      {
+        "title_router": {
+          "type": "collection_panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 2,
+          "factory": {
+            "name": "title_screen",
+            "control_ids": {
+              "daily_reward": "@b6m1frnamespace.b6m1frnamespace",
+              "collection": "@gsjjaonamespace.gsjjaonamespace",
+              "job_select": "@pqndgrnamespace.pqndgrnamespace",
+              "daily_quest": "@om5wwznamespace.om5wwznamespace",
+              "job_info": "@548zh3namespace.548zh3namespace",
+              "npc_dialog": "@76n2uznamespace.76n2uznamespace",
+              "gacha_multi": "@server_form.routed_gacha_multi",
+              "gacha_single": "@server_form.routed_gacha_single",
+              "enchant": "@0ohmwjnamespace.0ohmwjnamespace",
+              "login_intro": "@k4d7lqnamespace.login_intro_root",
+              "login_main": "@k4d7lqnamespace.login_main_root",
+              "shop": "@g60ekmnamespace.g60ekmnamespace",
+              "clover_home": "@pa_clover_shell.shell_home_only",
+              "clover_profile": "@pa_clover_shell.shell_profile_only",
+              "clover_quest": "@pa_clover_shell.shell_quest_only",
+              "tier_promotion": "@pa_tier_promotion.root",
+              "user_shop_list": "@pa_user_shop.root",
+              "user_shop_grid": "@pa_user_shop.grid_root",
+              "trade": "@pa_trade.root"
+            }
+          },
+          "property_bag": {
+            "#pa_route_default_title": [
+              "daily_reward"
+            ],
+            "#pa_route_collection": [
+              "collection"
+            ],
+            "#pa_route_job_select": [
+              "job_select"
+            ],
+            "#pa_route_daily_quest": [
+              "daily_quest"
+            ],
+            "#pa_route_job_info": [
+              "job_info"
+            ],
+            "#pa_route_npc_dialog": [
+              "npc_dialog"
+            ],
+            "#pa_route_gacha_reveal": [
+              "gacha_multi"
+            ],
+            "#pa_route_gacha_single": [
+              "gacha_single"
+            ],
+            "#pa_route_enchant_main": [
+              "enchant"
+            ],
+            "#pa_route_login_intro": [
+              "login_intro"
+            ],
+            "#pa_route_login_main": [
+              "login_main"
+            ],
+            "#pa_route_shop": [
+              "shop"
+            ],
+            "#pa_route_buy_shop": [
+              "shop"
+            ],
+            "#pa_route_clover_home": [
+              "clover_home"
+            ],
+            "#pa_route_clover_profile": [
+              "clover_profile"
+            ],
+            "#pa_route_clover_quest": [
+              "clover_quest"
+            ],
+            "#pa_route_pa_tier_promotion": [
+              "tier_promotion"
+            ],
+            "#pa_route_pa_user_shop_list": [
+              "user_shop_list"
+            ],
+            "#pa_route_pa_user_shop_grid": [
+              "user_shop_grid"
+            ],
+            "#pa_route_pa_trade": [
+              "trade"
+            ]
+          },
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('#pa_route_' + #title_text)",
+              "target_property_name": "#collection_length"
+            }
+          ]
+        }
+      },
+      {
+        "chest_router": {
+          "type": "collection_panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "factory": {
+            "name": "chest_screen",
+            "control_ids": {
+              "chest": "@chest_ui.chest_panel"
+            }
+          },
+          "property_bag": {
+            "#pa_container_§c§h§e§s§t": [
+              "chest"
+            ]
+          },
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('#pa_container_' + ('%.15s' * #title_text))",
+              "target_property_name": "#collection_length"
+            }
+          ]
+        }
+      },
+      {
+        "furnace_router": {
+          "type": "collection_panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "factory": {
+            "name": "furnace_screen",
+            "control_ids": {
+              "furnace": "@furnace_ui.furnace_panel"
+            }
+          },
+          "property_bag": {
+            "#pa_container_§f§u§r§n§a§c§e": [
+              "furnace"
+            ]
+          },
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('#pa_container_' + ('%.21s' * #title_text))",
+              "target_property_name": "#collection_length"
+            }
+          ],
+          "ignored": "$disable_furnace_ui"
+        }
+      }
+    ]
+  },
+  "npc_dialog_background": {
+    "type": "image",
+    "texture": "textures/ui/custom_dialog_background_hollow_3",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 1,
+    "controls": [
+      {
+        "fill_color": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.8,
+          "size": [
+            "100% - 8px",
+            "100% - 8px"
+          ],
+          "offset": [
+            0,
+            4
+          ],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle"
+        }
+      }
+    ]
+  },
+  "long_form_buttons@common_dialogs.main_panel_no_buttons": {
+    "$title_panel": "common_dialogs.standard_title_label",
+    "$title_size": [
+      "100% - 15px",
+      10
+    ],
+    "$title_max_size": [
+      "100% - 15px",
+      10
+    ],
+    "size": [
+      "112.5%y",
+      "60.97561%"
+    ],
+    "$text_name": "#title_text",
+    "$title_text_binding_type": "none",
+    "$child_control": "server_form.long_form_panel",
+    "$custom_background": "server_form.npc_dialog_background",
+    "$title_text_color": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "layer": 2,
+    "bindings": [
+      {
+        "binding_name": "#title_text",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(((#title_text = 'enchant_main') or (#title_text = 'gacha_reveal')) or (#title_text = 'gacha_single'))",
+        "target_property_name": "#gacha_form"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(((((#title_text = 'shop') or (#title_text = 'buy_shop')) or (#title_text = 'pa_user_shop_list')) or (#title_text = 'pa_user_shop_grid')) or (#title_text = 'pa_trade'))",
+        "target_property_name": "#shop_form"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(((((#title_text = 'clover_home') or (#title_text = 'clover_profile')) or (#title_text = 'clover_quest')) or (#title_text = 'collection')) or (#title_text = 'daily_quest'))",
+        "target_property_name": "#clover_form"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "((#title_text = 'job_select') or (#title_text = 'job_info'))",
+        "target_property_name": "#job_form"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(((((#title_text = 'default_title') or (#title_text = 'npc_dialog')) or (#title_text = 'login_intro')) or (#title_text = 'login_main')) or (#title_text = 'pa_tier_promotion'))",
+        "target_property_name": "#system_form"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "((('%.15s' * #title_text) = '§c§h§e§s§t') or (('%.21s' * #title_text) = '§f§u§r§n§a§c§e'))",
+        "target_property_name": "#container_form"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(not ((#title_text - 'quest_book' - 'player_profile' - 'clover_menu') = #title_text))",
+        "target_property_name": "#legacy_form"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(not ((((((#gacha_form or #shop_form) or #clover_form) or #job_form) or #system_form) or #container_form) or #legacy_form))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "property_bag": {
+      "#gacha_form": false,
+      "#shop_form": false,
+      "#clover_form": false,
+      "#job_form": false,
+      "#system_form": false,
+      "#container_form": false,
+      "#legacy_form": false
+    }
+  },
+  "gacha_reveal_dim_background": {
+    "type": "image",
+    "texture": "textures/ui/White",
+    "color": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.8,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center"
+  },
+  "long_form": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "default_form@server_form.long_form_buttons": {}
+      }
+    ]
+  },
+  "routed_gacha_multi": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "gacha_reveal_dim_background@server_form.gacha_reveal_dim_background": {
+          "layer": 1
+        }
+      },
+      {
+        "gacha_reveal@gacha_reveal.gacha_reveal_root": {
+          "layer": 2
+        }
+      }
+    ]
+  },
+  "routed_gacha_single": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "gacha_reveal_dim_background@server_form.gacha_reveal_dim_background": {
+          "layer": 1
+        }
+      },
+      {
+        "gacha_reveal_single@gacha_reveal_single.gacha_reveal_single_root": {
+          "layer": 2
+        }
+      }
+    ]
+  },
+  "long_form_panel": {
+    "type": "stack_panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "orientation": "vertical",
+    "layer": 1,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "scrolling_panel@common.scrolling_panel": {
+          "anchor_to": "top_left",
+          "anchor_from": "top_left",
+          "$show_background": false,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "$scrolling_content": "server_form.long_form_scrolling_content",
+          "$scroll_size": [
+            5,
+            "100% - 4px"
+          ],
+          "$scrolling_pane_size": [
+            "100% - 4px",
+            "100% - 2px"
+          ],
+          "$scrolling_pane_offset": [
+            2,
+            0
+          ],
+          "$scroll_bar_right_padding_size": [
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "long_form_scrolling_content": {
+    "type": "stack_panel",
+    "size": [
+      "100% - 4px",
+      "100%c"
+    ],
+    "orientation": "vertical",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "label_offset_panel": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "controls": [
+            {
+              "main_label": {
+                "type": "label",
+                "offset": [
+                  2,
+                  2
+                ],
+                "color": [
+                  0.12,
+                  0.08,
+                  0.05,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  "default"
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "text": "#form_text"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "padding": {
+          "type": "panel",
+          "size": [
+            "100%",
+            4
+          ]
+        }
+      },
+      {
+        "wrapping_panel": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%c"
+          ],
+          "controls": [
+            {
+              "long_form_dynamic_buttons_panel@server_form.long_form_dynamic_buttons_panel": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "long_form_dynamic_buttons_panel": {
+    "type": "stack_panel",
+    "visible": false,
+    "size": [
+      "100% - 4px",
+      "100%c"
+    ],
+    "offset": [
+      2,
+      0
+    ],
+    "orientation": "vertical",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "button": "server_form.dynamic_button",
+        "label": "@server_form.dynamic_label",
+        "header": "@server_form.dynamic_header",
+        "divider": "@settings_common.option_group_section_divider"
+      }
+    },
+    "collection_name": "form_buttons",
+    "bindings": [
+      {
+        "binding_name": "#title_text",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "binding_condition": "always",
+        "source_property_name": "(not (('%.7s' * #title_text) = 'clover_'))",
+        "target_property_name": "#visible"
+      },
+      {
+        "binding_name": "#form_button_contents",
+        "binding_name_override": "#collection_length",
+        "binding_condition": "visible"
+      }
+    ]
+  },
+  "dynamic_button": {
+    "type": "stack_panel",
+    "size": [
+      "100%",
+      32
+    ],
+    "orientation": "horizontal",
+    "controls": [
+      {
+        "panel_name": {
+          "type": "panel",
+          "size": [
+            34,
+            "100%c"
+          ],
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_control_name": "image",
+              "resolve_sibling_scope": true,
+              "source_property_name": "(not (#texture = ''))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "image": {
+                "type": "image",
+                "layer": 2,
+                "size": [
+                  32,
+                  32
+                ],
+                "offset": [
+                  0,
+                  0
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "progress@progress.progress_loading_bars": {
+                "size": [
+                  30,
+                  4
+                ],
+                "offset": [
+                  -2,
+                  16
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "image",
+                    "resolve_sibling_scope": true,
+                    "source_property_name": "(#texture = 'loading')",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "form_button@common_buttons.light_text_button": {
+          "$pressed_button_name": "button.form_button_click",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            "fill",
+            32
+          ],
+          "$button_text": "#form_button_text",
+          "$button_text_binding_type": "collection",
+          "$button_text_grid_collection_name": "form_buttons",
+          "$button_text_max_size": [
+            "100%",
+            20
+          ],
+          "$default_button_texture": "textures/ui/custom_button_borderless_light",
+          "$hover_button_texture": "textures/ui/custom_button_borderless_lighthover",
+          "$pressed_button_texture": "textures/ui/custom_button_borderless_lightpressed",
+          "$locked_button_texture": "textures/ui/custom_disabledButtonNoBorder",
+          "$default_text_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "$hover_text_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "$pressed_text_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "dynamic_label@settings_common.option_group_spaced_label": {
+    "$text": "#form_button_text",
+    "$text_bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+  "dynamic_header@settings_common.option_group_spaced_header": {
+    "$text": "#form_button_text",
+    "$text_bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      }
+    ]
+  },
+  "custom_form": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "default_custom_form_wrap": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 2,
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - 'pa_exchange' - 'pa_user_shop_detail' - 'pa_opening_nickname') = #title_text)",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "controls": [
+            {
+              "default_custom_form@server_form.default_custom_form": {}
+            }
+          ]
+        }
+      },
+      {
+        "pa_exchange_router": {
+          "type": "collection_panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 3,
+          "factory": {
+            "name": "custom_form_route",
+            "control_ids": {
+              "pa_exchange": "@pa_exchange.exchange_root",
+              "pa_user_shop_detail": "@pa_user_shop.detail_root",
+              "pa_opening_nickname": "@pa_opening.nickname_root"
+            }
+          },
+          "property_bag": {
+            "#pa_cf_pa_exchange": [
+              "pa_exchange"
+            ],
+            "#pa_cf_pa_user_shop_detail": [
+              "pa_user_shop_detail"
+            ],
+            "#pa_cf_pa_opening_nickname": [
+              "pa_opening_nickname"
+            ]
+          },
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('#pa_cf_' + #title_text)",
+              "target_property_name": "#collection_length",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "default_custom_form@common_dialogs.main_panel_no_buttons": {
+    "$title_panel": "common_dialogs.standard_title_label",
+    "$title_size": [
+      "100% - 15px",
+      10
+    ],
+    "$title_max_size": [
+      "100% - 15px",
+      10
+    ],
+    "size": [
+      "112.5%y",
+      "60.97561%"
+    ],
+    "$text_name": "#title_text",
+    "$title_text_binding_type": "none",
+    "$child_control": "server_form.custom_form_panel",
+    "$custom_background": "server_form.npc_dialog_background",
+    "$title_text_color": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "layer": 2,
+    "bindings": [
+      {
+        "binding_name": "#title_text",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#title_text - 'pa_exchange' - 'pa_user_shop_detail' - 'pa_opening_nickname') = #title_text)",
+        "target_property_name": "#visible",
+        "binding_condition": "always"
+      }
+    ]
+  },
+  "custom_form_panel@common.scrolling_panel": {
+    "anchor_to": "top_left",
+    "anchor_from": "top_left",
+    "$show_background": false,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "$scrolling_content": "server_form.custom_form_scrolling_content",
+    "$scroll_size": [
+      5,
+      "100% - 4px"
+    ],
+    "$scrolling_pane_size": [
+      "100% - 4px",
+      "100% - 2px"
+    ],
+    "$scrolling_pane_offset": [
+      2,
+      0
+    ],
+    "$scroll_bar_right_padding_size": [
+      0,
+      0
+    ]
+  },
+  "generated_contents": {
+    "type": "stack_panel",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "orientation": "vertical",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "label": "@server_form.custom_label",
+        "toggle": "@server_form.custom_toggle",
+        "slider": "@server_form.custom_slider",
+        "step_slider": "@server_form.custom_step_slider",
+        "dropdown": "@server_form.custom_dropdown",
+        "input": "@server_form.custom_input",
+        "header": "@server_form.custom_header",
+        "divider": "@settings_common.option_group_section_divider"
+      }
+    },
+    "collection_name": "custom_form",
+    "bindings": [
+      {
+        "binding_name": "#custom_form_length",
+        "binding_name_override": "#collection_length",
+        "binding_condition": "visible"
+      }
+    ]
+  },
+  "custom_form_scrolling_content": {
+    "type": "stack_panel",
+    "size": [
+      "100% - 4px",
+      "100%c"
+    ],
+    "offset": [
+      2,
+      0
+    ],
+    "orientation": "vertical",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "generated_form@server_form.generated_contents": {}
+      },
+      {
+        "submit_button@common_buttons.light_text_button": {
+          "$pressed_button_name": "button.submit_custom_form",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "size": [
+            "100%",
+            32
+          ],
+          "$button_text": "#submit_text",
+          "$button_text_binding_type": "global",
+          "$button_binding_condition": "once",
+          "$default_button_texture": "textures/ui/custom_button_borderless_light",
+          "$hover_button_texture": "textures/ui/custom_button_borderless_lighthover",
+          "$pressed_button_texture": "textures/ui/custom_button_borderless_lightpressed",
+          "$locked_button_texture": "textures/ui/custom_disabledButtonNoBorder",
+          "$default_text_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "$hover_text_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "$pressed_text_color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "bindings": [
+            {
+              "binding_name": "#submit_button_visible",
+              "binding_name_override": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "custom_label@settings_common.option_group_label": {
+    "$text": "#custom_text",
+    "$text_bindings": [
+      {
+        "binding_name": "#custom_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_form"
+      }
+    ]
+  },
+  "custom_header@settings_common.option_group_header": {
+    "$text": "#custom_text",
+    "$text_bindings": [
+      {
+        "binding_name": "#custom_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_form"
+      }
+    ]
+  },
+  "custom_toggle@settings_common.option_toggle": {
+    "$option_label": "#custom_text",
+    "$toggle_name": "custom_toggle",
+    "$toggle_state_binding_name": "#custom_toggle_state",
+    "$option_binding_name": "#custom_toggle_state",
+    "$toggle_binding_type": "collection",
+    "$toggle_enabled_binding_name": "#custom_toggle_enabled",
+    "$toggle_enabled_binding_type": "collection",
+    "$toggle_grid_collection_name": "custom_form",
+    "$option_tooltip_binding_type": "collection",
+    "$option_tooltip_collection_name": "custom_form",
+    "$option_tooltip_text_binding_name": "#custom_tooltip_text",
+    "$option_tooltip_area": "inside_header_panel",
+    "$label_bindings": [
+      {
+        "binding_name": "#custom_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_form",
+        "binding_condition": "always_when_visible"
+      }
+    ]
+  },
+  "custom_slider@settings_common.option_slider": {
+    "$option_label": "#custom_slider_text",
+    "$slider_name": "custom_slider",
+    "$slider_value_binding_name": "#custom_slider_value",
+    "$slider_tts_text_value": "#custom_slider_text_value",
+    "$slider_binding_type": "collection",
+    "$slider_collection_name": "custom_form",
+    "$slider_enabled_binding_name": "#custom_slider_enabled",
+    "$slider_enabled_binding_type": "collection",
+    "$slider_timeout_binding_type": "collection",
+    "$slider_timeout_binding_name": "#custom_slider_timeout",
+    "$option_tooltip_binding_type": "collection",
+    "$option_tooltip_collection_name": "custom_form",
+    "$option_tooltip_text_binding_name": "#custom_tooltip_text",
+    "$option_tooltip_area": "inside_header_panel",
+    "$label_bindings": [
+      {
+        "binding_name": "#custom_slider_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_form",
+        "binding_condition": "always_when_visible"
+      }
+    ]
+  },
+  "custom_step_slider@server_form.custom_slider": {
+    "$option_label": "#custom_slider_step_text",
+    "$slider_name": "custom_slider_step",
+    "$slider_value_binding_name": "#custom_slider_step_value",
+    "$slider_tts_text_value": "#custom_slider_step_text_value",
+    "$slider_steps_binding_type": "collection",
+    "$slider_steps_binding_name": "#custom_slider_steps",
+    "$option_tooltip_binding_type": "collection",
+    "$option_tooltip_collection_name": "custom_form",
+    "$option_tooltip_text_binding_name": "#custom_tooltip_text",
+    "$option_tooltip_area": "inside_header_panel",
+    "$label_bindings": [
+      {
+        "binding_name": "#custom_slider_step_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_form"
+      }
+    ]
+  },
+  "custom_dropdown": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "layer": 2,
+    "controls": [
+      {
+        "dropdown@settings_common.option_dropdown": {
+          "$option_label": "#custom_text",
+          "$dropdown_content": "server_form.custom_dropdown_content",
+          "$dropdown_area": "inside_header_panel",
+          "$dropdown_name": "custom_dropdown",
+          "$toggle_binding_type": "collection",
+          "$toggle_grid_collection_name": "custom_form",
+          "$options_dropdown_toggle_label_binding": "#dropdown_option_text",
+          "$options_dropdown_toggle_label_binding_type": "collection",
+          "$options_dropdown_toggle_label_binding_collection_name": "custom_form",
+          "$option_tooltip_binding_type": "collection",
+          "$option_tooltip_collection_name": "custom_form",
+          "$option_tooltip_text_binding_name": "#custom_tooltip_text",
+          "$option_tooltip_area": "inside_header_panel",
+          "$dropdown_scroll_content_size": [
+            "100%",
+            "200%"
+          ],
+          "$label_bindings": [
+            {
+              "binding_name": "#custom_text",
+              "binding_type": "collection",
+              "binding_collection_name": "custom_form"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "custom_dropdown_content@settings_common.option_radio_dropdown_group": {
+    "$radio_buttons": [],
+    "$toggle_focus_id_binding_type": "collection",
+    "$toggle_focus_id_collection_name": "custom_form",
+    "$toggle_focus_id_binding_name": "#custom_toggle_focus_id",
+    "$radio_factory": {
+      "name": "buttons",
+      "control_name": "server_form.custom_dropdown_radio"
+    },
+    "$radio_collection_name": "custom_dropdown",
+    "$radio_bindings": [
+      {
+        "binding_name": "#custom_dropdown_length",
+        "binding_type": "collection",
+        "binding_name_override": "#collection_length",
+        "binding_collection_name": "custom_form"
+      }
+    ]
+  },
+  "custom_dropdown_radio@settings_common.radio_with_label": {
+    "$toggle_name": "custom_dropdown_radio_toggle",
+    "$toggle_state_binding_name": "#custom_radio_toggled",
+    "$toggle_binding_type": "collection",
+    "$toggle_grid_collection_name": "custom_dropdown",
+    "$toggle_collection_details_type": "collection_details",
+    "$radio_label_text": "#custom_radio_text",
+    "$radio_label_bindings": [
+      {
+        "binding_name": "#custom_radio_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_dropdown"
+      },
+      {
+        "binding_type": "collection_details"
+      }
+    ]
+  },
+  "custom_input@settings_common.option_text_edit": {
+    "$option_label": "#custom_text",
+    "$option_place_holder_text": "#custom_placeholder_text",
+    "$text_edit_box_placeholder_content_binding_name": "$option_place_holder_text",
+    "$text_edit_box_placeholder_content_binding_type": "collection",
+    "$text_edit_box_grid_collection_name": "custom_form",
+    "$max_text_edit_length": 100,
+    "$text_edit_box_content_binding_type": "collection",
+    "$text_edit_box_content_binding_name": "#custom_input_text",
+    "$option_binding_name": "#custom_input_text",
+    "$text_box_enabled_binding_name": "#custom_input_enabled",
+    "$text_box_name": "custom_input",
+    "$option_tooltip_binding_type": "collection",
+    "$option_tooltip_collection_name": "custom_form",
+    "$option_tooltip_text_binding_name": "#custom_tooltip_text",
+    "$option_tooltip_area": "inside_header_panel",
+    "$label_bindings": [
+      {
+        "binding_name": "#custom_text",
+        "binding_type": "collection",
+        "binding_collection_name": "custom_form",
+        "binding_condition": "always_when_visible"
+      }
+    ]
+  }
+}
