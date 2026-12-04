@@ -1,10 +1,11 @@
 {
   "namespace": "virtual_bag",
   "slot@common.container_item": {
-    "size": [
-      "$bag_column_width",
+    "$slot_size|default": [
+      "9.09091%",
       "100%x"
     ],
+    "size": "$slot_size",
     "$cell_image_size": [
       "100%",
       "100%"
@@ -33,7 +34,11 @@
     "maximum_grid_items": 165,
     "grid_item_template": "virtual_bag.slot",
     "collection_name": "container_items",
-    "$item_collection_name": "container_items", "$bag_column_width": "9.09091%"
+    "$item_collection_name": "container_items",
+    "$slot_size": [
+      "9.09091%",
+      "100%x"
+    ]
   },
   "player_grid": {
     "type": "grid",
@@ -50,7 +55,11 @@
     "maximum_grid_items": 27,
     "grid_item_template": "virtual_bag.slot",
     "collection_name": "inventory_items",
-    "$item_collection_name": "inventory_items", "$bag_column_width": "11.11111%"
+    "$item_collection_name": "inventory_items",
+    "$slot_size": [
+      "11.11111%",
+      "100%x"
+    ]
   },
   "hotbar_grid": {
     "type": "grid",
@@ -67,7 +76,11 @@
     "maximum_grid_items": 9,
     "grid_item_template": "virtual_bag.slot",
     "collection_name": "hotbar_items",
-    "$item_collection_name": "hotbar_items", "$bag_column_width": "11.11111%"
+    "$item_collection_name": "hotbar_items",
+    "$slot_size": [
+      "11.11111%",
+      "100%x"
+    ]
   },
   "body": {
     "type": "panel",

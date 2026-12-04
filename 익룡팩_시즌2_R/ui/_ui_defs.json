@@ -25,6 +25,10 @@
     "ui/pa_tier_promotion.json",
     "ui/pa_user_shop.json",
     "ui/pa_trade.json",
-    "ui/pa_opening.json"
+    "ui/pa_opening.json",
+    "ui/pa_artifact_detail.json",
+    "ui/pa_artifact_engrave.json",
+    "ui/pa_artifact_picker.json",
+    "ui/pa_artifact_engrave_fx.json"
   ]
 }

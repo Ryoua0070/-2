@@ -1,6 +1,6 @@
 // HUD protocol and icon table adapted from kazuya's DurabilityHUD v1.1.0.
 // Rendering uses the supplied resource-pack UI; transport is shared with currency.js.
-import { EquipmentSlot, PlatformType } from "@minecraft/server";
+import { EquipmentSlot, PlatformType, system } from "@minecraft/server";
 import { CELL_ICONS, FALLBACK, NO_ICON } from "./durabilityHudIcons.js";
 
 const SLOTS = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs,
@@ -46,14 +46,20 @@ export function buildDurabilityHudFields(player, state) {
     } else if (enabled) {
       const hand = eq?.getEquipment(EquipmentSlot.Mainhand);
       if (hand?.typeId === "minecraft:bow" || hand?.typeId === "minecraft:crossbow") {
-        let count = 0;
-        const inventory = player.getComponent("minecraft:inventory")?.container;
-        for (let slot = 0; slot < (inventory?.size ?? 0); slot++) {
-          const item = inventory.getItem(slot);
-          if (item?.typeId === "minecraft:arrow") count += item.amount;
+        const now = system.currentTick;
+        if (state.arrowCount === undefined || now - (state.arrowCheckedTick ?? -100) >= 10) {
+          let count = 0;
+          const inventory = player.getComponent("minecraft:inventory")?.container;
+          for (let slot = 0; slot < (inventory?.size ?? 0); slot++) {
+            const item = inventory.getItem(slot);
+            if (item?.typeId === "minecraft:arrow") count += item.amount;
+          }
+          const offhand = eq?.getEquipment(EquipmentSlot.Offhand);
+          if (offhand?.typeId === "minecraft:arrow") count += offhand.amount;
+          state.arrowCount = count;
+          state.arrowCheckedTick = now;
         }
-        const offhand = eq?.getEquipment(EquipmentSlot.Offhand);
-        if (offhand?.typeId === "minecraft:arrow") count += offhand.amount;
+        const count = state.arrowCount;
         icon = "arrow";
         number = `${count === 0 ? "§c" : count < 16 ? "§e" : "§f"}${count}${count === 0 ? "!" : ""}`;
       }

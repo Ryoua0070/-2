@@ -164,8 +164,44 @@
     "pa:artifact01": {
       "textures": "textures/items/pamobile/pa_artifact01"
     },
+    "pa:artifact02": {
+      "textures": "textures/items/pamobile/pa_artifact02"
+    },
+    "pa:artifact03": {
+      "textures": "textures/items/pamobile/pa_artifact03"
+    },
+    "pa:artifact04": {
+      "textures": "textures/items/pamobile/pa_artifact04"
+    },
+    "pa:artifact05": {
+      "textures": "textures/items/pamobile/pa_artifact05"
+    },
+    "pa:artifact06": {
+      "textures": "textures/items/pamobile/pa_artifact06"
+    },
+    "pa:artifact08": {
+      "textures": "textures/items/pamobile/pa_artifact08"
+    },
+    "pa:artifact09": {
+      "textures": "textures/items/pamobile/pa_artifact09"
+    },
+    "pa:artifact10": {
+      "textures": "textures/items/pamobile/pa_artifact10"
+    },
     "pa:artifact21": {
       "textures": "textures/items/pamobile/pa_artifact21"
+    },
+    "pa:artifact22": {
+      "textures": "textures/items/pamobile/pa_artifact22"
+    },
+    "pa:artifact23": {
+      "textures": "textures/items/pamobile/pa_artifact23"
+    },
+    "pa:artifact24": {
+      "textures": "textures/items/pamobile/pa_artifact24"
+    },
+    "pa:artifact25": {
+      "textures": "textures/items/pamobile/pa_artifact25"
     },
     "pa:u_firework": {
       "textures": "textures/items/pamobile/pa_u_firework"
@@ -292,6 +328,9 @@
     },
     "pa:opal": {
       "textures": "textures/items/pa_opal"
+    },
+    "pa:prismatic_crystal": {
+      "textures": "textures/items/pa_prismatic_crystal"
     },
     "pa:armor_trim_ticket": {
       "textures": "textures/items/pa_armor_trim_ticket"

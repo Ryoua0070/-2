@@ -60,6 +60,17 @@ function buildShopHoverRawtext(itemName, lines) {
   return { rawtext: parts };
 }
 
+/** pa_user_shop_grid의 60~113번 슬롯에 각 칸 우하단 수량 배지 문자열을 채웁니다. */
+function appendShopGridCountBadges(form, counts, hasSortButtons = false) {
+  if (!hasSortButtons) {
+    for (let i = 0; i < 4; i++) form.button("");
+  }
+  for (let i = 0; i < 54; i++) {
+    const val = counts[i];
+    form.button(val !== undefined && val !== null && val !== "" ? String(val) : "");
+  }
+}
+
 import { getDisplayName } from "../system/namesystem.js";
 import { CLOCK_SWORD_ORIGINALS } from "./clockSwordTypes.js";
 import { copySwordAs } from "./clockSwordSwap.js";
@@ -251,7 +262,20 @@ const ITEM_NAME_EXCEPTIONS = {
   "pa:elytra_skin_12": "전설 겉날개 스킨 각인서 [공허의 흑룡]",
   "pa:reforge_coin": "빛나는 강화 코인",
   "pa:artifact01": "가공된 화염석 반지",
-  "pa:artifact21": "바람의 펜던트",
+  "pa:artifact02": "사냥꾼의 송곳니",
+  "pa:artifact03": "마지막 희망",
+  "pa:artifact04": "샐러맨더의 비늘",
+  "pa:artifact05": "생명의 브로치",
+  "pa:artifact06": "흡혈의 반지",
+  "pa:artifact08": "이끌림의 포션",
+  "pa:artifact09": "풍요의 뿔피리",
+  "pa:artifact10": "얼어붙은 심장",
+  "pa:artifact21": "불멸의 시간",
+  "pa:artifact22": "심해의 관",
+  "pa:artifact23": "바람의 펜던트",
+  "pa:artifact24": "대지 신의 풍요",
+  "pa:artifact25": "잿빛 용의 인장",
+  "pa:prismatic_crystal": "오색빛 결정",
   "minecraft:potion": "물약",
   "minecraft:splash_potion": "투척용 물약",
   "minecraft:lingering_potion": "잔류형 물약",
@@ -1448,58 +1472,43 @@ function registerHeldItemShop(
    * 손에 든 아이템 차감
    */
 
+  if (price > 2147483647) {
+    player.sendMessage("§c가격은 2,147,483,647 이하로 입력해주세요.");
+    return;
+  }
+
+  const prevSlotStack = stack.clone();
   if (
     stack.amount === amount
   ) {
-
-    inv.setItem(
-      slot,
-      undefined
-    );
-
+    inv.setItem(slot, undefined);
   } else {
-
-    stack.amount -=
-      amount;
-
-    inv.setItem(
-      slot,
-      stack
-    );
+    stack.amount -= amount;
+    inv.setItem(slot, stack);
   }
 
   /*
-   * 상점 등록
+   * 상점 등록 (32KB 저장 한도 초과 시 인벤토리 원복)
    */
 
   items.push({
-
-    typeId:
-      listingStack.typeId,
-
-    amount:
-      amount,
-
-    price:
-      price,
-
-    priceMode:
-      "set",
-
-    nameTag:
-      listingStack.nameTag ?? "",
-
-    extras:
-      serializeItemExtras(
-        listingStack
-      ),
+    typeId: listingStack.typeId,
+    amount: amount,
+    price: price,
+    priceMode: "set",
+    nameTag: listingStack.nameTag ?? "",
+    extras: serializeItemExtras(listingStack),
   });
 
-
-  setShopItems(
-    player,
-    items
-  );
+  try {
+    setShopItems(player, items);
+  } catch (error) {
+    items.pop();
+    try { inv.setItem(slot, prevSlotStack); } catch {}
+    console.warn(`[UserShop] 등록 저장 실패 (롤백됨): ${error}`);
+    player.sendMessage("§c상점 저장 용량 한도를 초과하여 등록할 수 없습니다. 기존 물품을 정리한 뒤 다시 시도해주세요.");
+    return;
+  }
 
 
   /*
@@ -1510,7 +1519,8 @@ function registerHeldItemShop(
     player.id,
     getDisplayName(
       player
-    )
+    ),
+    player.name
   );
 
 
@@ -1663,6 +1673,7 @@ function showUserShopSearchResultsGrid(player, query) {
     form.button(hoverText, resolveShopIconValue(item.typeId, hasEnchant));
   }
   for (let i = groupList.length; i < 54; i++) form.button("");
+  appendShopGridCountBadges(form, groupList.map((g) => g.listings.length), false);
 
   form.show(player).then((res) => {
     if (res.canceled || res.selection === undefined) return;
@@ -1731,6 +1742,7 @@ function showUserShopSellersForItem(player, query, group, sortIdx = 0) {
     const label = SHOP_GRID_SORT_MODES[i].label;
     form.button(i === sortIdx ? `§e▸ ${label}` : `§7${label}`);
   }
+  appendShopGridCountBadges(form, listings.map((l) => l.item.amount), true);
 
   form.show(player).then((res) => {
     if (res.canceled || res.selection === undefined) return;
@@ -1808,6 +1820,7 @@ function showRegisterItemChest(player) {
     .button(" ") // 0: 좌상단 뒤로/나가기
     .button("등록할 아이템 선택"); // 1: 헤더
   const slotMap = [];
+  const slotCounts = [];
   for (let i = 0; i < inv.size && slotMap.length < 54; i++) {
     const stack = inv.getItem(i);
     if (!stack) continue;
@@ -1820,8 +1833,10 @@ function showRegisterItemChest(player) {
     ]);
     form.button(hoverText, resolveShopIconValue(stack.typeId, hasEnchant));
     slotMap.push(i);
+    slotCounts.push(stack.amount);
   }
   for (let i = slotMap.length; i < 54; i++) form.button("");
+  appendShopGridCountBadges(form, slotCounts, false);
 
   form.show(player).then((res) => {
     if (res.canceled || res.selection === undefined) return;
@@ -1887,8 +1902,8 @@ function showRegisterPriceModal(player, inventorySlot, stack) {
     }
     const [sellAmount, priceInput] = res.formValues.slice(-2);
     const price = Number(priceInput);
-    if (!Number.isInteger(price) || price <= 0) {
-      player.sendMessage("§c가격은 1 이상의 숫자로 입력해주세요.");
+    if (!Number.isInteger(price) || price <= 0 || price > 2147483647) {
+      player.sendMessage("§c가격은 1 이상 2,147,483,647 이하의 숫자로 입력해주세요.");
       return;
     }
     const items = getShopItems(player);
@@ -1906,9 +1921,10 @@ function showRegisterPriceModal(player, inventorySlot, stack) {
     const listingStack = getShopListingStack(current);
 
     /*
-     * 인벤토리 차감
+     * 인벤토리 차감 (32KB 저장 한도 초과 시 인벤토리 원복)
      */
 
+    const prevSlotStack = current.clone();
     if (current.amount === sellAmount) {
       inv.setItem(inventorySlot, undefined);
     } else {
@@ -1928,7 +1944,15 @@ function showRegisterPriceModal(player, inventorySlot, stack) {
       nameTag: listingStack.nameTag ?? "",
       extras: serializeItemExtras(listingStack),
     });
-    setShopItems(player, items);
+    try {
+      setShopItems(player, items);
+    } catch (error) {
+      items.pop();
+      try { inv.setItem(inventorySlot, prevSlotStack); } catch {}
+      console.warn(`[UserShop] 등록 저장 실패 (롤백됨): ${error}`);
+      player.sendMessage("§c상점 저장 용량 한도를 초과하여 등록할 수 없습니다. 기존 물품을 정리한 뒤 다시 시도해주세요.");
+      return;
+    }
 
     /*
      * 닉네임 저장
@@ -1942,7 +1966,7 @@ function showRegisterPriceModal(player, inventorySlot, stack) {
 
     player.sendMessage([
       "§a",
-      getLiveItemChatName(stack),
+      getLiveItemChatName(listingStack),
       ` §f${sellAmount}개 세트를 총 §e${formatMoney(price)} §f에 등록했습니다.`,
     ]);
 
@@ -2029,6 +2053,7 @@ function showOtherShopChest(player, seller, sortIdx = 0) {
     const label = SHOP_GRID_SORT_MODES[i].label;
     form.button(i === sortIdx ? `§e▸ ${label}` : `§7${label}`);
   }
+  appendShopGridCountBadges(form, entries.map((e) => e.item.amount), true);
 
   form.show(player).then((res) => {
     if (res.canceled || res.selection === undefined) return;
@@ -2137,9 +2162,14 @@ function showBuyModal(player, seller, itemIndex, item) {
      * 아이템 복원
      */
 
+    const onlineSellerCheck = world.getPlayers().find((p) => p.id === seller.id);
+    if (onlineSellerCheck && getMoney(onlineSellerCheck) + totalPrice > 2147483647) {
+      player.sendMessage("§c판매자의 보유 골드 한도를 초과하여 구매할 수 없습니다.");
+      return;
+    }
+
     const giveStack = createShopItemStack(latestItem, buyAmount);
-    const leftover = inv.addItem(giveStack);
-    if (leftover) {
+    if (!tryAddItemAtomic(inv, giveStack)) {
       player.sendMessage("§c인벤토리 공간이 부족합니다.");
       return;
     }
@@ -2170,7 +2200,11 @@ function showBuyModal(player, seller, itemIndex, item) {
 
     addMoney(player, -totalPrice);
     const onlineSeller = world.getPlayers().find((p) => p.id === seller.id);
-    addMoney(onlineSeller ?? seller.accountName ?? seller.name, totalPrice);
+    if (onlineSeller) {
+      addMoney(onlineSeller, totalPrice);
+    } else {
+      queueOfflineShopPayout(seller.id, totalPrice);
+    }
     recordRecentTrade(latestItem, item.price / item.amount);
 
     /*
@@ -2227,6 +2261,7 @@ function showMyShopChest(player) {
     form.button(hoverText, resolveShopIconValue(item.typeId, hasEnchant));
   }
   for (let i = count; i < 54; i++) form.button("");
+  appendShopGridCountBadges(form, items.slice(0, count).map((it) => it.amount), false);
 
   form.show(player).then((res) => {
     if (res.canceled || res.selection === undefined) return;
@@ -2333,7 +2368,8 @@ function updateShopItem(player, itemIndex, item, newAmount, newPrice) {
     !latestItem ||
     latestItem.typeId !== item.typeId ||
     latestItem.amount !== item.amount ||
-    latestItem.price !== item.price
+    latestItem.price !== item.price ||
+    getShopItemSignature(latestItem) !== getShopItemSignature(item)
   ) {
     player.sendMessage("§c상점 정보가 변경되어 수정에 실패했습니다. 다시 시도해주세요.");
     return;
@@ -2357,8 +2393,7 @@ function updateShopItem(player, itemIndex, item, newAmount, newPrice) {
   if (difference < 0) {
     const returnAmount = Math.abs(difference);
     const returnStack = createShopItemStack(latestItem, returnAmount);
-    const leftover = inv.addItem(returnStack);
-    if (leftover) {
+    if (!tryAddItemAtomic(inv, returnStack)) {
       player.sendMessage("§c인벤토리 공간이 부족하여 수량을 수정할 수 없습니다.");
       return;
     }
@@ -2387,15 +2422,15 @@ function recoverShopItem(player, itemIndex, item) {
     !latestItem ||
     latestItem.typeId !== item.typeId ||
     latestItem.amount !== item.amount ||
-    latestItem.price !== item.price
+    latestItem.price !== item.price ||
+    getShopItemSignature(latestItem) !== getShopItemSignature(item)
   ) {
     player.sendMessage("§c상점 정보가 변경되어 회수에 실패했습니다. 다시 시도해주세요.");
     return;
   }
   const inv = player.getComponent("minecraft:inventory").container;
   const recoverStack = createShopItemStack(latestItem, latestItem.amount);
-  const leftover = inv.addItem(recoverStack);
-  if (leftover) {
+  if (!tryAddItemAtomic(inv, recoverStack)) {
     player.sendMessage("§c인벤토리 공간이 부족하여 물품을 회수할 수 없습니다.");
     return;
   }
@@ -2617,3 +2652,50 @@ export function addMoney(player, amount) {
 }
 
 
+
+/* ============================================================
+ * 인벤토리 원자적 삽입 및 오프라인 판매자 대금 정산
+ * ============================================================ */
+
+const SHOP_PENDING_GOLD_PREFIX = "userShop:pendingGold:";
+
+function tryAddItemAtomic(inv, stack) {
+  const snapshot = [];
+  for (let i = 0; i < inv.size; i++) {
+    const cur = inv.getItem(i);
+    snapshot.push(cur ? cur.clone() : undefined);
+  }
+  const leftover = inv.addItem(stack);
+  if (leftover) {
+    for (let i = 0; i < inv.size; i++) {
+      inv.setItem(i, snapshot[i]);
+    }
+    return false;
+  }
+  return true;
+}
+
+function queueOfflineShopPayout(sellerId, amount) {
+  if (!sellerId || !Number.isFinite(amount) || amount <= 0) return;
+  const key = SHOP_PENDING_GOLD_PREFIX + sellerId;
+  const current = Number(world.getDynamicProperty(key) ?? 0);
+  world.setDynamicProperty(key, Math.min(2147483647, Math.max(0, current) + amount));
+}
+
+function flushOfflineShopPayout(player) {
+  if (!player?.isValid) return;
+  const key = SHOP_PENDING_GOLD_PREFIX + player.id;
+  const pending = Number(world.getDynamicProperty(key) ?? 0);
+  if (!Number.isFinite(pending) || pending <= 0) return;
+  const currentMoney = getMoney(player);
+  const payable = Math.min(pending, Math.max(0, 2147483647 - currentMoney));
+  if (payable <= 0) return;
+  addMoney(player, payable);
+  const remaining = pending - payable;
+  world.setDynamicProperty(key, remaining > 0 ? remaining : undefined);
+  player.sendMessage(`§a[유저상점] 오프라인 중 판매된 수익 §e${formatMoney(payable)} §a이(가) 지급되었습니다.`);
+}
+
+world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
+  if (initialSpawn) system.run(() => flushOfflineShopPayout(player));
+});

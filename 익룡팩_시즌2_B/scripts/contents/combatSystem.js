@@ -11,7 +11,19 @@
 
 import { world, system, EquipmentSlot, TextPrimitive } from "@minecraft/server";
 import { BASE_WEAPON_DAMAGE } from "./constants.js";
-import { getTotalCR, getTotalCDM } from "./statAggregator.js";
+import { getTotalCR, getTotalCDM, getArtifactCR, getArtifactCDM, getTierCR, getTierCDM, BASE_CDM } from "./statAggregator.js";
+import { DP_WEAPON_CR, DP_WEAPON_CDM } from "./constants.js";
+
+const lastThrownTridentStats = new Map();
+world.afterEvents.itemReleaseUse.subscribe(({ source, itemStack }) => {
+  if (!source || source.typeId !== "minecraft:player" || itemStack?.typeId !== "minecraft:trident") return;
+  lastThrownTridentStats.set(source.id, {
+    cr: itemStack.getDynamicProperty(DP_WEAPON_CR) ?? 0,
+    cdm: itemStack.getDynamicProperty(DP_WEAPON_CDM) ?? 0,
+  });
+});
+import { dispatchArtifactAttack } from "./artifact.js";
+import { isApplyingAshDragonDamage } from "./artifactAbilities.js";
 
 const indicators = new Map();
 const INDICATOR_DURATION = 60; // 3 seconds at 20 ticks per second
@@ -116,8 +128,35 @@ world.afterEvents.entityHurt.subscribe((event) => {
   // trident, snowball, etc.). Critical bonus remains melee-only.
   if (!attacker || attacker.typeId !== "minecraft:player") return;
   if (!Number.isFinite(damage) || damage <= 0) return;
-  if (damageSource.cause !== "entityAttack") {
+  const isThrownTrident = damageSource.cause === "projectile"
+    && damageSource.damagingProjectile?.typeId === "minecraft:thrown_trident";
+
+  if (damageSource.cause !== "entityAttack" && !isThrownTrident) {
     showDamageIndicator(hurtEntity, damage, false);
+    if (damageSource.cause === "projectile" && !isApplyingAshDragonDamage(attacker.id)) {
+      dispatchArtifactAttack(attacker, hurtEntity, damage);
+    }
+    return;
+  }
+
+  if (isThrownTrident) {
+    const tStats = lastThrownTridentStats.get(attacker.id) ?? { cr: 0, cdm: 0 };
+    const cr = tStats.cr + getArtifactCR(attacker) + getTierCR(attacker);
+    const cdm = BASE_CDM + tStats.cdm + getArtifactCDM(attacker) + getTierCDM(attacker);
+    const isCrit = Math.random() * 100 < cr;
+    let indicatorDamage = damage;
+    if (isCrit) {
+      const healthComponent = hurtEntity.getComponent("minecraft:health");
+      if (healthComponent) {
+        const bonus = damage * (cdm / 100);
+        healthComponent.setCurrentValue(Math.max(healthComponent.currentValue - bonus, 0));
+        indicatorDamage += bonus;
+      }
+    }
+    showDamageIndicator(hurtEntity, indicatorDamage, isCrit);
+    if (!isApplyingAshDragonDamage(attacker.id)) {
+      dispatchArtifactAttack(attacker, hurtEntity, indicatorDamage);
+    }
     return;
   }
 
@@ -130,6 +169,9 @@ world.afterEvents.entityHurt.subscribe((event) => {
   const weapon = equippable?.getEquipment(EquipmentSlot.Mainhand);
   if (!weapon) {
     showDamageIndicator(hurtEntity, indicatorDamage, false);
+    if (!isApplyingAshDragonDamage(attacker.id)) {
+      dispatchArtifactAttack(attacker, hurtEntity, indicatorDamage);
+    }
     return;
   }
 
@@ -153,4 +195,5 @@ world.afterEvents.entityHurt.subscribe((event) => {
 
   }
   showDamageIndicator(hurtEntity, indicatorDamage, isCrit);
+  dispatchArtifactAttack(attacker, hurtEntity, indicatorDamage);
 });

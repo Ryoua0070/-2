@@ -1,6 +1,7 @@
 import { world, system, GameMode, EntityComponentTypes } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { showJobNpcDialog } from "./jobUnlock.js";
+import { addQuestProgress } from "../contents/quest.js";
 
 const CHEF_NPC_TAG = "job_chef";
 const MONEY_OBJECTIVE = "Money";
@@ -170,7 +171,7 @@ const CHEF_RECIPE_CATALOG = [
     ["farmersdelight:beef_stew_beef", "소고기 스튜 (소고기)"],
     ["farmersdelight:beef_stew_minced_beef", "소고기 스튜 (다진 소고기)"],
   ]),
-  ...makeChefRecipeGroup(2, "생선 스튜", 1200, [
+  ...makeChefRecipeGroup(2, "생선 스튜", 1050, [
     ["farmersdelight:fish_stew_cod", "생선 스튜 (대구)"],
     ["farmersdelight:fish_stew_cod_slice", "생선 스튜 (대구 조각)"],
     ["farmersdelight:fish_stew_salmon", "생선 스튜 (연어)"],
@@ -244,19 +245,24 @@ const CHEF_RECIPE_CATALOG = [
 
 const CHEF_CRAFT_EXP = new Map(CHEF_SHOP_CATALOG.map(dish => [dish.id, Math.ceil(dish.price / 100)]));
 world.afterEvents.playerCraftRecipe?.subscribe(({ player, itemStack }) => {
-  if (!itemStack || getChefLevel(player) < 1) return;
+  const level = getChefLevel(player);
+  if (!itemStack || level < 1 || level >= CHEF_MAX_LEVEL) return;
   const expPerItem = CHEF_CRAFT_EXP.get(itemStack.typeId);
   if (!expPerItem) return;
   const objective = world.scoreboard.getObjective(CHEF_EXP_OBJECTIVE)
     ?? world.scoreboard.addObjective(CHEF_EXP_OBJECTIVE, "Chef EXP");
   const identity = player.scoreboardIdentity;
   if (!identity) return;
-  const level = getChefLevel(player);
   const current = Math.max(0, objective.getScore(identity) ?? 0);
-  const cap = (CHEF_LEVEL_REQUIREMENTS[level] ?? MAX_SCORE / 2) * 2;
+  const requiredExp = CHEF_LEVEL_REQUIREMENTS[level];
+  if (!Number.isFinite(requiredExp)) return;
+  const cap = Math.min(MAX_SCORE, requiredExp * 2);
   const gained = expPerItem * itemStack.amount;
-  objective.setScore(identity, Math.min(MAX_SCORE, cap, current + gained));
-  player.onScreenDisplay.setActionBar(`§a요리사 경험치 +${gained}`);
+  const nextExp = Math.min(cap, current + gained);
+  const awarded = Math.max(0, nextExp - current);
+  if (awarded <= 0) return;
+  objective.setScore(identity, nextExp);
+  player.onScreenDisplay.setActionBar(`§a요리사 경험치 +${awarded}`);
 });
 
 function getChefInventory(player) {
@@ -467,6 +473,7 @@ function sellChefDish(player, dish, normalAmount, specialAmount) {
     return;
   }
 
+  try { addQuestProgress(player, "money", gold); } catch {}
   player.sendMessage(`§6[요리사 상점] ${dish.name} ${normalAmount + specialAmount}개 판매 §6+${gold.toLocaleString()} G`);
 }
 
@@ -574,6 +581,7 @@ function promoteChef(player) {
 
 async function showChefPromotion(player) {
   const level = getChefLevel(player);
+  if (level < 1) return;
   if (level >= CHEF_MAX_LEVEL) {
     await showJobNpcDialog(player, "chef", {
       text: "이제 제가 더 가르쳐 드릴 요리는 없네요! 정말 훌륭한 요리사가 되셨어요.",
@@ -632,8 +640,9 @@ world.afterEvents.playerInteractWithEntity.subscribe(({ player, target }) => {
 
 world.afterEvents.playerLeave.subscribe(({ playerId }) => activeChefShops.delete(playerId));
 
-// 미슐랭 검증 대상 요리 아이템 화이트리스트
+// 미슐랭 검증 대상 요리 아이템 화이트리스트 (판매 카탈로그 전체 자동 포함)
 const CHEF_DISH_TYPE_IDS = new Set([
+  ...CHEF_SHOP_CATALOG.map((dish) => dish.id),
   // 🥤 음료
   "farmersdelight:apple_cider",        // 사과 에이드
   "farmersdelight:hot_cocoa",          // 뜨거운 코코아
@@ -740,8 +749,8 @@ world.afterEvents.playerInventoryItemChange.subscribe((event) => {
   const acquired = Math.max(0, itemStack.amount - previouslyHeld);
   if (!acquired) return;
   const queued = pending?.find(entry => entry.typeId === itemStack.typeId);
-  // Some game builds deliver the inventory change before the craft callback,
-  // or do not expose the preview craft event. Grade acquired output once.
+  // playerCraftRecipe가 지원되는 환경에서는 실제 제작 큐에 등록된 요리만 미슐랭 판정(상자/상점 줍기 악용 방지)
+  if (!queued && world.afterEvents.playerCraftRecipe) return;
   const craft = queued ?? {
     remaining: acquired,
     special: getChefLevel(player) >= MICHELIN_CHEF_LV_REQUIRED

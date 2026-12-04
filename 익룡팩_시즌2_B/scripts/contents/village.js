@@ -467,27 +467,39 @@ class VillageManager {
     }
 
     load() {
-
+        this._savedShards = new Map();
+        const META_KEY = DATA_KEY + ":meta";
+        const SHARD_PREFIX = DATA_KEY + ":v_";
         try {
-
-            const raw = world.getDynamicProperty(DATA_KEY);
-
-            if (!raw) return;
-
-            this.data = JSON.parse(raw);
-
+            const metaRaw = world.getDynamicProperty(META_KEY);
+            if (typeof metaRaw === "string") {
+                const meta = JSON.parse(metaRaw);
+                const villages = {};
+                const ids = Array.isArray(meta.villageIds) ? meta.villageIds : [];
+                for (const id of ids) {
+                    const vRaw = world.getDynamicProperty(SHARD_PREFIX + id);
+                    if (typeof vRaw === "string") {
+                        villages[id] = JSON.parse(vRaw);
+                        this._savedShards.set(SHARD_PREFIX + id, vRaw);
+                    }
+                }
+                this._savedShards.set(META_KEY, metaRaw);
+                this.data = {
+                    villages,
+                    playerVillage: meta.playerVillage ?? {},
+                    disabledSlots: meta.disabledSlots ?? [],
+                    createCooldown: meta.createCooldown ?? {}
+                };
+            } else {
+                const raw = world.getDynamicProperty(DATA_KEY);
+                if (raw) this.data = JSON.parse(raw);
+            }
         } catch {
-
             this.data = {
-
                 villages: {},
-
                 playerVillage: {},
-
                 disabledSlots: [],
-
                 createCooldown: {}
-
             };
         }
 
@@ -536,12 +548,43 @@ class VillageManager {
     
 
     save() {
+        const META_KEY = DATA_KEY + ":meta";
+        const SHARD_PREFIX = DATA_KEY + ":v_";
+        this._savedShards ??= new Map();
+        const villageIds = Object.keys(this.data.villages ?? {});
+        const activeShardKeys = new Set();
 
-        world.setDynamicProperty(
-            DATA_KEY,
-            JSON.stringify(this.data)
-        );
+        for (const id of villageIds) {
+            const key = SHARD_PREFIX + id;
+            activeShardKeys.add(key);
+            const serialized = JSON.stringify(this.data.villages[id]);
+            if (this._savedShards.get(key) !== serialized) {
+                world.setDynamicProperty(key, serialized);
+                this._savedShards.set(key, serialized);
+            }
+        }
 
+        for (const key of [...this._savedShards.keys()]) {
+            if (key.startsWith(SHARD_PREFIX) && !activeShardKeys.has(key)) {
+                world.setDynamicProperty(key, undefined);
+                this._savedShards.delete(key);
+            }
+        }
+
+        const metaSerialized = JSON.stringify({
+            villageIds,
+            playerVillage: this.data.playerVillage ?? {},
+            disabledSlots: this.data.disabledSlots ?? [],
+            createCooldown: this.data.createCooldown ?? {}
+        });
+        if (this._savedShards.get(META_KEY) !== metaSerialized) {
+            world.setDynamicProperty(META_KEY, metaSerialized);
+            this._savedShards.set(META_KEY, metaSerialized);
+        }
+
+        if (world.getDynamicProperty(DATA_KEY) !== undefined) {
+            world.setDynamicProperty(DATA_KEY, undefined);
+        }
     }
 
     reset() {
@@ -3536,8 +3579,6 @@ system.runInterval(() => {
 =========================== */
 
 world.beforeEvents.chatSend.subscribe(event => {
-
-    console.warn("CHAT:", event.message);
 
     if (!villageManager) return;
 

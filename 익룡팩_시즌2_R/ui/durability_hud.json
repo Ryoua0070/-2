@@ -15,6 +15,7 @@
       {
         "dhud_mobile": {
           "type": "panel",
+          "ignored": "(not $touch)",
           "size": [
             "85.36585%y",
             "35.2%"
@@ -6155,6 +6156,7 @@
       {
         "dhud_desktop": {
           "type": "panel",
+          "ignored": "$touch",
           "size": [
             "85.36585%y",
             "35.2%"

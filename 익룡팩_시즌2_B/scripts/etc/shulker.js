@@ -1,16 +1,30 @@
 import { world, system } from "@minecraft/server";
 
-// Remove every shulker box from player inventories every 10 ticks (0.5s).
-system.runInterval(() => {
-    for (const player of world.getAllPlayers()) {
-        const inventory = player.getComponent("minecraft:inventory")?.container;
-        if (!inventory) continue;
+function isShulkerBox(item) {
+    return Boolean(item?.typeId.startsWith("minecraft:") && item.typeId.endsWith("shulker_box"));
+}
 
-        for (let slot = 0; slot < inventory.size; slot++) {
-            const item = inventory.getItem(slot);
-            if (item?.typeId.startsWith("minecraft:") && item.typeId.endsWith("shulker_box")) {
-                inventory.setItem(slot);
-            }
+function purgePlayerShulkers(player) {
+    if (!player?.isValid) return;
+    const inventory = player.getComponent("minecraft:inventory")?.container;
+    if (!inventory) return;
+    for (let slot = 0; slot < inventory.size; slot++) {
+        if (isShulkerBox(inventory.getItem(slot))) {
+            inventory.setItem(slot, undefined);
         }
     }
-}, 10);
+}
+
+world.afterEvents.playerInventoryItemChange.subscribe(({ player, itemStack, slot }) => {
+    if (!isShulkerBox(itemStack)) return;
+    const inventory = player.getComponent("minecraft:inventory")?.container;
+    if (inventory) inventory.setItem(slot, undefined);
+});
+
+world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
+    if (initialSpawn) system.run(() => purgePlayerShulkers(player));
+});
+
+system.run(() => {
+    for (const player of world.getAllPlayers()) purgePlayerShulkers(player);
+});

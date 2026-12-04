@@ -39,11 +39,16 @@ const ENHANCED_POTION_RECIPES = Object.freeze([
     { id: "strong_leaping", name: "강화된 도약의 물약", price: 4500, icon: "textures/items/potion_bottle_jump", desc: "도약 II + 응축된 메아리 핵 → 점프 강화 III (1:15)" },
     { id: "strong_regeneration", name: "강화된 재생의 물약", price: 6000, icon: "textures/items/potion_bottle_regeneration", desc: "재생 II + 응축된 메아리 핵 → 재생 III (0:18)" },
     { id: "strong_healing", name: "강화된 치유의 물약", price: 6000, icon: "textures/items/potion_bottle_heal", desc: "치유 II + 응축된 메아리 핵 → 즉시 회복 III" },
-    { id: "strong_harming", name: "강화된 고통의 물약", price: 5000, icon: "textures/items/potion_bottle_harm", desc: "고통 II + 응축된 메아리 핵 → 즉시 피해 III" },
-    { id: "strong_poison", name: "강화된 독의 물약", price: 5000, icon: "textures/items/potion_bottle_poison", desc: "독 II + 응축된 메아리 핵 → 독 III (0:18)" },
-    { id: "strong_slowness", name: "강화된 감속의 물약", price: 4500, icon: "textures/items/potion_bottle_moveSlowdown", desc: "감속 IV + 응축된 메아리 핵 → 구속 V (0:17)" },
     { id: "strong_turtle_master", name: "강화된 거북 도사의 물약", price: 8000, icon: "textures/items/potion_bottle_turtleMaster", desc: "거북 도사 II + 응축된 메아리 핵 → 구속 VII · 저항 V (0:17)" },
 ]);
+const ENHANCED_POTION_ITEMS = Object.freeze({
+    "pa:potion_strength_3": { effectId: "strength", name: "강화된 힘의 물약", sellPrice: 1200 },
+    "pa:potion_swiftness_3": { effectId: "swiftness", name: "강화된 신속의 물약", sellPrice: 1200 },
+    "pa:potion_leaping_3": { effectId: "leaping", name: "강화된 도약의 물약", sellPrice: 1100 },
+    "pa:potion_regeneration_3": { effectId: "regeneration", name: "강화된 재생의 물약", sellPrice: 1500 },
+    "pa:potion_healing_3": { effectId: "healing", name: "강화된 치유의 물약", sellPrice: 1500 },
+    "pa:potion_turtle_master_3": { effectId: "turtle_master", name: "강화된 거북 도사의 물약", sellPrice: 2000 },
+});
 const ENHANCED_POTION_BY_INPUT = new Map(ENHANCED_POTION_RECIPES.map(r => [r.id, r]));
 const ENHANCED_POTION_EFFECT_ALIASES = Object.freeze({
     strength: "strong_strength",
@@ -183,6 +188,7 @@ export function getAlchemistPotionSellPrice(itemOrInfo) {
         ? itemOrInfo
         : getPotionInfo(itemOrInfo);
     if (!info) return undefined;
+    if (info.isEnhanced && Number.isFinite(info.sellPrice)) return info.sellPrice;
 
     const { effectId, modifier, deliveryId } = getPotionSaleVariant(info);
     const prices = ALCHEMIST_POTION_SELL_PRICE_TABLE;
@@ -238,6 +244,7 @@ function getPotionShopIcon(effectId, deliveryId) {
 }
 
 function getPotionSellName(item, info) {
+    if (info?.isEnhanced && info.displayName) return info.displayName;
     let effectId = String(info.effectId ?? "")
         .trim()
         .toLowerCase()
@@ -278,6 +285,16 @@ const ALCHEMIST_SHOP_CATALOG = Object.keys(ALCHEMIST_POTION_SELL_PRICE_TABLE.bas
     }));
 
 function getPotionSaleVariant(info) {
+    if (info?.isEnhanced) {
+        return {
+            effectId: info.effectId,
+            modifier: "enhanced",
+            deliveryId: "drinkable",
+            label: "강화",
+            order: 10,
+            signature: [info.effectId, "enhanced", "drinkable"].join("|"),
+        };
+    }
     let effectId = String(info.effectId ?? "").trim().toLowerCase().replace(/^minecraft:/, "");
     const modifier = effectId.startsWith("strong_") ? "strong" : effectId.startsWith("long_") ? "long" : "base";
     effectId = effectId.replace(/^(long_|strong_)/, "");
@@ -460,13 +477,12 @@ function promoteAlchemist(player) {
         player.sendMessage(`§c승급 실패: 직업 레벨 업 티켓이 부족합니다. §f(${tickets}/${requiredTickets})`);
         return;
     }
-    const levelObjective = world.scoreboard.getObjective(SCOREBOARD_OBJECTIVE);
-    const expObjective = world.scoreboard.getObjective(EXP_OBJECTIVE);
-    const ticketObjective = world.scoreboard.getObjective(JOB_LEVEL_TICKET_OBJECTIVE);
-    if (!levelObjective || !expObjective || !ticketObjective) {
-        player.sendMessage("§c승급 실패: 직업 정보를 불러오지 못했습니다.");
-        return;
-    }
+    const levelObjective = world.scoreboard.getObjective(SCOREBOARD_OBJECTIVE)
+        ?? world.scoreboard.addObjective(SCOREBOARD_OBJECTIVE, SCOREBOARD_OBJECTIVE);
+    const expObjective = world.scoreboard.getObjective(EXP_OBJECTIVE)
+        ?? world.scoreboard.addObjective(EXP_OBJECTIVE, EXP_OBJECTIVE);
+    const ticketObjective = world.scoreboard.getObjective(JOB_LEVEL_TICKET_OBJECTIVE)
+        ?? world.scoreboard.addObjective(JOB_LEVEL_TICKET_OBJECTIVE, JOB_LEVEL_TICKET_OBJECTIVE);
     // 대화가 열린 이후의 최신 점수로 한 단계만 승급하고, 초과 경험치는 이월한다.
     try {
         ticketObjective.setScore(identity, tickets - requiredTickets);
@@ -667,24 +683,24 @@ function getAlchemistLevel(player) {
 }
 
 function addAlchemistExp(player, amount, stationKey) {
-    if (!player || amount <= 0) return;
+    if (!player?.isValid || amount <= 0) return;
 
     try {
-        const objective = world.scoreboard.getObjective(
-            EXP_OBJECTIVE
-        );
+        const level = getAlchemistLevel(player);
+        if (level <= 0 || level >= MAX_ALCHEMIST_LEVEL) return;
 
-        if (!objective) {
-            console.warn(
-                `[Alchemist] Scoreboard objective "${EXP_OBJECTIVE}" not found.`
-            );
-            return;
-        }
+        const objective = world.scoreboard.getObjective(EXP_OBJECTIVE)
+            ?? world.scoreboard.addObjective(EXP_OBJECTIVE, EXP_OBJECTIVE);
 
-        objective.addScore(
-            player.scoreboardIdentity,
-            amount
-        );
+        const participant = player.scoreboardIdentity ?? player;
+        const currentExp = Math.max(0, objective.getScore(participant) ?? 0);
+        const requiredExp = ALCHEMIST_LEVEL_REQUIREMENTS[level];
+        const cap = Number.isFinite(requiredExp) ? Math.min(MAX_SCORE, requiredExp * 2) : currentExp;
+        const nextExp = Math.min(cap, currentExp + amount);
+        const awarded = Math.max(0, nextExp - currentExp);
+        if (awarded <= 0) return;
+
+        objective.setScore(participant, nextExp);
 
         const block = getBlockFromKey(stationKey);
         if (block) {
@@ -692,12 +708,12 @@ function addAlchemistExp(player, amount, stationKey) {
                 stationKey,
                 block.dimension,
                 block.location,
-                amount
+                awarded
             );
         }
 
         player.onScreenDisplay.setActionBar(
-            `§a연금술 경험치 +${amount}`
+            `§a연금술 경험치 +${awarded}`
         );
     } catch (error) {
         console.warn(
@@ -722,6 +738,20 @@ function addAlchemistExp(player, amount, stationKey) {
 
 function getPotionInfo(item) {
     if (!item) return null;
+
+    const enhanced = ENHANCED_POTION_ITEMS[item.typeId];
+    if (enhanced) {
+        return {
+            effectId: enhanced.effectId,
+            durationTicks: null,
+            deliveryId: "drinkable",
+            localizationKey: "",
+            typeId: item.typeId,
+            isEnhanced: true,
+            sellPrice: enhanced.sellPrice,
+            displayName: enhanced.name,
+        };
+    }
 
     try {
         const potionComponent =
@@ -1022,37 +1052,24 @@ function getIngredientConsumption(
         return null;
     }
 
-    const previous =
-        before.ingredient;
+    const previous = before.ingredient;
+    const current = after?.ingredient;
 
-    const current =
-        after?.ingredient;
-
-    // 완전히 사라짐
+    // 양조는 항상 재료 1개만 소모한다. (수동으로 통째로 빼거나 교체한 경우 제외)
     if (!current) {
-        return previous.clone();
+        if (previous.amount !== 1) return null;
+        const consumed = previous.clone();
+        consumed.amount = 1;
+        return consumed;
     }
 
-    // 같은 아이템인데 개수가 감소
     if (
         current.typeId === previous.typeId &&
-        current.amount < previous.amount
+        previous.amount - current.amount === 1
     ) {
-        const consumedAmount =
-            previous.amount - current.amount;
-
-        if (consumedAmount <= 0) {
-            return null;
-        }
-
-        return previous.clone();
-    }
-
-    // 다른 아이템으로 교체
-    if (
-        current.typeId !== previous.typeId
-    ) {
-        return previous.clone();
+        const consumed = previous.clone();
+        consumed.amount = 1;
+        return consumed;
     }
 
     return null;
@@ -1199,10 +1216,12 @@ function handleBrewDetected(
         Math.random() < RETURN_CHANCE
     ) {
         try {
+            const returned = ingredient.clone();
+            returned.amount = 1;
             owner
                 .dimension
                 .spawnItem(
-                    ingredient.clone(),
+                    returned,
                     {
                         x: owner.location.x,
                         y: owner.location.y + 1,
@@ -1227,7 +1246,7 @@ function processPendingBrewing(record) {
         record.pendingIngredientConsumptions.length > 0 &&
         record.pendingTransforms.length > 0
     ) {
-        const ingredient =
+        const ingredientEntry =
             record.pendingIngredientConsumptions.shift();
 
         const transform =
@@ -1235,7 +1254,7 @@ function processPendingBrewing(record) {
 
         handleBrewDetected(
             record,
-            ingredient,
+            ingredientEntry?.item ?? ingredientEntry,
             transform.exp
         );
     }
@@ -1458,11 +1477,49 @@ function ensureBrewingStandTracked(block, openerId = null) {
             pendingIngredientConsumptions: [],
         };
         brewingStands.set(key, record);
+        registerPersistedStandKey(key);
     } else if (openerId && !record.lastOpenerId) {
         record.lastOpenerId = openerId;
     }
     return record;
 }
+
+const PERSISTED_STANDS_PROPERTY = "alchemist:trackedStands";
+const MAX_PERSISTED_STANDS = 400;
+const persistedStandKeys = new Set();
+
+function loadPersistedStandKeys() {
+    try {
+        const raw = world.getDynamicProperty(PERSISTED_STANDS_PROPERTY);
+        if (typeof raw !== "string") return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+            for (const k of parsed) {
+                if (typeof k === "string") persistedStandKeys.add(k);
+            }
+        }
+    } catch {}
+}
+
+function savePersistedStandKeys() {
+    try {
+        const arr = [...persistedStandKeys].slice(-MAX_PERSISTED_STANDS);
+        world.setDynamicProperty(PERSISTED_STANDS_PROPERTY, JSON.stringify(arr));
+    } catch {}
+}
+
+function registerPersistedStandKey(key) {
+    if (persistedStandKeys.has(key)) return;
+    persistedStandKeys.add(key);
+    savePersistedStandKeys();
+}
+
+function unregisterPersistedStandKey(key) {
+    if (!persistedStandKeys.delete(key)) return;
+    savePersistedStandKeys();
+}
+
+system.run(() => loadPersistedStandKeys());
 
 function hasAdjacentHopper(block) {
     try {
@@ -1624,6 +1681,20 @@ system.runInterval(
         tickCounter +=
             CHECK_INTERVAL_TICKS;
 
+        // 재시작 후 청크가 로드된 영속 양조기를 자동 재등록 (호퍼 우회 차단)
+        if (tickCounter % 20 === 0 && persistedStandKeys.size > 0) {
+            for (const key of persistedStandKeys) {
+                if (brewingStands.has(key)) continue;
+                const block = getBlockFromKey(key);
+                if (!block) continue;
+                if (!isBrewingStand(block)) {
+                    unregisterPersistedStandKey(key);
+                    continue;
+                }
+                ensureBrewingStandTracked(block, null);
+            }
+        }
+
         for (
             const [key, record]
             of brewingStands
@@ -1667,9 +1738,10 @@ system.runInterval(
 
             if (ingredientConsumed) {
                 record.pendingIngredientConsumptions
-                    .push(
-                        ingredientConsumed
-                    );
+                    .push({
+                        item: ingredientConsumed,
+                        tick: tickCounter,
+                    });
 
                 record.lastIngredientChangeTick =
                     tickCounter;
@@ -1709,16 +1781,23 @@ system.runInterval(
             );
 
             /*
-             * 너무 오래 남아 있는 pending 제거
+             * 너무 오래 남아 있는 pending 제거 (재료 소비는 1초 이내 변환과만 매칭)
              */
-            const pendingTimeout =
-                20 * 10;
+            const pendingTimeout = 20 * 10;
+            const ingredientPendingTimeout = 20;
 
             record.pendingTransforms =
                 record.pendingTransforms.filter(
                     entry =>
                         tickCounter - entry.tick
                         <= pendingTimeout
+                );
+
+            record.pendingIngredientConsumptions =
+                record.pendingIngredientConsumptions.filter(
+                    entry =>
+                        tickCounter - (entry?.tick ?? 0)
+                        <= ingredientPendingTimeout
                 );
 
             /*
@@ -1849,22 +1928,22 @@ system.runInterval(
  * 효과 정화
  * ========================================================= */
 
-const HARMFUL_EFFECTS = [
-    "minecraft:poison",
-    "minecraft:wither",
-    "minecraft:weakness",
-    "minecraft:mining_fatigue",
-    "minecraft:slowness",
-    "minecraft:blindness",
-    "minecraft:hunger",
-    "minecraft:nausea",
-    "minecraft:bad_omen",
-    "minecraft:darkness",
-    "minecraft:levitation",
-    "minecraft:infested",
-    "minecraft:oozing",
-    "minecraft:weaving",
-];
+const HARMFUL_EFFECTS = new Set([
+    "poison",
+    "wither",
+    "weakness",
+    "mining_fatigue",
+    "slowness",
+    "blindness",
+    "hunger",
+    "nausea",
+    "bad_omen",
+    "darkness",
+    "levitation",
+    "infested",
+    "oozing",
+    "weaving",
+]);
 
 function tryPurifyEffect(player, effect) {
     if (!player || !effect) {
@@ -1890,11 +1969,8 @@ function tryPurifyEffect(player, effect) {
         return;
     }
 
-    if (
-        !HARMFUL_EFFECTS.includes(
-            effect.effectType
-        )
-    ) {
+    const effectId = String(effect.typeId ?? "").replace(/^minecraft:/, "");
+    if (!HARMFUL_EFFECTS.has(effectId)) {
         return;
     }
 
@@ -1906,9 +1982,7 @@ function tryPurifyEffect(player, effect) {
     }
 
     try {
-        player.removeEffect(
-            effect.effectType
-        );
+        player.removeEffect(effect.typeId);
 
         player.onScreenDisplay.setActionBar(
             "§b연금술 효과 정화 성공!"

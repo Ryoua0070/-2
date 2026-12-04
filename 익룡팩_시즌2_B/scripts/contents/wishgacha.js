@@ -50,10 +50,11 @@ system.run(() => {
     system.runInterval(() => {
 
         const dim = world.getDimension(GACHA_DIMENSION_ID);
+        if (dim.getPlayers().length === 0) return;
 
         for (const itemEntity of dim.getEntities({ type: "minecraft:item" })) {
 
-            if (itemEntity.hasTag("gachaReward"))
+            if (itemEntity.hasTag("gachaReward") || itemEntity.hasTag("checked"))
                 continue;
 
             const itemComp = itemEntity.getComponent("minecraft:item");
@@ -179,6 +180,6 @@ system.run(() => {
             }
         }
 
-    }, CHECK_INTERVAL);
+    }, 6);
 
 });

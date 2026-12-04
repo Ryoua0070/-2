@@ -1502,37 +1502,36 @@ function advanceQuests(player, data, questFor, category, value, extra, label) {
             // 퀘스트 프로그레스
             // ====================
 
+        const MONSTER_TYPES = new Set([
+            "minecraft:zombie",
+            "minecraft:skeleton",
+            "minecraft:creeper",
+            "minecraft:spider",
+            "minecraft:cave_spider",
+            "minecraft:enderman",
+            "minecraft:witch",
+            "minecraft:husk",
+            "minecraft:stray",
+            "minecraft:drowned",
+            "minecraft:slime",
+            "minecraft:magma_cube",
+            "minecraft:phantom",
+            "minecraft:warden",
+            "minecraft:blaze",
+            "minecraft:ghast",
+            "minecraft:piglin",
+            "minecraft:piglin_brute",
+            "minecraft:zombified_piglin",
+            "minecraft:wither_skeleton",
+            "minecraft:hoglin",
+            "minecraft:zoglin",
+            "minecraft:silverfish",
+            "minecraft:endermite"
+        ]);
+
         function isMonster(typeId) {
-
-            const monsters = [
-                "minecraft:zombie",
-                "minecraft:skeleton",
-                "minecraft:creeper",
-                "minecraft:spider",
-                "minecraft:cave_spider",
-                "minecraft:enderman",
-                "minecraft:witch",
-                "minecraft:husk",
-                "minecraft:stray",
-                "minecraft:drowned",
-                "minecraft:slime",
-                "minecraft:magma_cube",
-                "minecraft:phantom",
-                "minecraft:warden",
-                "minecraft:blaze",
-                "minecraft:ghast",
-                "minecraft:piglin",
-                "minecraft:piglin_brute",
-                "minecraft:zombified_piglin",
-                "minecraft:wither_skeleton",
-                "minecraft:hoglin",
-                "minecraft:zoglin",
-                "minecraft:silverfish",
-                "minecraft:endermite"
-            ];
-
-            return monsters.includes(typeId);
-}
+            return MONSTER_TYPES.has(typeId);
+        }
 
 
         world.afterEvents.entityDie.subscribe(event => {
@@ -1559,42 +1558,41 @@ function advanceQuests(player, data, questFor, category, value, extra, label) {
 
 
 
-        world.afterEvents.playerBreakBlock.subscribe(event => {
+        const ALL_QUEST_DEFS = [...QUEST_POOL, ...WEEKLY_BY_ID.values()];
+        const QUEST_MINING_BLOCKS = new Set(
+            ALL_QUEST_DEFS.filter(q => q.category === "mining" && Array.isArray(q.blocks)).flatMap(q => q.blocks)
+        );
+        const QUEST_FARM_BLOCKS = new Set(
+            ALL_QUEST_DEFS.filter(q => q.category === "farm" && typeof q.block === "string").map(q => q.block)
+        );
 
+        world.afterEvents.playerBreakBlock.subscribe(event => {
             const player = event.player;
             const block = event.brokenBlockPermutation.type.id;
 
-            // 플레이어가 설치한 원목인지 확인
-            const key =
-                `${event.block.dimension.id}:${event.block.location.x}:${event.block.location.y}:${event.block.location.z}`;
+            const isWoodBlock = block.endsWith("_log") || block === "minecraft:crimson_stem" || block === "minecraft:warped_stem";
+            const isMiningBlock = QUEST_MINING_BLOCKS.has(block);
+            const isFarmBlock = QUEST_FARM_BLOCKS.has(block);
 
-            const placed = placedLogs.has(key);
+            if (!isWoodBlock && !isMiningBlock && !isFarmBlock) return;
 
-            if (placed)
-                placedLogs.delete(key);
-
-            // 섬세한 손길로 캤는지 확인
-            const silkTouch = hasSilkTouch(event.itemStackBeforeBreak);
-
-            // 광질 (섬세한 손길이면 카운트 안 함)
-            if (!silkTouch) {
-                addQuestProgress(player, "mining", 1, {
-                    block
-                });
+            if (isWoodBlock) {
+                const key = `${event.block.dimension.id}:${event.block.location.x}:${event.block.location.y}:${event.block.location.z}`;
+                const placed = placedLogs.has(key);
+                if (placed) {
+                    placedLogs.delete(key);
+                } else {
+                    addQuestProgress(player, "wood", 1, { block });
+                }
             }
 
-            // 농사
-            addQuestProgress(player, "farm", 1, {
-                block
-            });
-
-            // 자연 원목만 카운트
-            if (!placed) {
-                addQuestProgress(player, "wood", 1, {
-                    block
-                });
+            if (isMiningBlock && !hasSilkTouch(event.itemStackBeforeBreak)) {
+                addQuestProgress(player, "mining", 1, { block });
             }
 
+            if (isFarmBlock) {
+                addQuestProgress(player, "farm", 1, { block });
+            }
         });
 
 

@@ -10,10 +10,37 @@ const UPGRADE_FROM = 'custom:bag_upgrade_from';
 const pointValid = p => p && typeof p.dimension === 'string' && ['x','y','z'].every(k => Number.isFinite(p[k]));
 const unique = entities => [...new Map(entities.map(e => [e.id,e])).values()];
 
-// Keep parked bags in the mainmap vault. Old recorded overworld vault locations
-// remain in each record until the bag is found and moved here.
-export function privateVault(owner,slot) {
-  return {dimension:'custom:mainmap',x:-999.40,y:71.00,z:-1002.65};
+// Keep parked bags inside the mainmap glass vault (-978.. -956, y 54..62, z -1006..-979)
+// spaced 2 blocks apart (11 x 13 x 4 = 572 non-overlapping slots) so bags never collide.
+// Old recorded vault locations remain in each record until the bag is found and moved here.
+const VAULT_X_SLOTS = 11; // -977, -975, ..., -957 (+0.5)
+const VAULT_Z_SLOTS = 13; // -1005, -1003, ..., -981 (+0.5)
+const VAULT_Y_LEVELS = [55, 57, 59, 61];
+const VAULT_TOTAL_SLOTS = VAULT_X_SLOTS * VAULT_Z_SLOTS * VAULT_Y_LEVELS.length; // 572
+
+function hashKey(text) {
+  let h = 2166136261;
+  const str = String(text ?? "");
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+export function privateVault(owner, slot) {
+  const index = hashKey(`${owner}:${slot}`) % VAULT_TOTAL_SLOTS;
+  const perLayer = VAULT_X_SLOTS * VAULT_Z_SLOTS;
+  const layer = Math.floor(index / perLayer);
+  const rem = index % perLayer;
+  const ix = rem % VAULT_X_SLOTS;
+  const iz = Math.floor(rem / VAULT_X_SLOTS);
+  return {
+    dimension: 'custom:mainmap',
+    x: -977 + ix * 2 + 0.5,
+    y: VAULT_Y_LEVELS[layer],
+    z: -1005 + iz * 2 + 0.5,
+  };
 }
 
 export class PersonalBagStore {

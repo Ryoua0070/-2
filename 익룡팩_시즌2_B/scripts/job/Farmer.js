@@ -111,7 +111,8 @@ const CROPS = {
     "minecraft:carrots": 7,
     "minecraft:potatoes": 7,
     "minecraft:beetroot": 7,
-    "minecraft:nether_wart": 3
+    "minecraft:nether_wart": 3,
+    "minecraft:cocoa": 2
 };
 
 const CROP_GROWTH_STATE = {
@@ -119,7 +120,8 @@ const CROP_GROWTH_STATE = {
     "minecraft:carrots": "growth",
     "minecraft:potatoes": "growth",
     "minecraft:beetroot": "growth",
-    "minecraft:nether_wart": "age"
+    "minecraft:nether_wart": "age",
+    "minecraft:cocoa": "age"
 };
 
 const CROP_DROPS = {
@@ -127,7 +129,8 @@ const CROP_DROPS = {
     "minecraft:carrots": "minecraft:carrot",
     "minecraft:potatoes": "minecraft:potato",
     "minecraft:beetroot": "minecraft:beetroot",
-    "minecraft:nether_wart": "minecraft:nether_wart"
+    "minecraft:nether_wart": "minecraft:nether_wart",
+    "minecraft:cocoa": "minecraft:cocoa_beans"
 };
 
 const SEED_DROPS = {
@@ -485,6 +488,10 @@ const CROP_EXP = (() => {
         }
     }
 
+    if (table["minecraft:nether_wart"] === undefined) {
+        table["minecraft:nether_wart"] = 3;
+    }
+
     return table;
 })();
 
@@ -621,6 +628,11 @@ function initializeFarmerObjectives() {
     );
 
     getOrCreateObjective(
+        "FarmerCooldown",
+        "Farmer Cooldown"
+    );
+
+    getOrCreateObjective(
         MONEY_OBJECTIVE,
         "Gold"
     );
@@ -643,16 +655,7 @@ function initializeFarmerPlayer(player) {
         return;
     }
 
-    if (
-        levelObjective.getScore(
-            player.scoreboardIdentity
-        ) === undefined
-    ) {
-        levelObjective.setScore(
-            player.scoreboardIdentity,
-            1
-        );
-    }
+    // 농부 레벨은 jobUnlock.js를 통해 해금할 때 1이 되므로 자동 1 부여를 하지 않는다.
 
     if (
         expObjective.getScore(
@@ -673,7 +676,7 @@ function getFarmerLevel(player) {
     );
 
     return Math.max(
-        1,
+        0,
         Math.min(
             MAX_FARMER_LEVEL,
             Math.floor(level)
@@ -711,11 +714,14 @@ function addMoney(player, amount) {
             MONEY_OBJECTIVE
         );
 
-    if (!objective) {
+    if (!objective || !player?.scoreboardIdentity) {
         return false;
     }
 
     const currentMoney = getMoney(player);
+    if (!Number.isSafeInteger(amount) || currentMoney + amount > 2147483647 || currentMoney + amount < 0) {
+        return false;
+    }
 
     objective.setScore(
         player.scoreboardIdentity,
@@ -726,23 +732,28 @@ function addMoney(player, amount) {
 }
 
 function addFarmerExp(player, amount) {
+    if (!player?.scoreboardIdentity || amount <= 0) return 0;
+    const level = getFarmerLevel(player);
+    if (level < 1 || level >= MAX_FARMER_LEVEL) return 0;
+
     const objective =
         world.scoreboard.getObjective(
             FARMER_EXP_OBJECTIVE
         );
 
     if (!objective) {
-        return false;
+        return 0;
     }
 
     const currentExp = getFarmerExp(player);
-
-    const level = getFarmerLevel(player);
     const requirement = FARMER_LEVEL_REQUIREMENTS[level];
     const cap = Number.isFinite(requirement) ? requirement * 2 : currentExp;
-    objective.setScore(player.scoreboardIdentity, Math.min(cap, currentExp + amount));
+    const nextExp = Math.min(cap, currentExp + amount);
+    const awarded = Math.max(0, nextExp - currentExp);
+    if (awarded <= 0) return 0;
+    objective.setScore(player.scoreboardIdentity, nextExp);
 
-    return true;
+    return awarded;
 }
 
 /*
@@ -907,8 +918,7 @@ function returnItems(
                 leftoverAmount;
 
             returned += insertedAmount;
-            remaining =
-                leftoverAmount;
+            remaining -= insertedAmount;
 
         } catch (error) {
             console.warn(
@@ -1510,11 +1520,13 @@ function sellFarmerItem(
         return;
     }
 
-    addQuestProgress(
-        player,
-        "money",
-        gold.totalGold
-    );
+    try {
+        addQuestProgress(
+            player,
+            "money",
+            gold.totalGold
+        );
+    } catch {}
 
     player.sendMessage(
         `§6[골드] §f+${gold.totalGold.toLocaleString()}`
@@ -2009,8 +2021,7 @@ function buyFarmerItem(
             insertedAmount +=
                 insertedThisRound;
 
-            remaining =
-                leftoverAmount;
+            remaining -= insertedThisRound;
 
         } catch (error) {
             console.warn(
@@ -2146,9 +2157,13 @@ function buyFarmerItem(
 |--------------------------------------------------------------------------
 */
 
+const activeFarmerDialogs = new Set();
+
 async function showFarmerNpcDialogForm(
     player
 ) {
+    if (activeFarmerDialogs.has(player.id)) return;
+    activeFarmerDialogs.add(player.id);
     try {
         const result = await showJobNpcDialog(player, "farmer", {
             text: "§7작물은 매일 조금씩 자라지만, 그 작은 변화가 쌓여서 결국 풍성한 수확이 되지. \n급하게 생각하지 말고 세심하게 돌봐야 해.",
@@ -2234,12 +2249,18 @@ async function showFarmerNpcDialogForm(
         console.warn(
             `[FarmerNpcDialog] ActionForm 오류: ${error}`
         );
+    } finally {
+        activeFarmerDialogs.delete(player.id);
     }
 }
 
 async function showFarmerLevelUpForm(player) {
     initializeFarmerPlayer(player);
     const level = getFarmerLevel(player);
+    if (level < 1) {
+        player.sendMessage("§c승급 실패: 농부 직업을 먼저 해금해주세요.");
+        return;
+    }
     if (level >= MAX_FARMER_LEVEL) {
         player.sendMessage("§c승급 실패: 이미 농부 최고 레벨입니다.");
         return;
@@ -2264,10 +2285,18 @@ async function showFarmerLevelUpForm(player) {
         player.sendMessage("§c승급 실패: 직업 정보를 불러오지 못했습니다.");
         return;
     }
-    ticketObjective.setScore(identity, getScore(player, JOB_LEVEL_TICKET_OBJECTIVE) - requiredTickets);
-    levelObjective.setScore(identity, level + 1);
-    // 승급에 필요한 경험치만 차감하고 초과분은 다음 레벨로 이월한다.
-    expObjective.setScore(identity, Math.max(0, getFarmerExp(player) - requiredExp));
+    try {
+        ticketObjective.setScore(identity, tickets - requiredTickets);
+        expObjective.setScore(identity, Math.max(0, exp - requiredExp));
+        levelObjective.setScore(identity, level + 1);
+    } catch (error) {
+        for (const [obj, val] of [[ticketObjective, tickets], [expObjective, exp], [levelObjective, level]]) {
+            try { obj.setScore(identity, val); } catch {}
+        }
+        console.warn(`[FarmerShop] 승급 처리 오류: ${error}`);
+        player.sendMessage("§c승급 처리에 실패했습니다. 다시 시도해주세요.");
+        return;
+    }
     player.sendMessage(`§a승급 성공! 농부 레벨이 ${level + 1}(으)로 올랐습니다.`);
 }
 
@@ -2515,26 +2544,7 @@ function showFarmerJobInfoForm(
 |--------------------------------------------------------------------------
 */
 
-world.beforeEvents.itemUse.subscribe(
-    event => {
-        const item =
-            event.itemStack;
-
-        const player =
-            event.source;
-
-        if (
-            item.typeId ===
-            "minecraft:gold_ingot"
-        ) {
-            system.run(() => {
-                showFarmerJobInfoForm(
-                    player
-                );
-            });
-        }
-    }
-);
+// 금 주괴 우클릭 레거시 직업 정보 폼 트리거 제거 (클로버 프로필 UI로 통합됨)
 
 /*
 |--------------------------------------------------------------------------
@@ -2628,13 +2638,7 @@ function isHoldingHoe(
 function rollFortuneCount(
     fortuneLv
 ) {
-    return (
-        1 +
-        Math.floor(
-            Math.random() *
-                (fortuneLv + 1)
-        )
-    );
+    return 1 + rollWheatSeedCount(fortuneLv);
 }
 
 function rollWheatSeedCount(
@@ -2661,11 +2665,11 @@ function rollWheatSeedCount(
     return count;
 }
 
-function rollNetherWartCount() {
+function rollNetherWartCount(fortuneLv = 0) {
     return (
         2 +
         Math.floor(
-            Math.random() * 3
+            Math.random() * (3 + Math.max(0, fortuneLv))
         )
     );
 }
@@ -2795,16 +2799,16 @@ function harvestCropAt(
             0.5
     };
 
-    const special =
-        trySpecialCropDrop(
-            typeId,
-            player,
-            dimension,
-            pos,
-            fortuneLv
-        );
+    // Lv.5 특수 작물은 기본 작물/씨앗 드롭에 추가로 획득된다.
+    trySpecialCropDrop(
+        typeId,
+        player,
+        dimension,
+        pos,
+        fortuneLv
+    );
 
-    if (!special) {
+    {
         const dropItem =
             CROP_DROPS[typeId];
 
@@ -2815,7 +2819,7 @@ function harvestCropAt(
             "minecraft:nether_wart"
         ) {
             count =
-                rollNetherWartCount();
+                rollNetherWartCount(fortuneLv);
 
         } else if (
             typeId ===
@@ -2936,12 +2940,11 @@ function grantFarmerHarvestExp(
     const oldLevel =
         getFarmerLevel(player);
 
-    if (
-        !addFarmerExp(
-            player,
-            totalExp
-        )
-    ) {
+    const awardedExp = addFarmerExp(
+        player,
+        totalExp
+    );
+    if (awardedExp <= 0) {
         return;
     }
 
@@ -2949,7 +2952,7 @@ function grantFarmerHarvestExp(
         player,
         dimension,
         cropLocation,
-        totalExp
+        awardedExp
     );
 
     const newExp =
@@ -2982,6 +2985,10 @@ world.afterEvents.playerBreakBlock.subscribe(
             brokenBlockPermutation
         } = event;
 
+        if (player.getGameMode() === GameMode.Creative) {
+            return;
+        }
+
         const typeId =
             brokenBlockPermutation
                 .type.id;
@@ -3011,6 +3018,10 @@ world.afterEvents.playerBreakBlock.subscribe(
             brokenBlockPermutation.getState(
                 growthState
             ) === maxGrowth;
+
+        if (!isMature) {
+            return;
+        }
 
         if (isMature) {
             const pos = {
@@ -3368,4 +3379,4 @@ system.runInterval(() => {
             }
         }
     }
-}, 1);
+}, 2);

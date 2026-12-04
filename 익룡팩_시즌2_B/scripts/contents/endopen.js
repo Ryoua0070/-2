@@ -888,6 +888,7 @@ system.runInterval(() => {
 }, 20);
 
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+    if (!deadEntity?.isValid || deadEntity.dimension.id !== CONFIG.DIMENSION_ID || !deadEntity.hasTag(RAID_SPAWN_TAG)) return;
     const waveMobs = getRaidWaveMobs();
     for (const [playerId, mobIds] of Object.entries(waveMobs)) {
         const index = mobIds.indexOf(deadEntity.id);
@@ -1138,6 +1139,7 @@ const CONFIG = {
         // 트리거 감시 (0.5초마다)
         // ─────────────────────────────
         system.runInterval(() => {
+        if (!isEndOpen()) return;
         const dim = world.getDimension(CONFIG.DIMENSION_ID);
         const dragons = dim.getEntities({ type: CONFIG.DRAGON_TYPE_ID });
 
@@ -1308,21 +1310,25 @@ function holdDragonAtShieldCenter(dragon, session) {
         tags: [s.sessionTag],
     });
 
+    const endPlayers = zombies.length > 0 ? dragon.dimension.getPlayers() : [];
+    const radiusSq = CONFIG.ZOMBIE_WITHER_RADIUS * CONFIG.ZOMBIE_WITHER_RADIUS;
+    const affectedPlayers = new Set();
     for (const zombie of zombies) {
         if (!zombie.isValid) continue;
-
-        const nearby = dragon.dimension.getPlayers({
-            location: zombie.location,
-            maxDistance: CONFIG.ZOMBIE_WITHER_RADIUS,
-        });
-
-        for (const p of nearby) {
-            try {
-                p.addEffect("wither", 20, {
-                    amplifier: CONFIG.ZOMBIE_WITHER_AMPLIFIER,
-                    showParticles: true,
-                });
-            } catch (e) {}
+        const zl = zombie.location;
+        for (const p of endPlayers) {
+            if (!p.isValid || affectedPlayers.has(p.id)) continue;
+            const pl = p.location;
+            const dx = pl.x - zl.x, dy = pl.y - zl.y, dz = pl.z - zl.z;
+            if (dx * dx + dy * dy + dz * dz <= radiusSq) {
+                affectedPlayers.add(p.id);
+                try {
+                    p.addEffect("wither", 20, {
+                        amplifier: CONFIG.ZOMBIE_WITHER_AMPLIFIER,
+                        showParticles: true,
+                    });
+                } catch (e) {}
+            }
         }
     }
 }

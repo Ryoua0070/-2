@@ -139,7 +139,6 @@ export async function showBags(player, directSlot) {
     const entity=await store.summon(player,slot,destination);
     track(player.id,slot);
     const inv=entity.getComponent('minecraft:inventory');
-    console.warn(`[PersonalBag ${BUILD}] summoned slot=${slot} type=${entity.typeId} id=${entity.id} size=${inv.container.size} private=${inv.private} restrict=${inv.restrictToOwner}`);
     player.runCommand('playsound notification @s');
     message(player,`가방 ${slot}을 성공적으로 불러왔습니다. 앞쪽에 소환된 가방을 우클릭(홀드)하여 열 수 있습니다. \n§7가방에서 3블록 이상 멀어지면 자동으로 보관 상태로 전환됩니다.`);
   } catch(error) {warn(error);message(player,`§c${error.message ?? error}`);}
@@ -184,6 +183,7 @@ function queuePark(t) {
   }).finally(()=>{t.pending=false;});
 }
 system.runInterval(()=>{
+  if(tracks.size===0) return;
   const players=new Map(world.getAllPlayers().map(p=>[p.id,p]));
   for(const t of tracks.values()) {
     if(t.pending || store.busy.has(t.owner) || forms.has(t.owner)) continue;
@@ -207,6 +207,7 @@ system.runInterval(()=>{
 // Invulnerable bags may never emit a damage/hit event. Detect the attempted
 // swing against the nearest visible entity without relaxing attack protection.
 world.afterEvents.playerSwingStart.subscribe(({player,swingSource})=>{
+  if(tracks.size===0) return;
   if(swingSource!=='Attack' && swingSource!=='None') return;
   if(system.currentTick-(attackHintTimes.get(player.id) ?? -40)<40) return;
   try {
@@ -223,12 +224,8 @@ world.beforeEvents.entityHurt.subscribe(event=>{
 world.beforeEvents.playerInteractWithEntity.subscribe(event=>{
   if(!managed(event.target)) return; // Existing unowned test bags keep their native behavior.
   const allowed=store.canAccess(event.target,event.player.id);
-  const owner=event.target.getDynamicProperty(OWNER), slot=event.target.getDynamicProperty(SLOT);
-  const id=event.target.id, playerId=event.player.id;
-  if(system.currentTick-(logTimes.get(playerId) ?? -100)>=40) {
-    logTimes.set(playerId,system.currentTick);
-    system.run(()=>console.warn(`[PersonalBag ${BUILD}] interact id=${id} slot=${slot} ownerMatch=${owner===playerId} allowed=${allowed}`));
-  }
+  const owner=event.target.getDynamicProperty(OWNER);
+  const playerId=event.player.id;
   if(!allowed || event.itemStack?.typeId==='minecraft:name_tag') {
     event.cancel=true;
     const player=event.player;
@@ -238,7 +235,6 @@ world.beforeEvents.playerInteractWithEntity.subscribe(event=>{
 world.afterEvents.entityContainerOpened.subscribe(({entity})=>{
   if(!managed(entity)) return;
   opened.add(entity.id);
-  console.warn(`[PersonalBag ${BUILD}] opened id=${entity.id}`);
 });
 world.afterEvents.entityContainerClosed.subscribe(({entity})=>{
   if(managed(entity)) opened.delete(entity.id);

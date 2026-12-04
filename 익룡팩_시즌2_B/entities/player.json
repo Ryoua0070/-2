@@ -250,6 +250,30 @@
             "target": "self"
           }
         }
+      },
+      "pa:tier_health_20": {
+        "minecraft:health": {
+          "value": 20,
+          "max": 20
+        }
+      },
+      "pa:tier_health_24": {
+        "minecraft:health": {
+          "value": 24,
+          "max": 24
+        }
+      },
+      "pa:tier_health_28": {
+        "minecraft:health": {
+          "value": 28,
+          "max": 28
+        }
+      },
+      "pa:tier_health_32": {
+        "minecraft:health": {
+          "value": 32,
+          "max": 32
+        }
       }
     },
     "events": {
@@ -283,6 +307,62 @@
         "add": {
           "component_groups": [
             "minecraft:raid_trigger"
+          ]
+        }
+      },
+      "pa:set_tier_health_20": {
+        "remove": {
+          "component_groups": [
+            "pa:tier_health_24",
+            "pa:tier_health_28",
+            "pa:tier_health_32"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "pa:tier_health_20"
+          ]
+        }
+      },
+      "pa:set_tier_health_24": {
+        "remove": {
+          "component_groups": [
+            "pa:tier_health_20",
+            "pa:tier_health_28",
+            "pa:tier_health_32"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "pa:tier_health_24"
+          ]
+        }
+      },
+      "pa:set_tier_health_28": {
+        "remove": {
+          "component_groups": [
+            "pa:tier_health_20",
+            "pa:tier_health_24",
+            "pa:tier_health_32"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "pa:tier_health_28"
+          ]
+        }
+      },
+      "pa:set_tier_health_32": {
+        "remove": {
+          "component_groups": [
+            "pa:tier_health_20",
+            "pa:tier_health_24",
+            "pa:tier_health_28"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "pa:tier_health_32"
           ]
         }
       }

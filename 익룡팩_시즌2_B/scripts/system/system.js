@@ -16,6 +16,7 @@ import { playNegativeNoticeSound } from "./utils.js";
 import { villageManager } from "../contents/village.js";
 import { showRaidTreatmentNotice } from "../contents/actionbarinfo.js";
 import { END_DIMENSION_ID, MAINMAP_DIMENSION_ID, MAINMAP_SPAWN, MAINMAP_ROTATION } from "../contents/demenssion.js";
+import { ARTIFACTS, getExpectedArtifactNameTag, getExpectedArtifactLore } from "../contents/artifact.js";
 
 import "./gacha_system.js";
 
@@ -1052,9 +1053,7 @@ const PROTECTED_ITEM_TYPE_IDS = new Set([
   "pa:elytra_skin_10",
   "pa:elytra_skin_11",
   "pa:elytra_skin_12",
-
-  
-  
+  ...Object.keys(ARTIFACTS),
 ]);
 
 /*
@@ -1096,6 +1095,45 @@ function enforceItem(player, container, slot, stack) {
   if (!PROTECTED_ITEM_TYPE_IDS.has(stack.typeId)) {
     return;
   }
+
+  // 아티팩트 아이템은 [+N] 각인 이름과 별 글리프 lore를 유지하며 모루 리네임만 차단
+  if (ARTIFACTS[stack.typeId]) {
+    const expectedNameTag = getExpectedArtifactNameTag(stack);
+    const expectedLore = getExpectedArtifactLore(stack);
+    const currentNameTag = stack.nameTag || undefined;
+    const currentLore = stack.getLore();
+
+    const nameMismatch = currentNameTag !== expectedNameTag;
+    const wasRenamed = Boolean(currentNameTag) && nameMismatch;
+    const loreMismatch =
+      currentLore.length !== expectedLore.length ||
+      currentLore.some((line, idx) => line !== expectedLore[idx]);
+
+    if (!nameMismatch && !loreMismatch) {
+      return;
+    }
+
+    try {
+      const restored = stack.clone();
+      restored.nameTag = expectedNameTag;
+      restored.setLore(expectedLore);
+      container.setItem(slot, restored);
+    } catch (error) {
+      console.warn(`[ItemRenameGuard] 아티팩트 복원 실패: ${error}`);
+      return;
+    }
+
+    if (wasRenamed) {
+      const now = system.currentTick;
+      const last = lastWarnedTick.get(player.id) ?? -Infinity;
+      if (now - last >= MESSAGE_COOLDOWN_TICKS) {
+        lastWarnedTick.set(player.id, now);
+        player.sendMessage("§c해당 아이템은 이름을 변경할 수 없습니다.");
+      }
+    }
+    return;
+  }
+
   if (!stack.nameTag) {
     return;
   }

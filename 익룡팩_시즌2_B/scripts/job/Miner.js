@@ -197,10 +197,13 @@ function rollMineOre() {
     return MINE_ORE_ROLLS[0].block;
 }
 
+system.run(() => {
+    try { captureAndRemoveMineOreMarkers(world.getDimension("custom:mainmap")); } catch {}
+});
 system.runInterval(() => {
     let mineDimension;
     try { mineDimension = world.getDimension("custom:mainmap"); } catch { return; }
-    captureAndRemoveMineOreMarkers(mineDimension);
+    if (mineDimension.getPlayers().length === 0) return;
     for (const marker of getMineOrePositions()) {
         try {
             const location = { x: marker.x, y: marker.y - 1, z: marker.z };
@@ -212,7 +215,7 @@ system.runInterval(() => {
             console.warn(`[MinerOreRoll] 광석 배치 실패: ${error}`);
         }
     }
-}, 5);
+}, 20);
 
 // 광물은 아니지만 야생에서 캐지는 일반 돌류
 // (캘 때마다 MinerCount +1)
@@ -262,18 +265,25 @@ function getAllOreGolems() {
 function countActiveOreGolems(ownerId) {
     const now = Date.now();
     let count = 0;
-    for (const golem of getAllOreGolems()) {
+    for (const [golemId, golem] of activeOreGolems) {
         try {
-            if (!golem.isValid) continue;
+            if (!golem.isValid) {
+                activeOreGolems.delete(golemId);
+                continue;
+            }
             const expiresAt = Number(golem.getDynamicProperty(ORE_GOLEM_EXPIRES_PROPERTY) ?? 0);
-            if (!expiresAt) continue; // Do not alter entities created outside this summon system.
+            if (!expiresAt) {
+                activeOreGolems.delete(golemId);
+                continue;
+            }
             if (expiresAt <= now) {
                 golem.remove();
+                activeOreGolems.delete(golemId);
                 continue;
             }
             if (golem.getDynamicProperty(ORE_GOLEM_OWNER_PROPERTY) === ownerId) count++;
         } catch {
-            // Skip entities removed while counting.
+            activeOreGolems.delete(golemId);
         }
     }
     return count;
@@ -304,7 +314,8 @@ function refreshOreGolemTimers() {
                 activeOreGolems.delete(golemId);
                 continue;
             }
-            golem.nameTag = `§6광물 골렘 §7| §e${formatGolemTime(expiresAt - now)}`;
+            const nextTag = `§6광물 골렘 §7| §e${formatGolemTime(expiresAt - now)}`;
+            if (golem.nameTag !== nextTag) golem.nameTag = nextTag;
         } catch {
             activeOreGolems.delete(golemId);
         }
@@ -321,7 +332,7 @@ system.run(() => {
     }
     refreshOreGolemTimers();
 });
-system.runInterval(refreshOreGolemTimers, 1);
+system.runInterval(refreshOreGolemTimers, 2);
 
 function getScore(objectiveName, player, def = 0) {
     try {
@@ -392,7 +403,7 @@ world.afterEvents.playerBreakBlock.subscribe((ev) => {
         ?.getEquipment("Mainhand");
     const miningTool = toolBeforeBreak ?? mainhandTool;
     const hasSilkTouch = getToolHasSilkTouch(miningTool);
-    if (oreExp !== undefined && !hasSilkTouch) {
+    if (oreExp !== undefined && isPickaxe(miningTool) && !hasSilkTouch) {
         const location = ev.block?.location ?? player.location;
         grantMinerExp(player, oreExp, ev.dimension, location);
 
@@ -676,44 +687,45 @@ function groupItemsByCategory(items) {
 }
 
 async function openMinerBuyShop(player) {
-    const form = new ActionFormData().title("buy_shop");
-    const buttonRefs = [];
-    for (const group of groupItemsByCategory(MINER_BUY_ITEMS)) {
-        for (const item of group.items) {
-            let label = `§f${item.name}\n§e${item.price.toLocaleString()} §6G`;
-            if (item.minerLevel && getMinerShopScore(player, MINER_LEVEL_OBJECTIVE) < item.minerLevel) {
-                label += LOCKED_TICKET_BUTTON_MARKER;
+    while (player.isValid) {
+        const form = new ActionFormData().title("buy_shop");
+        const buttonRefs = [];
+        for (const group of groupItemsByCategory(MINER_BUY_ITEMS)) {
+            for (const item of group.items) {
+                let label = `§f${item.name}\n§e${item.price.toLocaleString()} §6G`;
+                if (item.minerLevel && getMinerShopScore(player, MINER_LEVEL_OBJECTIVE) < item.minerLevel) {
+                    label += LOCKED_TICKET_BUTTON_MARKER;
+                }
+                form.button(label, item.icon);
+                buttonRefs.push(item);
             }
-            form.button(label, item.icon);
-            buttonRefs.push(item);
-        }
-        const remainder = buttonRefs.length % SHOP_GRID_COLUMNS;
-        if (remainder !== 0) {
-            for (let index = 0; index < SHOP_GRID_COLUMNS - remainder; index++) {
-                form.button("");
-                buttonRefs.push(undefined);
+            const remainder = buttonRefs.length % SHOP_GRID_COLUMNS;
+            if (remainder !== 0) {
+                for (let index = 0; index < SHOP_GRID_COLUMNS - remainder; index++) {
+                    form.button("");
+                    buttonRefs.push(undefined);
+                }
             }
         }
-    }
 
-    try {
-        const result = await form.show(player);
-        if (result.canceled || result.selection === undefined) return;
-        const item = buttonRefs[result.selection];
-        if (!item) return;
-        if (item.minerLevel && getMinerShopScore(player, MINER_LEVEL_OBJECTIVE) < item.minerLevel) {
-            player.sendMessage(`§c[광부 상점] 전용 광산 티켓은 광부 레벨 ${item.minerLevel} 이상부터 구매할 수 있습니다.`);
-            system.run(() => openMinerBuyShop(player));
+        try {
+            const result = await form.show(player);
+            if (result.canceled || result.selection === undefined) return;
+            const item = buttonRefs[result.selection];
+            if (!item) continue;
+            if (item.minerLevel && getMinerShopScore(player, MINER_LEVEL_OBJECTIVE) < item.minerLevel) {
+                player.sendMessage(`§c[광부 상점] 전용 광산 티켓은 광부 레벨 ${item.minerLevel} 이상부터 구매할 수 있습니다.`);
+                continue;
+            }
+            if (item.dailyLimit && getDailyTicketPurchases(player) >= item.dailyLimit) {
+                player.sendMessage(`§c[광부 상점] 전용 광산 티켓은 하루 ${item.dailyLimit}개까지 구매할 수 있습니다.`);
+                continue;
+            }
+            await openMinerBuyForm(player, item);
+        } catch (error) {
+            console.warn(`[MinerBuyShop] 구매 상점 오류: ${error}`);
             return;
         }
-        if (item.dailyLimit && getDailyTicketPurchases(player) >= item.dailyLimit) {
-            player.sendMessage(`§c[광부 상점] 전용 광산 티켓은 하루 ${item.dailyLimit}개까지 구매할 수 있습니다.`);
-            system.run(() => openMinerBuyShop(player));
-            return;
-        }
-        await openMinerBuyForm(player, item);
-    } catch (error) {
-        console.warn(`[MinerBuyShop] 구매 상점 오류: ${error}`);
     }
 }
 
@@ -724,10 +736,9 @@ async function openMinerBuyForm(player, item) {
     const affordable = Math.floor((getOrCreateObjective(MONEY_OBJECTIVE, "Gold").getScore(player.scoreboardIdentity) ?? 0) / item.price);
     const maxAmount = Math.min(MAX_BUY_AMOUNT, affordable, remainingDaily);
     if (maxAmount <= 0) {
-        player.sendMessage(item.dailyLimit
+        player.sendMessage(item.dailyLimit && remainingDaily <= 0
             ? `§c[광부 상점] 오늘 구매 가능한 수량이 없습니다.`
             : `§c[광부 상점] 골드가 부족합니다. §7필요 골드: §e${item.price.toLocaleString()} G`);
-        system.run(() => openMinerBuyShop(player));
         return;
     }
 
@@ -743,13 +754,11 @@ async function openMinerBuyForm(player, item) {
             .submitButton("구매")
             .show(player);
         if (result.canceled || !result.formValues) {
-            system.run(() => openMinerBuyShop(player));
             return;
         }
         const amount = Math.floor(Number(result.formValues[0]) || 0);
         if (amount <= 0) {
             player.sendMessage("§c[광부 상점] 구매 수량이 올바르지 않습니다.");
-            system.run(() => openMinerBuyShop(player));
             return;
         }
         buyMinerItem(player, item, amount);
@@ -764,18 +773,15 @@ function buyMinerItem(player, item, requestedAmount) {
     const inventory = getInventory(player);
     if (!identity || !inventory || amount <= 0 || amount > MAX_BUY_AMOUNT) {
         player.sendMessage("§c[광부 상점] 구매 요청을 처리할 수 없습니다.");
-        system.run(() => openMinerBuyShop(player));
         return;
     }
     if (item.minerLevel && getMinerShopScore(player, MINER_LEVEL_OBJECTIVE) < item.minerLevel) {
         player.sendMessage(`§c[광부 상점] 광부 레벨 ${item.minerLevel} 이상부터 구매할 수 있습니다.`);
-        system.run(() => openMinerBuyShop(player));
         return;
     }
     const usedToday = item.dailyLimit ? getDailyTicketPurchases(player) : 0;
     if (item.dailyLimit && usedToday + amount > item.dailyLimit) {
         player.sendMessage(`§c[광부 상점] 오늘 남은 구매 가능 수량은 ${Math.max(0, item.dailyLimit - usedToday)}개입니다.`);
-        system.run(() => openMinerBuyShop(player));
         return;
     }
 
@@ -784,7 +790,6 @@ function buyMinerItem(player, item, requestedAmount) {
     const currentMoney = moneyObjective.getScore(identity) ?? 0;
     if (!Number.isSafeInteger(totalPrice) || totalPrice <= 0 || currentMoney < totalPrice) {
         player.sendMessage(`§c[광부 상점] 골드가 부족합니다. §7필요: §e${totalPrice.toLocaleString()} G`);
-        system.run(() => openMinerBuyShop(player));
         return;
     }
 
@@ -808,7 +813,6 @@ function buyMinerItem(player, item, requestedAmount) {
                 .setScore(identity, usedToday + amount);
         }
         player.sendMessage(`§a[구매] §f${item.name} §7x${amount.toLocaleString()} §6-${totalPrice.toLocaleString()}G`);
-        system.run(() => openMinerBuyShop(player));
     } catch (error) {
         for (let slot = 0; slot < snapshot.length; slot++) inventory.setItem(slot, snapshot[slot]);
         try { moneyObjective.setScore(identity, currentMoney); } catch { /* 원래 잔액 보존을 시도 */ }
@@ -816,7 +820,6 @@ function buyMinerItem(player, item, requestedAmount) {
         player.sendMessage(error?.code === "INVENTORY_FULL"
             ? "§c[광부 상점] 인벤토리 공간이 부족합니다. 공간을 확보한 뒤 다시 구매해주세요. 골드는 차감되지 않았습니다."
             : "§c[광부 상점] 구매에 실패했습니다. 골드는 차감되지 않았습니다.");
-        system.run(() => openMinerBuyShop(player));
     }
 }
 
@@ -985,7 +988,12 @@ async function showMinerNpcDialogForm(player) {
 function showMinerLevelUp(player) {
     const identity = player.scoreboardIdentity;
     if (!identity) return;
-    const level = Math.max(1, Math.min(MAX_MINER_LEVEL, Math.floor(getMinerShopScore(player, MINER_LEVEL_OBJECTIVE, 1))));
+    const rawLevel = Math.floor(getMinerShopScore(player, MINER_LEVEL_OBJECTIVE, 0));
+    if (rawLevel < 1) {
+        player.sendMessage("§c승급 실패: 광부 직업을 먼저 해금해주세요.");
+        return;
+    }
+    const level = Math.min(MAX_MINER_LEVEL, rawLevel);
     if (level >= MAX_MINER_LEVEL) {
         player.sendMessage("§c승급 실패: 이미 광부 최고 레벨입니다.");
         return;
@@ -1005,9 +1013,18 @@ function showMinerLevelUp(player) {
         return;
     }
     const levelObjective = getOrCreateObjective(MINER_LEVEL_OBJECTIVE, "Miner Level");
-    ticketObjective.setScore(identity, tickets - requiredTickets);
-    levelObjective.setScore(identity, level + 1);
-    expObjective.setScore(identity, Math.max(0, exp - requiredExp));
+    try {
+        ticketObjective.setScore(identity, tickets - requiredTickets);
+        expObjective.setScore(identity, Math.max(0, exp - requiredExp));
+        levelObjective.setScore(identity, level + 1);
+    } catch (error) {
+        for (const [obj, val] of [[ticketObjective, tickets], [expObjective, exp], [levelObjective, level]]) {
+            try { obj.setScore(identity, val); } catch {}
+        }
+        console.warn(`[MinerShop] 승급 처리 오류: ${error}`);
+        player.sendMessage("§c승급 처리에 실패했습니다. 다시 시도해주세요.");
+        return;
+    }
     player.sendMessage(`§a승급 성공! 광부 레벨이 ${level + 1}(으)로 올랐습니다.`);
 }
 

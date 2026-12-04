@@ -116,4 +116,4 @@ system.runInterval(() => {
       console.warn(`[CurrencyHUD] ${error}`);
     }
   }
-}, 1);
+}, 4);

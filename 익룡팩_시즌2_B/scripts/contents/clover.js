@@ -9,7 +9,7 @@ import { villageManager, showVillageMenu  } from "./village.js";
 import { getQuestBookSnapshot, handleQuestBookAction } from "./quest.js";
 import { showCloverShell } from "./cloverShell.js";
 import { getDisplayName, getVillageName, showChangeNicknameForm } from "../system/namesystem.js";
-import { ARTIFACT_SLOT_COUNT, getArtifactProfileButton, handleArtifactProfileButton } from "./artifact.js";
+import { ARTIFACT_SLOT_COUNT, getArtifactProfileButton, handleArtifactProfileButton, getArtifactBonusStatsText, unequipAllArtifacts } from "./artifact.js";
 import { requestTrade } from "../system/trade.js";
 import { showBags } from "./personalBags.js";
 import { setArmorHidden } from "./armorVisibility.js";
@@ -57,6 +57,7 @@ function getCloverProfileButtons(player) {
         form.button(label, icon);
     }
     appendProfileJobButtons(form, player, getScore);
+    form.button(getArtifactBonusStatsText(player));
     return buttons;
 }
 
@@ -209,6 +210,7 @@ export async function showMainMenu(player, { page = "home", focus = "d0" } = {})
         handleQuestAction: handleQuestBookAction,
         editNickname: showChangeNicknameForm,
         editArtifact: (target, slot) => handleArtifactProfileButton(target, slot),
+        unequipAllArtifacts: (target) => unequipAllArtifacts(target),
         onMenu: selection => handleCloverMenuAction(player, selection),
     });
 }

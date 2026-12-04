@@ -36,6 +36,9 @@ export async function showCloverShell(player, options) {
             } else if (action.type === "artifact") {
                 await options.editArtifact(player, action.slot);
                 page = "profile";
+            } else if (action.type === "unequip_all_artifacts") {
+                await options.unequipAllArtifacts?.(player);
+                page = "profile";
             } else if (action.type === "quest") {
                 options.handleQuestAction(player, action.action);
                 page = "quest";

@@ -1040,8 +1040,75 @@
             }
           ]
         }
+      },
+      {
+        "count_host": {
+          "type": "collection_panel",
+          "collection_name": "form_buttons",
+          "size": [
+            24,
+            24
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 18,
+          "controls": [
+            {
+              "count_slot": {
+                "type": "panel",
+                "collection_index": "$count_index",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "count_label": {
+                      "type": "label",
+                      "text": "#form_button_text",
+                      "localize": false,
+                      "anchor_from": "bottom_right",
+                      "anchor_to": "bottom_right",
+                      "offset": [
+                        -2,
+                        -1
+                      ],
+                      "size": [
+                        "default",
+                        "default"
+                      ],
+                      "font_type": "default",
+                      "font_scale_factor": 0.85,
+                      "text_alignment": "right",
+                      "shadow": true,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "layer": 20,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (#form_button_text = ''))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "$count_index|default": 60
   },
   "grid_sort_option@common.button": {
     "size": [
@@ -1329,47 +1396,56 @@
                                   "controls": [
                                     {
                                       "cell_2@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 2
+                                        "collection_index": 2,
+                                        "$count_index": 60
                                       }
                                     },
                                     {
                                       "cell_3@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 3
+                                        "collection_index": 3,
+                                        "$count_index": 61
                                       }
                                     },
                                     {
                                       "cell_4@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 4
+                                        "collection_index": 4,
+                                        "$count_index": 62
                                       }
                                     },
                                     {
                                       "cell_5@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 5
+                                        "collection_index": 5,
+                                        "$count_index": 63
                                       }
                                     },
                                     {
                                       "cell_6@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 6
+                                        "collection_index": 6,
+                                        "$count_index": 64
                                       }
                                     },
                                     {
                                       "cell_7@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 7
+                                        "collection_index": 7,
+                                        "$count_index": 65
                                       }
                                     },
                                     {
                                       "cell_8@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 8
+                                        "collection_index": 8,
+                                        "$count_index": 66
                                       }
                                     },
                                     {
                                       "cell_9@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 9
+                                        "collection_index": 9,
+                                        "$count_index": 67
                                       }
                                     },
                                     {
                                       "cell_10@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 10
+                                        "collection_index": 10,
+                                        "$count_index": 68
                                       }
                                     }
                                   ]
@@ -1387,47 +1463,56 @@
                                   "controls": [
                                     {
                                       "cell_11@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 11
+                                        "collection_index": 11,
+                                        "$count_index": 69
                                       }
                                     },
                                     {
                                       "cell_12@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 12
+                                        "collection_index": 12,
+                                        "$count_index": 70
                                       }
                                     },
                                     {
                                       "cell_13@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 13
+                                        "collection_index": 13,
+                                        "$count_index": 71
                                       }
                                     },
                                     {
                                       "cell_14@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 14
+                                        "collection_index": 14,
+                                        "$count_index": 72
                                       }
                                     },
                                     {
                                       "cell_15@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 15
+                                        "collection_index": 15,
+                                        "$count_index": 73
                                       }
                                     },
                                     {
                                       "cell_16@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 16
+                                        "collection_index": 16,
+                                        "$count_index": 74
                                       }
                                     },
                                     {
                                       "cell_17@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 17
+                                        "collection_index": 17,
+                                        "$count_index": 75
                                       }
                                     },
                                     {
                                       "cell_18@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 18
+                                        "collection_index": 18,
+                                        "$count_index": 76
                                       }
                                     },
                                     {
                                       "cell_19@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 19
+                                        "collection_index": 19,
+                                        "$count_index": 77
                                       }
                                     }
                                   ]
@@ -1445,47 +1530,56 @@
                                   "controls": [
                                     {
                                       "cell_20@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 20
+                                        "collection_index": 20,
+                                        "$count_index": 78
                                       }
                                     },
                                     {
                                       "cell_21@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 21
+                                        "collection_index": 21,
+                                        "$count_index": 79
                                       }
                                     },
                                     {
                                       "cell_22@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 22
+                                        "collection_index": 22,
+                                        "$count_index": 80
                                       }
                                     },
                                     {
                                       "cell_23@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 23
+                                        "collection_index": 23,
+                                        "$count_index": 81
                                       }
                                     },
                                     {
                                       "cell_24@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 24
+                                        "collection_index": 24,
+                                        "$count_index": 82
                                       }
                                     },
                                     {
                                       "cell_25@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 25
+                                        "collection_index": 25,
+                                        "$count_index": 83
                                       }
                                     },
                                     {
                                       "cell_26@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 26
+                                        "collection_index": 26,
+                                        "$count_index": 84
                                       }
                                     },
                                     {
                                       "cell_27@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 27
+                                        "collection_index": 27,
+                                        "$count_index": 85
                                       }
                                     },
                                     {
                                       "cell_28@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 28
+                                        "collection_index": 28,
+                                        "$count_index": 86
                                       }
                                     }
                                   ]
@@ -1503,47 +1597,56 @@
                                   "controls": [
                                     {
                                       "cell_29@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 29
+                                        "collection_index": 29,
+                                        "$count_index": 87
                                       }
                                     },
                                     {
                                       "cell_30@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 30
+                                        "collection_index": 30,
+                                        "$count_index": 88
                                       }
                                     },
                                     {
                                       "cell_31@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 31
+                                        "collection_index": 31,
+                                        "$count_index": 89
                                       }
                                     },
                                     {
                                       "cell_32@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 32
+                                        "collection_index": 32,
+                                        "$count_index": 90
                                       }
                                     },
                                     {
                                       "cell_33@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 33
+                                        "collection_index": 33,
+                                        "$count_index": 91
                                       }
                                     },
                                     {
                                       "cell_34@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 34
+                                        "collection_index": 34,
+                                        "$count_index": 92
                                       }
                                     },
                                     {
                                       "cell_35@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 35
+                                        "collection_index": 35,
+                                        "$count_index": 93
                                       }
                                     },
                                     {
                                       "cell_36@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 36
+                                        "collection_index": 36,
+                                        "$count_index": 94
                                       }
                                     },
                                     {
                                       "cell_37@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 37
+                                        "collection_index": 37,
+                                        "$count_index": 95
                                       }
                                     }
                                   ]
@@ -1561,47 +1664,56 @@
                                   "controls": [
                                     {
                                       "cell_38@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 38
+                                        "collection_index": 38,
+                                        "$count_index": 96
                                       }
                                     },
                                     {
                                       "cell_39@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 39
+                                        "collection_index": 39,
+                                        "$count_index": 97
                                       }
                                     },
                                     {
                                       "cell_40@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 40
+                                        "collection_index": 40,
+                                        "$count_index": 98
                                       }
                                     },
                                     {
                                       "cell_41@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 41
+                                        "collection_index": 41,
+                                        "$count_index": 99
                                       }
                                     },
                                     {
                                       "cell_42@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 42
+                                        "collection_index": 42,
+                                        "$count_index": 100
                                       }
                                     },
                                     {
                                       "cell_43@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 43
+                                        "collection_index": 43,
+                                        "$count_index": 101
                                       }
                                     },
                                     {
                                       "cell_44@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 44
+                                        "collection_index": 44,
+                                        "$count_index": 102
                                       }
                                     },
                                     {
                                       "cell_45@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 45
+                                        "collection_index": 45,
+                                        "$count_index": 103
                                       }
                                     },
                                     {
                                       "cell_46@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 46
+                                        "collection_index": 46,
+                                        "$count_index": 104
                                       }
                                     }
                                   ]
@@ -1619,47 +1731,56 @@
                                   "controls": [
                                     {
                                       "cell_47@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 47
+                                        "collection_index": 47,
+                                        "$count_index": 105
                                       }
                                     },
                                     {
                                       "cell_48@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 48
+                                        "collection_index": 48,
+                                        "$count_index": 106
                                       }
                                     },
                                     {
                                       "cell_49@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 49
+                                        "collection_index": 49,
+                                        "$count_index": 107
                                       }
                                     },
                                     {
                                       "cell_50@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 50
+                                        "collection_index": 50,
+                                        "$count_index": 108
                                       }
                                     },
                                     {
                                       "cell_51@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 51
+                                        "collection_index": 51,
+                                        "$count_index": 109
                                       }
                                     },
                                     {
                                       "cell_52@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 52
+                                        "collection_index": 52,
+                                        "$count_index": 110
                                       }
                                     },
                                     {
                                       "cell_53@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 53
+                                        "collection_index": 53,
+                                        "$count_index": 111
                                       }
                                     },
                                     {
                                       "cell_54@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 54
+                                        "collection_index": 54,
+                                        "$count_index": 112
                                       }
                                     },
                                     {
                                       "cell_55@pa_user_shop.grid_slot_cell": {
-                                        "collection_index": 55
+                                        "collection_index": 55,
+                                        "$count_index": 113
                                       }
                                     }
                                   ]

@@ -57,7 +57,12 @@
               "tier_promotion": "@pa_tier_promotion.root",
               "user_shop_list": "@pa_user_shop.root",
               "user_shop_grid": "@pa_user_shop.grid_root",
-              "trade": "@pa_trade.root"
+              "trade": "@pa_trade.root",
+              "artifact_detail": "@pa_artifact_detail.root",
+              "artifact_engrave": "@pa_artifact_engrave.root",
+              "artifact_picker": "@pa_artifact_picker.root",
+              "artifact_engrave_success": "@pa_artifact_engrave_fx.success_root",
+              "artifact_engrave_fail": "@pa_artifact_engrave_fx.fail_root"
             }
           },
           "property_bag": {
@@ -120,6 +125,21 @@
             ],
             "#pa_route_pa_trade": [
               "trade"
+            ],
+            "#pa_route_pa_artifact_detail": [
+              "artifact_detail"
+            ],
+            "#pa_route_pa_artifact_engrave": [
+              "artifact_engrave"
+            ],
+            "#pa_route_pa_artifact_picker": [
+              "artifact_picker"
+            ],
+            "#pa_route_pa_artifact_engrave_success": [
+              "artifact_engrave_success"
+            ],
+            "#pa_route_pa_artifact_engrave_fail": [
+              "artifact_engrave_fail"
             ]
           },
           "bindings": [
@@ -287,7 +307,7 @@
       {
         "binding_type": "view",
         "binding_condition": "always",
-        "source_property_name": "(((((#title_text = 'default_title') or (#title_text = 'npc_dialog')) or (#title_text = 'login_intro')) or (#title_text = 'login_main')) or (#title_text = 'pa_tier_promotion'))",
+        "source_property_name": "((((((((((#title_text = 'default_title') or (#title_text = 'npc_dialog')) or (#title_text = 'login_intro')) or (#title_text = 'login_main')) or (#title_text = 'pa_tier_promotion')) or (#title_text = 'pa_artifact_detail')) or (#title_text = 'pa_artifact_engrave')) or (#title_text = 'pa_artifact_picker')) or (#title_text = 'pa_artifact_engrave_success')) or (#title_text = 'pa_artifact_engrave_fail'))",
         "target_property_name": "#system_form"
       },
       {

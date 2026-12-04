@@ -51,6 +51,24 @@ const lastSneakState = new Map(); // playerId -> 직전 프레임 웅크리기 �
 const wasOnElevator = new Map(); // playerId -> 직전 프레임에 엘리베이터 블럭 위에 있었는지
 const availabilityCache = new Map(); // "x_y_z" -> { up, down, tick }
 
+world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  cooldowns.delete(playerId);
+  lastJumpState.delete(playerId);
+  lastSneakState.delete(playerId);
+  wasOnElevator.delete(playerId);
+});
+
+system.runInterval(() => {
+  if (availabilityCache.size === 0) return;
+  const now = system.currentTick;
+  for (const [key, entry] of availabilityCache) {
+    if (now - entry.tick > AVAILABILITY_REFRESH_TICKS * 5) {
+      availabilityCache.delete(key);
+    }
+  }
+  if (availabilityCache.size > 500) availabilityCache.clear();
+}, 600);
+
 function nameKey(x, z) {
   return `elevator_name_${x}_${z}`;
 }

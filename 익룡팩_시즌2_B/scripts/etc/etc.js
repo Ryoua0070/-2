@@ -1504,19 +1504,23 @@ function queueInventorySnapshot(player) {
   system.runTimeout(() => {
     inventorySnapshotPending.delete(player.id);
     savePlayerInventorySnapshot(player);
-  }, 40);
+  }, 200);
 }
 
 world.afterEvents.playerSpawn.subscribe(({ player }) => queueInventorySnapshot(player));
 world.afterEvents.playerInventoryItemChange.subscribe(({ player }) => queueInventorySnapshot(player));
 world.beforeEvents.playerLeave.subscribe(({ player }) => {
+  const playerName = player.name;
   try {
     const snapshot = captureInventorySnapshot(player);
     if (snapshot) system.run(() => {
       try { persistInventorySnapshot(snapshot); }
       catch (error) { console.warn(`[AdminInventory] 퇴장 시 저장 실패: ${error}`); }
+      finally { lastInventorySnapshot.delete(playerName); }
     });
+    else lastInventorySnapshot.delete(playerName);
   } catch (error) {
+    lastInventorySnapshot.delete(playerName);
     console.warn(`[AdminInventory] 퇴장 시 인벤토리 읽기 실패: ${error}`);
   }
 });

@@ -2,6 +2,7 @@ import { EquipmentSlot, GameMode, system, world } from "@minecraft/server";
 import { showNpcDialog } from "../system/npcDialog.js";
 import { VALID_WEAPON_TYPES } from "../contents/constants.js";
 import { tryStartReforge } from "../contents/reforgeSystem.js";
+import { originalSwordType } from "../contents/clockSwordTypes.js";
 
 const BLACKSMITH_NPC_TAG = "npc_blacksmith";
 const PORTRAIT = "textures/items/pamobile/pa_reforge_coin";
@@ -63,7 +64,7 @@ async function showRepairDialog(player) {
     const equipment = player.getComponent("minecraft:equippable");
     const current = equipment?.getEquipment(EquipmentSlot.Mainhand);
     const currentDurability = current?.getComponent("minecraft:durability");
-    if (player.selectedSlotIndex !== slot || current?.typeId !== item.typeId
+    if (player.selectedSlotIndex !== slot || !current || originalSwordType(current.typeId) !== originalSwordType(item.typeId)
         || currentDurability?.damage !== damage) {
         player.sendMessage("§c[대장간] 들고 있는 장비가 바뀌었습니다. 다시 대화해 주세요.");
         return;

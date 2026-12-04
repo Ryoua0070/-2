@@ -118,35 +118,6 @@
         "max_distance": 10.0,
         "soft_distance": 2.0
       },
-      "minecraft:behavior.transport_items": {
-        "priority": 3,
-        "source_container_types": [
-          "minecraft:copper_chest",
-          "minecraft:exposed_copper_chest",
-          "minecraft:oxidized_copper_chest",
-          "minecraft:waxed_copper_chest",
-          "minecraft:waxed_exposed_copper_chest",
-          "minecraft:waxed_oxidized_copper_chest",
-          "minecraft:waxed_weathered_copper_chest",
-          "minecraft:weathered_copper_chest"
-        ],
-        "destination_container_types": [
-          "minecraft:chest",
-          "minecraft:trapped_chest"
-        ],
-        "max_stack_size": 16,
-        "interaction_time": 3,
-        "allow_simultaneous_interaction": false,
-        "search_strategy": "nearest",
-        "search_distance": [
-          32,
-          8
-        ],
-        "max_visited_containers": 10,
-        "initial_cooldown": 3,
-        "idle_cooldown": 7,
-        "place_strategy": "with_matching_or_empty"
-      },
       "minecraft:behavior.take_flower": {
         "priority": 4,
         "filters": {
@@ -178,7 +149,6 @@
       "minecraft:behavior.random_look_around": {
         "priority": 7
       },
-      "minecraft:persistent": {},
       "minecraft:physics": {
         "has_collision": true,
         "has_gravity": true,

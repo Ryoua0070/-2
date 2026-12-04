@@ -76,6 +76,121 @@ export const custom_content = {
 		type: 'item'
 	},
 
+	'pa:artifact02': {
+		texture: 'textures/items/pamobile/pa_artifact02',
+		type: 'item'
+	},
+
+	'pa:artifact03': {
+		texture: 'textures/items/pamobile/pa_artifact03',
+		type: 'item'
+	},
+
+	'pa:artifact04': {
+		texture: 'textures/items/pamobile/pa_artifact04',
+		type: 'item'
+	},
+
+	'pa:artifact05': {
+		texture: 'textures/items/pamobile/pa_artifact05',
+		type: 'item'
+	},
+
+	'pa:artifact06': {
+		texture: 'textures/items/pamobile/pa_artifact06',
+		type: 'item'
+	},
+
+	'pa:artifact08': {
+		texture: 'textures/items/pamobile/pa_artifact08',
+		type: 'item'
+	},
+
+	'pa:artifact09': {
+		texture: 'textures/items/pamobile/pa_artifact09',
+		type: 'item'
+	},
+
+	'pa:artifact10': {
+		texture: 'textures/items/pamobile/pa_artifact10',
+		type: 'item'
+	},
+
+	'pa:prismatic_crystal': {
+		texture: 'textures/items/pa_prismatic_crystal',
+		type: 'item'
+	},
+
+	'pa:dragon_wooden_axe': {
+		texture: 'textures/items/wood_axe',
+		type: 'item'
+	},
+
+	'pa:dragon_stone_axe': {
+		texture: 'textures/items/stone_axe',
+		type: 'item'
+	},
+
+	'pa:dragon_copper_axe': {
+		texture: 'textures/items/copper_axe',
+		type: 'item'
+	},
+
+	'pa:dragon_iron_axe': {
+		texture: 'textures/items/iron_axe',
+		type: 'item'
+	},
+
+	'pa:dragon_golden_axe': {
+		texture: 'textures/items/gold_axe',
+		type: 'item'
+	},
+
+	'pa:dragon_diamond_axe': {
+		texture: 'textures/items/diamond_axe',
+		type: 'item'
+	},
+
+	'pa:dragon_netherite_axe': {
+		texture: 'textures/items/netherite_axe',
+		type: 'item'
+	},
+
+	'pa:moon_wooden_spear': {
+		texture: 'textures/items/wooden_spear',
+		type: 'item'
+	},
+
+	'pa:moon_stone_spear': {
+		texture: 'textures/items/stone_spear',
+		type: 'item'
+	},
+
+	'pa:moon_copper_spear': {
+		texture: 'textures/items/copper_spear',
+		type: 'item'
+	},
+
+	'pa:moon_iron_spear': {
+		texture: 'textures/items/iron_spear',
+		type: 'item'
+	},
+
+	'pa:moon_golden_spear': {
+		texture: 'textures/items/golden_spear',
+		type: 'item'
+	},
+
+	'pa:moon_diamond_spear': {
+		texture: 'textures/items/diamond_spear',
+		type: 'item'
+	},
+
+	'pa:moon_netherite_spear': {
+		texture: 'textures/items/netherite_spear',
+		type: 'item'
+	},
+
 	'pa:invisible_leather_chestplate': {
 		texture: 'textures/items/pamobile/pa_invisible_leather_chestplate',
 		type: 'item'
@@ -118,6 +233,26 @@ export const custom_content = {
 
 	'pa:artifact21': {
 		texture: 'textures/items/pamobile/pa_artifact21',
+		type: 'item'
+	},
+
+	'pa:artifact22': {
+		texture: 'textures/items/pamobile/pa_artifact22',
+		type: 'item'
+	},
+
+	'pa:artifact23': {
+		texture: 'textures/items/pamobile/pa_artifact23',
+		type: 'item'
+	},
+
+	'pa:artifact24': {
+		texture: 'textures/items/pamobile/pa_artifact24',
+		type: 'item'
+	},
+
+	'pa:artifact25': {
+		texture: 'textures/items/pamobile/pa_artifact25',
 		type: 'item'
 	},
 

@@ -24,8 +24,8 @@
       0,
       -8
     ],
-    "$font_size|default": 1,
-    "$font_type|default": "MinecraftRegular",
+    "$font_size|default": 1.2,
+    "$font_type|default": "default",
     "$shadow|default": false,
     "$text_alignment|default": "left",
     "$show_hover_text|default": true,
@@ -381,7 +381,8 @@
                                 "binding_type": "collection_details",
                                 "binding_collection_name": "form_buttons"
                               }
-                            ]
+                            ],
+                            "$font_type": "default"
                           }
                         }
                       ]
@@ -440,7 +441,8 @@
                                 "binding_type": "collection_details",
                                 "binding_collection_name": "form_buttons"
                               }
-                            ]
+                            ],
+                            "$font_type": "default"
                           }
                         }
                       ]
@@ -499,7 +501,8 @@
                                 "binding_type": "collection_details",
                                 "binding_collection_name": "form_buttons"
                               }
-                            ]
+                            ],
+                            "$font_type": "default"
                           }
                         }
                       ]
@@ -558,7 +561,8 @@
                                 "binding_type": "collection_details",
                                 "binding_collection_name": "form_buttons"
                               }
-                            ]
+                            ],
+                            "$font_type": "default"
                           }
                         }
                       ]
@@ -625,7 +629,8 @@
               "binding_type": "collection_details",
               "binding_collection_name": "form_buttons"
             }
-          ]
+          ],
+          "$font_type": "default"
         }
       },
       {
@@ -707,8 +712,8 @@
         "text": {
           "type": "label",
           "text": "#form_button_text",
-          "font_type": "MinecraftRegular",
-          "font_scale_factor": 1.152,
+          "font_type": "default",
+          "font_scale_factor": 1.38,
           "layer": 5,
           "text_alignment": "left",
           "shadow": false,

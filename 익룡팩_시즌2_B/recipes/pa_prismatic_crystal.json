@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pa:prismatic_crystal"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pa:sapphire"
+      },
+      {
+        "item": "pa:opal"
+      },
+      {
+        "item": "pa:ruby"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pa:sapphire"
+      },
+      {
+        "item": "pa:opal"
+      },
+      {
+        "item": "pa:ruby"
+      }
+    ],
+    "result": {
+      "item": "pa:prismatic_crystal",
+      "count": 1
+    }
+  }
+}

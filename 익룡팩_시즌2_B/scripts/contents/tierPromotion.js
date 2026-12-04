@@ -1,6 +1,48 @@
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { TUTORIAL_COMPLETE_TAG, getAdventurerTier, getNextAdventurerTier, normalizeTierLevel } from "./tierConfig.js";
+import {
+    TUTORIAL_COMPLETE_TAG,
+    getAdventurerTier,
+    getNextAdventurerTier,
+    getTierBonusStats,
+    formatTierUnlockBonus,
+    normalizeTierLevel,
+} from "./tierConfig.js";
+
+const BASE_PLAYER_MAX_HEALTH = 20;
+const TIER_HEALTH_EVENTS = new Map([
+    [20, "pa:set_tier_health_20"],
+    [24, "pa:set_tier_health_24"],
+    [28, "pa:set_tier_health_28"],
+    [32, "pa:set_tier_health_32"],
+]);
+
+/** 플레이어의 현재 티어에 맞춰 영구 최대 체력 component_group을 동기화한다. */
+export function syncPlayerTierHealth(player) {
+    if (!player?.isValid) return;
+    const level = getPlayerTierLevel(player);
+    const targetMax = BASE_PLAYER_MAX_HEALTH + getTierBonusStats(level).maxHealth;
+    const eventName = TIER_HEALTH_EVENTS.get(targetMax);
+    if (!eventName) return;
+
+    const health = player.getComponent("minecraft:health");
+    if (!health) return;
+
+    const prevBaseMax = Math.round(health.defaultValue ?? BASE_PLAYER_MAX_HEALTH);
+    if (prevBaseMax === targetMax) return;
+
+    const prevCurrent = health.currentValue;
+    try {
+        player.triggerEvent(eventName);
+        if (Number.isFinite(prevCurrent) && prevCurrent > 0) {
+            const delta = Math.max(0, targetMax - prevBaseMax);
+            const restored = Math.min(prevCurrent + delta, health.effectiveMax ?? targetMax);
+            health.setCurrentValue(restored);
+        }
+    } catch (error) {
+        console.warn(`[TierPromotion] 최대 체력 동기화 실패: ${error}`);
+    }
+}
 
 const MAX_SCORE = 2147483647;
 const activePlayers = new Set();
@@ -83,7 +125,13 @@ export function tryPromoteTier(player, expectedLevel) {
         console.warn(`[TierPromotion] 승급 실패: ${error}`);
         return failure("처리에 실패했습니다. 다시 신청해 주세요.");
     }
-    return { success: true, message: `§a[티어 승급] ${next.name} 티어로 승급했습니다 !${rewardTickets ? " 직업 확장 티켓 2장을 받았습니다." : ""}` };
+    syncPlayerTierHealth(player);
+    const bonusText = formatTierUnlockBonus(next);
+    const extraParts = [];
+    if (rewardTickets) extraParts.push(`직업 확장 티켓 ${rewardTickets}장`);
+    if (bonusText) extraParts.push(bonusText);
+    const extraSuffix = extraParts.length > 0 ? ` (${extraParts.join(" · ")})` : "";
+    return { success: true, message: `§a[티어 승급] ${next.name} 티어로 승급했습니다 !${extraSuffix}` };
 }
 
 const CHECK_OK_ICON = "textures/ui/pa_tier_promotion/check_ok";
@@ -150,7 +198,11 @@ export async function showTierPromotion(player) {
             if (entry) form.button(entry.text, entry.ok ? CHECK_OK_ICON : CHECK_NO_ICON);
             else form.button("");
         }
-        form.button(next.unlockTickets ? `승급 보상: 직업 확장 티켓 ${next.unlockTickets}장` : "");
+        const rewardParts = [];
+        if (next.unlockTickets) rewardParts.push(`직업 확장 티켓 ${next.unlockTickets}장`);
+        const bonusText = formatTierUnlockBonus(next);
+        if (bonusText) rewardParts.push(bonusText);
+        form.button(rewardParts.length > 0 ? `승급 보상: ${rewardParts.join(" · ")}` : "");
         form.button("제출하고 승급하기");
         form.button("다음에 올게요");
         const result = await form.show(player);
@@ -169,8 +221,16 @@ function initializeTier(player) {
     if (!player.isValid) return;
     const objective = world.scoreboard.getObjective("Level") ?? world.scoreboard.addObjective("Level", "Level");
     if ((objective.getScore(player) ?? 0) < 1) objective.setScore(player, 1);
+    syncPlayerTierHealth(player);
 }
 world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
-    if (initialSpawn) system.run(() => initializeTier(player));
+    if (initialSpawn) {
+        system.run(() => initializeTier(player));
+    } else {
+        system.run(() => syncPlayerTierHealth(player));
+    }
 });
 system.run(() => { for (const player of world.getPlayers()) initializeTier(player); });
+system.runInterval(() => {
+    for (const player of world.getPlayers()) syncPlayerTierHealth(player);
+}, 20);

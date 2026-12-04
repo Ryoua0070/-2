@@ -1,8 +1,9 @@
 import { buildQuestBookPayload, QUEST_BOOK_BUTTON_COUNT } from "./questBookProtocol.js";
 
 export const CLOVER_MENU_COUNT = 8;
-export const CLOVER_PROFILE_COUNT = 48;
+export const CLOVER_PROFILE_COUNT = 49;
 export const CLOVER_PROFILE_RETURN_INDEX = CLOVER_PROFILE_COUNT;
+export const CLOVER_PROFILE_UNEQUIP_ALL_INDEX = CLOVER_PROFILE_RETURN_INDEX + 1;
 export const CLOVER_QUEST_RETURN_INDEX = QUEST_BOOK_BUTTON_COUNT;
 
 const FOCUS = new Set(["d0", "d1", "d2", "d3", "d4", "m0", "m1", "w0", "w1", "w2", "w3", "w4"]);
@@ -28,10 +29,11 @@ export function buildCloverHomePayload(isAdmin) {
 
 export function buildCloverProfilePayload(profileButtons) {
     if (profileButtons.length !== CLOVER_PROFILE_COUNT) throw Error(`Clover profile requires ${CLOVER_PROFILE_COUNT} data slots.`);
-    const buttons = [...profileButtons, { text: " " }];
+    const buttons = [...profileButtons, { text: " " }, { text: "전체 해제" }];
     const actions = new Map([
         [2, { type: "nickname" }],
         [CLOVER_PROFILE_RETURN_INDEX, { type: "page", page: "home" }],
+        [CLOVER_PROFILE_UNEQUIP_ALL_INDEX, { type: "unequip_all_artifacts" }],
     ]);
     for (let slot = 1; slot <= 3; slot++) actions.set(4 + slot, { type: "artifact", slot });
     return { title: "clover_profile", buttons, actions };

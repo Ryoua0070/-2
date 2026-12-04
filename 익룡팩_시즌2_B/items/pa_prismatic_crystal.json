@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pa:prismatic_crystal",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pa:prismatic_crystal",
+      "minecraft:display_name": {
+        "value": "오색빛 결정"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

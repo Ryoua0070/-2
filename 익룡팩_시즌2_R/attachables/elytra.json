@@ -67,45 +67,47 @@
         "parent_setup": "variable.chest_layer_visible = 0.0;",
         "animate": [
           {
-            "default_controller": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) < 8"
+            "default_controller": "variable.elytra_skin < 8"
           },
           {
-            "golden_clock_tick": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 8"
+            "golden_clock_tick": "variable.elytra_skin == 8"
           },
           {
-            "midnight_silver_controller": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 9"
+            "midnight_silver_controller": "variable.elytra_skin == 9"
           },
           {
-            "opal_controller": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 10"
+            "opal_controller": "variable.elytra_skin == 10"
           },
           {
-            "golden_clock_boost": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 8"
+            "golden_clock_boost": "variable.elytra_skin == 8"
           },
           {
-            "crescent_moon_idle": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 11"
+            "crescent_moon_idle": "variable.elytra_skin == 11"
           },
           {
-            "crescent_moon_spin": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 11"
+            "crescent_moon_spin": "variable.elytra_skin == 11"
           },
           {
-            "void_dragon_idle": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 12"
+            "void_dragon_idle": "variable.elytra_skin == 12"
           }
         ],
         "pre_animation": [
-          "variable.opal_blend = math.clamp((variable.opal_blend ?? 0.0) + (query.is_gliding ? 1.0 : -1.0) * query.delta_time / 0.5, 0.0, 1.0);",
-          "variable.opal_ease = variable.opal_blend * variable.opal_blend * (3.0 - 2.0 * variable.opal_blend);",
-          "variable.opal_phase = math.mod((variable.opal_phase ?? 0.0) + query.delta_time * (216.0 + 540.0 * variable.opal_ease), 360.0);",
-          "variable.clock_boost_serial = query.has_property('pa:clock_boost_serial') ? query.property('pa:clock_boost_serial') : 0;",
+          "variable.elytra_skin = query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0;",
+          "variable.opal_blend = variable.elytra_skin == 10 ? math.clamp((variable.opal_blend ?? 0.0) + (query.is_gliding ? 1.0 : -1.0) * query.delta_time / 0.5, 0.0, 1.0) : 0.0;",
+          "variable.opal_ease = variable.elytra_skin == 10 ? variable.opal_blend * variable.opal_blend * (3.0 - 2.0 * variable.opal_blend) : 0.0;",
+          "variable.opal_phase = variable.elytra_skin == 10 ? math.mod((variable.opal_phase ?? 0.0) + query.delta_time * (216.0 + 540.0 * variable.opal_ease), 360.0) : 0.0;",
+          "variable.clock_boost_serial = (variable.elytra_skin == 8 || variable.elytra_skin == 11) ? (query.has_property('pa:clock_boost_serial') ? query.property('pa:clock_boost_serial') : 0) : variable.clock_boost_seen;",
           "variable.clock_boost_changed = variable.clock_boost_serial != variable.clock_boost_seen;",
-          "variable.clock_boost_base = variable.clock_boost_changed ? math.mod(variable.clock_boost_angle, 360.0) : variable.clock_boost_base;",
-          "variable.clock_boost_time = variable.clock_boost_changed ? 0.0 : math.min(1.6, variable.clock_boost_time + query.delta_time);",
+          "variable.clock_boost_base = variable.elytra_skin == 8 ? (variable.clock_boost_changed ? math.mod(variable.clock_boost_angle, 360.0) : variable.clock_boost_base) : variable.clock_boost_base;",
+          "variable.clock_boost_time = variable.elytra_skin == 8 ? (variable.clock_boost_changed ? 0.0 : math.min(1.6, variable.clock_boost_time + query.delta_time)) : variable.clock_boost_time;",
           "variable.clock_boost_seen = variable.clock_boost_serial;",
-          "variable.clock_boost_angle = variable.clock_boost_base + 720.0 * (1.0 - math.pow(1.0 - variable.clock_boost_time / 1.6, 3.0));",
-          "variable.moon_spin_base = variable.clock_boost_changed ? math.mod(variable.moon_spin_angle, 360.0) : variable.moon_spin_base;",
-          "variable.moon_spin_time = variable.clock_boost_changed ? 0.0 : math.min(2.2, variable.moon_spin_time + query.delta_time);",
-          "variable.moon_spin_angle = variable.moon_spin_base + 1080.0 * (1.0 - math.pow(1.0 - variable.moon_spin_time / 2.2, 4.0));"
+          "variable.clock_boost_angle = variable.elytra_skin == 8 ? (variable.clock_boost_base + 720.0 * (1.0 - math.pow(1.0 - variable.clock_boost_time / 1.6, 3.0))) : variable.clock_boost_angle;",
+          "variable.moon_spin_base = variable.elytra_skin == 11 ? (variable.clock_boost_changed ? math.mod(variable.moon_spin_angle, 360.0) : variable.moon_spin_base) : variable.moon_spin_base;",
+          "variable.moon_spin_time = variable.elytra_skin == 11 ? (variable.clock_boost_changed ? 0.0 : math.min(2.2, variable.moon_spin_time + query.delta_time)) : variable.moon_spin_time;",
+          "variable.moon_spin_angle = variable.elytra_skin == 11 ? (variable.moon_spin_base + 1080.0 * (1.0 - math.pow(1.0 - variable.moon_spin_time / 2.2, 4.0))) : variable.moon_spin_angle;"
         ],
         "initialize": [
+          "variable.elytra_skin = 0;",
           "variable.clock_boost_seen = query.has_property('pa:clock_boost_serial') ? query.property('pa:clock_boost_serial') : 0;",
           "variable.clock_boost_time = 1.6;",
           "variable.clock_boost_base = 0.0;",
@@ -117,22 +119,22 @@
       },
       "render_controllers": [
         {
-          "controller.render.estex_elytra_skins": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) < 8"
+          "controller.render.estex_elytra_skins": "variable.elytra_skin < 8"
         },
         {
-          "controller.render.pa_golden_clock_elytra": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 8"
+          "controller.render.pa_golden_clock_elytra": "variable.elytra_skin == 8"
         },
         {
-          "controller.render.pa_midnight_silver": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 9"
+          "controller.render.pa_midnight_silver": "variable.elytra_skin == 9"
         },
         {
-          "controller.render.opal_angel.wings": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 10"
+          "controller.render.opal_angel.wings": "variable.elytra_skin == 10"
         },
         {
-          "controller.render.pa_crescent_moon_elytra": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 11"
+          "controller.render.pa_crescent_moon_elytra": "variable.elytra_skin == 11"
         },
         {
-          "controller.render.pa_void_dragon_elytra": "(query.has_property('estex:elytra_skin_index') ? query.property('estex:elytra_skin_index') : 0) == 12"
+          "controller.render.pa_void_dragon_elytra": "variable.elytra_skin == 12"
         }
       ]
     }

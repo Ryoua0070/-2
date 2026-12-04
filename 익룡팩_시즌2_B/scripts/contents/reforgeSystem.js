@@ -36,6 +36,10 @@ const MONEY_OBJECTIVE = "Money";
  */
 function tryPayReforgeCost(player) {
   const inventory = player.getComponent("minecraft:inventory")?.container;
+  if (!inventory) {
+    player.sendMessage("§c[재조정] 인벤토리 정보를 확인할 수 없습니다.");
+    return false;
+  }
   const moneyObjective = world.scoreboard.getObjective(MONEY_OBJECTIVE);
   const currentMoney = moneyObjective?.getScore(player) ?? 0;
 
@@ -49,8 +53,12 @@ function tryPayReforgeCost(player) {
     }
   }
 
-  if (coinSlotIndex === -1 || currentMoney < REFORGE_COST_MONEY) {
-    player.sendMessage("§c[재조정] 재화 또는 재료가 부족합니다.");
+  if (coinSlotIndex === -1) {
+    player.sendMessage("§c[재조정] 빛나는 강화 코인이 부족합니다.");
+    return false;
+  }
+  if (currentMoney < REFORGE_COST_MONEY) {
+    player.sendMessage(`§c[재조정] 골드가 부족합니다. (필요: ${REFORGE_COST_MONEY.toLocaleString()} G)`);
     return false;
   }
 
@@ -74,10 +82,14 @@ function refundReforgeCost(player) {
   const inventory = player.getComponent("minecraft:inventory")?.container;
   const moneyObjective = world.scoreboard.getObjective(MONEY_OBJECTIVE);
 
-  inventory?.addItem(new ItemStack(REFORGE_COST_ITEM, REFORGE_COST_ITEM_AMOUNT));
+  const coinStack = new ItemStack(REFORGE_COST_ITEM, REFORGE_COST_ITEM_AMOUNT);
+  const leftover = inventory?.addItem(coinStack);
+  if (leftover || !inventory) {
+    try { player.dimension.spawnItem(leftover ?? coinStack, player.location); } catch {}
+  }
 
   const currentMoney = moneyObjective?.getScore(player) ?? 0;
-  moneyObjective?.setScore(player, currentMoney + REFORGE_COST_MONEY);
+  moneyObjective?.setScore(player, Math.min(2147483647, currentMoney + REFORGE_COST_MONEY));
 
   player.sendMessage("§7[재조정] 소모된 재화 및 재료를 반환합니다.");
 }
@@ -96,12 +108,13 @@ function refundReforgeCost(player) {
  * }
  */
 const activeReforges = new Map();
+const pendingReforgeConfirms = new Set();
 
 /**
  * 재조정 시도 진입점 - 태그 감지 루프에서 호출
  */
 export async function tryStartReforge(player) {
-  if (activeReforges.has(player.id)) return;
+  if (activeReforges.has(player.id) || pendingReforgeConfirms.has(player.id)) return;
 
   const equippable = player.getComponent("minecraft:equippable");
   const weapon = equippable?.getEquipment(EquipmentSlot.Mainhand);
@@ -116,19 +129,33 @@ export async function tryStartReforge(player) {
   const existingCDM = weapon.getDynamicProperty(DP_WEAPON_CDM) ?? 0;
   const existingAttempts = weapon.getDynamicProperty(DP_WEAPON_ATTEMPTS) ?? 0;
 
+  let targetWeapon = weapon;
   if (existingAttempts > 0) {
-    const confirmed = await showReforgeConfirm(player, existingCR, existingCDM, existingAttempts);
-    if (!confirmed) {
-      player.sendMessage("§7[재조정] 취소되었습니다.");
+    pendingReforgeConfirms.add(player.id);
+    let confirmed = false;
+    try {
+      confirmed = await showReforgeConfirm(player, existingCR, existingCDM, existingAttempts);
+    } finally {
+      pendingReforgeConfirms.delete(player.id);
+    }
+    if (!confirmed || !player.isValid) {
+      if (player.isValid) player.sendMessage("§7[재조정] 취소되었습니다.");
       return; // 재화 손 안 댐
     }
+    const latestWeapon = player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
+    if (!latestWeapon || originalSwordType(latestWeapon.typeId) !== originalSwordType(weapon.typeId)) {
+      player.sendMessage("§c[재조정] 확인 중 무기가 변경되어 취소되었습니다.");
+      return;
+    }
+    targetWeapon = latestWeapon;
   }
 
+  if (activeReforges.has(player.id)) return;
   if (!tryPayReforgeCost(player)) {
     return;
   }
 
-  startReforgeSequence(player, weapon);
+  startReforgeSequence(player, targetWeapon);
 }
 
 /**
@@ -141,8 +168,8 @@ async function showReforgeConfirm(player, cr, cdm, attempts) {
     .body(
       `§f해당 아이템은 이미 강화된 상태입니다. 재조정 하시겠습니까?\n\n` +
       `§7--현재 스탯--\n` +
-      `§b치명타 확률 §f- ${cr}%%\n` +
-      `§c치명타 피해 §f- ${cdm}%%\n\n` +
+      `§b치명타 확률 §f- ${cr}%\n` +
+      `§c치명타 피해 §f- ${cdm}%\n\n` +
       `§7( 총 시도 횟수 : ${attempts}번 )\n\n\n`
     )
     .button("재조정 하기")
@@ -219,9 +246,16 @@ function runReforgeSteps(player, state) {
       return;
     }
 
-    // 무기가 여전히 메인핸드에 있는지 매 스텝 검증
+    // 무기가 여전히 메인핸드에 있는지 매 스텝 검증 (이미 스텝이 진행된 후 이탈 시 무료 리롤 방지 위해 환불 안 함)
     if (!isWeaponStillEquipped(player, state)) {
-      abortReforge(player, state, "§c[재조정] 무기가 이동되어 강화가 취소되었습니다.");
+      abortReforge(
+        player,
+        state,
+        stepIndex > 0
+          ? "§c[재조정] 진행 중 무기가 이동되어 강화가 취소되었습니다. (진행된 강화 비용은 반환되지 않습니다.)"
+          : "§c[재조정] 무기가 이동되어 강화가 취소되었습니다.",
+        stepIndex === 0
+      );
       return;
     }
 
@@ -231,11 +265,11 @@ function runReforgeSteps(player, state) {
     if (type === "CR") {
       const value = weightedRandom(CR_TABLE);
       crTotal += value;
-      resultText = `§b치명타 확률 §f+${value}%%`;
+      resultText = `§b치명타 확률 §f+${value}%`;
     } else {
       const value = weightedRandom(CDM_TABLE);
       cdmTotal += value;
-      resultText = `§c치명타 피해 §f+${value}%%`;
+      resultText = `§c치명타 피해 §f+${value}%`;
     }
 
     // 연출: totem_particle
@@ -285,9 +319,9 @@ function finishReforge(player, state, crTotal, cdmTotal) {
     equippable.setEquipment(EquipmentSlot.Mainhand, weapon);
 
     player.sendMessage(
-      `§a[재조정] 완료! 
-§e치명타 확률 : §7+${crTotal}%% §f
-§e치명타 피해 :§7 +${cdmTotal}%%`
+      `§a[재조정] 완료!
+§b치명타 확률 : §7+${crTotal}% §f
+§c치명타 피해 : §7+${cdmTotal}%`
     );
   } else {
     player.sendMessage("§c[재조정] 무기 정보를 확인할 수 없어 결과가 적용되지 않았습니다.");
@@ -299,12 +333,14 @@ function finishReforge(player, state, crTotal, cdmTotal) {
 /**
  * 강화 중단 (예외/이탈 발생 시)
  */
-function abortReforge(player, state, message) {
+function abortReforge(player, state, message, shouldRefund = true) {
   state.aborted = true;
   if (player.isValid && message) {
     player.sendMessage(message);
   }
-  refundReforgeCost(player); // 실패로 간주 시 재화/재료 반환 (비용이 유연하므로 큰 타격 없음)
+  if (shouldRefund) {
+    refundReforgeCost(player);
+  }
   cleanupReforgeState(player, state);
 }
 

@@ -1,0 +1,610 @@
+{
+  "namespace": "pa_artifact_engrave",
+
+  "popup_offset": {
+    "anim_type": "offset",
+    "easing": "out_back",
+    "duration": 0.22,
+    "from": [0, 14],
+    "to": [0, 0]
+  },
+
+  "close_button_face": {
+    "$close_tex|default": "textures/ui/pa_exchange/close_idle",
+    "type": "image",
+    "texture": "$close_tex",
+    "bilinear": false,
+    "size": ["100%", "100%"]
+  },
+
+  "engrave_btn_face": {
+    "$btn_tex|default": "textures/ui/pa_exchange/btn_primary",
+    "type": "image",
+    "texture": "$btn_tex",
+    "bilinear": false,
+    "size": ["100%", "100%"],
+    "layer": 1,
+    "controls": [
+      {
+        "label": {
+          "type": "label",
+          "text": "#form_button_text",
+          "localize": false,
+          "size": ["100% - 8px", "default"],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "font_type": "default",
+          "font_scale_factor": 1.1,
+          "text_alignment": "center",
+          "shadow": true,
+          "color": [1, 0.96, 0.86],
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "side_box_face": {
+    "$slot_tex|default": "textures/ui/pa_exchange/frame_bg",
+    "type": "image",
+    "texture": "$slot_tex",
+    "bilinear": false,
+    "size": ["100%", "100%"],
+    "layer": 1
+  },
+
+  "square_item_slot": {
+    "$slot_index|default": 2,
+    "type": "panel",
+    "collection_index": "$slot_index",
+    "size": ["100%y", "22%"],
+    "layer": 15,
+    "controls": [
+      {
+        "hit@common.button": {
+          "$focus_enabled": false,
+          "$pressed_button_name": "button.form_button_click",
+          "size": ["100%", "100%"],
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "default@pa_artifact_engrave.side_box_face": {
+                "$slot_tex": "textures/ui/pa_exchange/frame_bg"
+              }
+            },
+            {
+              "hover@pa_artifact_engrave.side_box_face": {
+                "$slot_tex": "textures/ui/pa_exchange/tab_selected"
+              }
+            },
+            {
+              "pressed@pa_artifact_engrave.side_box_face": {
+                "$slot_tex": "textures/ui/pa_exchange/tab_idle"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "plus_hint": {
+          "type": "label",
+          "text": "+",
+          "localize": false,
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "font_type": "default",
+          "font_scale_factor": 1.4,
+          "color": [0.62, 0.58, 0.52],
+          "layer": 4,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_texture = '') or (#form_button_texture = 'loading'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "slot_icon": {
+          "type": "image",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": ["72%", "72%"],
+          "keep_ratio": true,
+          "bilinear": false,
+          "layer": 6,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "count_badge": {
+          "type": "label",
+          "text": "#form_button_text",
+          "localize": false,
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [-4, -3],
+          "size": ["default", "default"],
+          "font_type": "default",
+          "font_scale_factor": 1,
+          "text_alignment": "right",
+          "shadow": true,
+          "color": [1, 0.96, 0.86],
+          "layer": 8,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#form_button_text = ''))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "catalyst_extra_slot": {
+    "$extra_index|default": 5,
+    "type": "panel",
+    "collection_index": "$extra_index",
+    "size": ["100%y", "10%"],
+    "layer": 15,
+    "bindings": [
+      {
+        "binding_name": "#form_button_texture",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#form_button_texture = '') or (#form_button_texture = 'loading')))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "hit@common.button": {
+          "$focus_enabled": false,
+          "$pressed_button_name": "button.form_button_click",
+          "size": ["100%", "100%"],
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "default@pa_artifact_engrave.side_box_face": {
+                "$slot_tex": "textures/ui/pa_exchange/frame_bg"
+              }
+            },
+            {
+              "hover@pa_artifact_engrave.side_box_face": {
+                "$slot_tex": "textures/ui/pa_exchange/tab_selected"
+              }
+            },
+            {
+              "pressed@pa_artifact_engrave.side_box_face": {
+                "$slot_tex": "textures/ui/pa_exchange/tab_idle"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "extra_icon": {
+          "type": "image",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": ["72%", "72%"],
+          "keep_ratio": true,
+          "bilinear": false,
+          "layer": 6,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "root": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "layer": 10,
+    "controls": [
+      {
+        "dim_bg": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [0, 0, 0],
+          "alpha": 0.62,
+          "size": ["100%", "100%"],
+          "layer": 1
+        }
+      },
+      {
+        "stage": {
+          "type": "collection_panel",
+          "collection_name": "form_buttons",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": ["172%y", "86%"],
+          "max_size": ["94%", "94%"],
+          "min_size": [320, 200],
+          "anims": ["@pa_artifact_engrave.popup_offset"],
+          "layer": 5,
+          "controls": [
+            {
+              "close_btn@common.button": {
+                "$focus_enabled": false,
+                "$pressed_button_name": "button.menu_exit",
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [-4, 4],
+                "size": [16, 16],
+                "layer": 40,
+                "controls": [
+                  {
+                    "default@pa_artifact_engrave.close_button_face": {
+                      "$close_tex": "textures/ui/pa_exchange/close_idle"
+                    }
+                  },
+                  {
+                    "hover@pa_artifact_engrave.close_button_face": {
+                      "$close_tex": "textures/ui/pa_exchange/close_hover"
+                    }
+                  },
+                  {
+                    "pressed@pa_artifact_engrave.close_button_face": {
+                      "$close_tex": "textures/ui/pa_exchange/close_hover"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "title_slot": {
+                "type": "panel",
+                "collection_index": 0,
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, "1%"],
+                "size": ["80%", "9%"],
+                "layer": 15,
+                "controls": [
+                  {
+                    "title_label": {
+                      "type": "label",
+                      "text": "#form_button_text",
+                      "localize": false,
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": ["100%", "default"],
+                      "font_type": "default",
+                      "font_scale_factor": 1.15,
+                      "text_alignment": "center",
+                      "shadow": true,
+                      "color": [1, 0.96, 0.86],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "magic_circle": {
+                "type": "image",
+                "texture": "textures/ui/pa_artifact/magic_circle",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-9%"],
+                "size": ["100%y", "68%"],
+                "keep_ratio": true,
+                "bilinear": true,
+                "layer": 2
+              }
+            },
+            {
+              "line_left": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [0.98, 0.80, 0.40],
+                "alpha": 0.72,
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": ["25%", "-9%"],
+                "size": ["17%", 2],
+                "layer": 4
+              }
+            },
+            {
+              "line_right": {
+                "type": "image",
+                "texture": "textures/ui/White",
+                "color": [0.98, 0.80, 0.40],
+                "alpha": 0.72,
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": ["-25%", "-9%"],
+                "size": ["17%", 2],
+                "layer": 4
+              }
+            },
+            {
+              "center_artifact": {
+                "type": "panel",
+                "collection_index": 0,
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-9%"],
+                "size": ["100%y", "22%"],
+                "layer": 12,
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": ["100%", "100%"],
+                      "keep_ratio": true,
+                      "bilinear": false,
+                      "layer": 5,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "material_slot@pa_artifact_engrave.square_item_slot": {
+                "$slot_index": 2,
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "offset": ["12%", "-9%"]
+              }
+            },
+            {
+              "catalyst_slot@pa_artifact_engrave.square_item_slot": {
+                "$slot_index": 3,
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": ["-12%", "-9%"]
+              }
+            },
+            {
+              "catalyst_extra_1@pa_artifact_engrave.catalyst_extra_slot": {
+                "$extra_index": 5,
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": ["-5%", "-14.8%"]
+              }
+            },
+            {
+              "catalyst_extra_2@pa_artifact_engrave.catalyst_extra_slot": {
+                "$extra_index": 6,
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "offset": ["-5%", "-3.2%"]
+              }
+            },
+            {
+              "chance_slot": {
+                "type": "panel",
+                "collection_index": 1,
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, "-15%"],
+                "size": ["76%", "8%"],
+                "layer": 15,
+                "controls": [
+                  {
+                    "chance_label": {
+                      "type": "label",
+                      "text": "#form_button_text",
+                      "localize": false,
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": ["100%", "default"],
+                      "font_type": "default",
+                      "font_scale_factor": 1.1,
+                      "text_alignment": "center",
+                      "shadow": true,
+                      "color": [1, 1, 1],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "engrave_btn_slot": {
+                "type": "panel",
+                "collection_index": 4,
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, "-2%"],
+                "size": ["36%", "11%"],
+                "layer": 20,
+                "controls": [
+                  {
+                    "active_btn@common.button": {
+                      "$focus_enabled": false,
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": ["100%", "100%"],
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text = '각인하기')",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default@pa_artifact_engrave.engrave_btn_face": {
+                            "$btn_tex": "textures/ui/pa_exchange/btn_primary"
+                          }
+                        },
+                        {
+                          "hover@pa_artifact_engrave.engrave_btn_face": {
+                            "$btn_tex": "textures/ui/pa_exchange/btn_primary_hover"
+                          }
+                        },
+                        {
+                          "pressed@pa_artifact_engrave.engrave_btn_face": {
+                            "$btn_tex": "textures/ui/pa_exchange/btn_primary_pressed"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "disabled_plate": {
+                      "type": "image",
+                      "texture": "textures/ui/pa_exchange/tab_idle",
+                      "grayscale": true,
+                      "alpha": 0.72,
+                      "bilinear": false,
+                      "size": ["100%", "100%"],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (#form_button_text = '각인하기'))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "disabled_label": {
+                            "type": "label",
+                            "text": "#form_button_text",
+                            "localize": false,
+                            "size": ["100% - 8px", "default"],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "font_type": "default",
+                            "font_scale_factor": 1.05,
+                            "text_alignment": "center",
+                            "shadow": false,
+                            "color": [0.62, 0.62, 0.62],
+                            "layer": 5,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

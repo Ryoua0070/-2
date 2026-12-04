@@ -1,0 +1,816 @@
+{
+  "namespace": "pa_artifact_engrave_fx",
+  "anim_left_converge": {
+    "anim_type": "offset",
+    "from": [
+      "-32%",
+      "-9%"
+    ],
+    "to": [
+      0,
+      "-9%"
+    ],
+    "duration": 0.72,
+    "easing": "in_cubic"
+  },
+  "anim_right_converge": {
+    "anim_type": "offset",
+    "from": [
+      "32%",
+      "-9%"
+    ],
+    "to": [
+      0,
+      "-9%"
+    ],
+    "duration": 0.72,
+    "easing": "in_cubic"
+  },
+  "anim_converge_alpha_hold": {
+    "anim_type": "alpha",
+    "from": 1,
+    "to": 1,
+    "duration": 0.66,
+    "next": "@pa_artifact_engrave_fx.anim_converge_alpha_out"
+  },
+  "anim_converge_alpha_out": {
+    "anim_type": "alpha",
+    "from": 1,
+    "to": 0,
+    "duration": 0.12,
+    "easing": "out_quad"
+  },
+  "anim_flash_wait": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 0,
+    "duration": 0.68,
+    "next": "@pa_artifact_engrave_fx.anim_flash_in"
+  },
+  "anim_flash_in": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 0.92,
+    "duration": 0.1,
+    "easing": "out_quad",
+    "next": "@pa_artifact_engrave_fx.anim_flash_out"
+  },
+  "anim_flash_out": {
+    "anim_type": "alpha",
+    "from": 0.92,
+    "to": 0,
+    "duration": 0.48,
+    "easing": "out_cubic"
+  },
+  "anim_success_pop_wait": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      "-9%"
+    ],
+    "to": [
+      0,
+      "-9%"
+    ],
+    "duration": 0.74,
+    "next": "@pa_artifact_engrave_fx.anim_success_pop_up"
+  },
+  "anim_success_pop_up": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      "-9%"
+    ],
+    "to": [
+      0,
+      "-14%"
+    ],
+    "duration": 0.16,
+    "easing": "out_quad",
+    "next": "@pa_artifact_engrave_fx.anim_success_pop_settle"
+  },
+  "anim_success_pop_settle": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      "-14%"
+    ],
+    "to": [
+      0,
+      "-9%"
+    ],
+    "duration": 0.24,
+    "easing": "out_back"
+  },
+  "anim_fail_shake_wait": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      "-9%"
+    ],
+    "to": [
+      0,
+      "-9%"
+    ],
+    "duration": 0.74,
+    "next": "@pa_artifact_engrave_fx.anim_fail_shake_1"
+  },
+  "anim_fail_shake_1": {
+    "anim_type": "offset",
+    "from": [
+      0,
+      "-9%"
+    ],
+    "to": [
+      -9,
+      "-9%"
+    ],
+    "duration": 0.06,
+    "next": "@pa_artifact_engrave_fx.anim_fail_shake_2"
+  },
+  "anim_fail_shake_2": {
+    "anim_type": "offset",
+    "from": [
+      -9,
+      "-9%"
+    ],
+    "to": [
+      9,
+      "-9%"
+    ],
+    "duration": 0.07,
+    "next": "@pa_artifact_engrave_fx.anim_fail_shake_3"
+  },
+  "anim_fail_shake_3": {
+    "anim_type": "offset",
+    "from": [
+      9,
+      "-9%"
+    ],
+    "to": [
+      -6,
+      "-9%"
+    ],
+    "duration": 0.07,
+    "next": "@pa_artifact_engrave_fx.anim_fail_shake_4"
+  },
+  "anim_fail_shake_4": {
+    "anim_type": "offset",
+    "from": [
+      -6,
+      "-9%"
+    ],
+    "to": [
+      5,
+      "-9%"
+    ],
+    "duration": 0.07,
+    "next": "@pa_artifact_engrave_fx.anim_fail_shake_5"
+  },
+  "anim_fail_shake_5": {
+    "anim_type": "offset",
+    "from": [
+      5,
+      "-9%"
+    ],
+    "to": [
+      0,
+      "-9%"
+    ],
+    "duration": 0.08
+  },
+  "anim_circle_fail_wait": {
+    "anim_type": "alpha",
+    "from": 0.95,
+    "to": 0.95,
+    "duration": 0.74,
+    "next": "@pa_artifact_engrave_fx.anim_circle_fail_dim"
+  },
+  "anim_circle_fail_dim": {
+    "anim_type": "alpha",
+    "from": 0.95,
+    "to": 0.3,
+    "duration": 0.45,
+    "easing": "out_quad"
+  },
+  "anim_result_wait": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 0,
+    "duration": 0.85,
+    "next": "@pa_artifact_engrave_fx.anim_result_in"
+  },
+  "anim_result_in": {
+    "anim_type": "alpha",
+    "from": 0,
+    "to": 1,
+    "duration": 0.3,
+    "easing": "out_quad"
+  },
+  "confirm_btn_face": {
+    "$btn_tex|default": "textures/ui/pa_exchange/btn_primary",
+    "type": "image",
+    "texture": "$btn_tex",
+    "bilinear": false,
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 1,
+    "controls": [
+      {
+        "label": {
+          "type": "label",
+          "text": "#form_button_text",
+          "localize": false,
+          "size": [
+            "100% - 8px",
+            "default"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "font_type": "default",
+          "font_scale_factor": 1.1,
+          "text_alignment": "center",
+          "shadow": true,
+          "color": [
+            1,
+            0.96,
+            0.86
+          ],
+          "alpha": 0,
+          "anims": [
+            "@pa_artifact_engrave_fx.anim_result_wait"
+          ],
+          "layer": 5,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "base_fx_root": {
+    "$fx_flash_color|default": [
+      1,
+      0.96,
+      0.78
+    ],
+    "$fx_circle_color|default": [
+      1,
+      1,
+      1
+    ],
+    "$fx_circle_anims|default": [],
+    "$fx_artifact_anims|default": [
+      "@pa_artifact_engrave_fx.anim_success_pop_wait"
+    ],
+    "$fx_banner_text|default": "§e§l✦ 각인 성공! ✦",
+    "$fx_btn_default|default": "textures/ui/pa_exchange/btn_primary",
+    "$fx_btn_hover|default": "textures/ui/pa_exchange/btn_primary_hover",
+    "$fx_btn_pressed|default": "textures/ui/pa_exchange/btn_primary_pressed",
+    "$fx_show_retry|default": false,
+    "$fx_confirm_offset|default": [
+      0,
+      "-2%"
+    ],
+    "$fx_confirm_size|default": [
+      "34%",
+      "11%"
+    ],
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 10,
+    "controls": [
+      {
+        "dim_bg": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.68,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "stage": {
+          "type": "collection_panel",
+          "collection_name": "form_buttons",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "size": [
+            "172%y",
+            "86%"
+          ],
+          "max_size": [
+            "94%",
+            "94%"
+          ],
+          "min_size": [
+            320,
+            200
+          ],
+          "layer": 5,
+          "controls": [
+            {
+              "magic_circle": {
+                "type": "image",
+                "texture": "textures/ui/pa_artifact/magic_circle",
+                "color": "$fx_circle_color",
+                "anims": "$fx_circle_anims",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  0,
+                  "-9%"
+                ],
+                "size": [
+                  "100%y",
+                  "68%"
+                ],
+                "keep_ratio": true,
+                "bilinear": true,
+                "layer": 2
+              }
+            },
+            {
+              "left_orb": {
+                "type": "panel",
+                "collection_index": 2,
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  "-32%",
+                  "-9%"
+                ],
+                "anims": [
+                  "@pa_artifact_engrave_fx.anim_left_converge"
+                ],
+                "size": [
+                  "100%y",
+                  "18%"
+                ],
+                "layer": 14,
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "keep_ratio": true,
+                      "bilinear": false,
+                      "anims": [
+                        "@pa_artifact_engrave_fx.anim_converge_alpha_hold"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "right_orb": {
+                "type": "panel",
+                "collection_index": 3,
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  "32%",
+                  "-9%"
+                ],
+                "anims": [
+                  "@pa_artifact_engrave_fx.anim_right_converge"
+                ],
+                "size": [
+                  "100%y",
+                  "18%"
+                ],
+                "layer": 14,
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "keep_ratio": true,
+                      "bilinear": false,
+                      "anims": [
+                        "@pa_artifact_engrave_fx.anim_converge_alpha_hold"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "center_artifact": {
+                "type": "panel",
+                "collection_index": 0,
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  0,
+                  "-9%"
+                ],
+                "anims": "$fx_artifact_anims",
+                "size": [
+                  "100%y",
+                  "24%"
+                ],
+                "layer": 16,
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "keep_ratio": true,
+                      "bilinear": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "result_banner": {
+                "type": "label",
+                "text": "$fx_banner_text",
+                "localize": false,
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [
+                  0,
+                  "2%"
+                ],
+                "size": [
+                  "90%",
+                  "default"
+                ],
+                "font_type": "default",
+                "font_scale_factor": 1.5,
+                "text_alignment": "center",
+                "shadow": true,
+                "alpha": 0,
+                "anims": [
+                  "@pa_artifact_engrave_fx.anim_result_wait"
+                ],
+                "layer": 20
+              }
+            },
+            {
+              "result_detail": {
+                "type": "panel",
+                "collection_index": 1,
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [
+                  0,
+                  "-15%"
+                ],
+                "size": [
+                  "85%",
+                  "12%"
+                ],
+                "layer": 20,
+                "controls": [
+                  {
+                    "label": {
+                      "type": "label",
+                      "text": "#form_button_text",
+                      "localize": false,
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "size": [
+                        "100%",
+                        "default"
+                      ],
+                      "font_type": "default",
+                      "font_scale_factor": 1.1,
+                      "text_alignment": "center",
+                      "shadow": true,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "alpha": 0,
+                      "anims": [
+                        "@pa_artifact_engrave_fx.anim_result_wait"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "confirm_slot": {
+                "type": "panel",
+                "collection_index": 4,
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": "$fx_confirm_offset",
+                "size": "$fx_confirm_size",
+                "layer": 25,
+                "controls": [
+                  {
+                    "btn@common.button": {
+                      "$focus_enabled": false,
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default@pa_artifact_engrave_fx.confirm_btn_face": {
+                            "$btn_tex": "$fx_btn_default",
+                            "alpha": 0,
+                            "anims": [
+                              "@pa_artifact_engrave_fx.anim_result_wait"
+                            ]
+                          }
+                        },
+                        {
+                          "hover@pa_artifact_engrave_fx.confirm_btn_face": {
+                            "$btn_tex": "$fx_btn_hover",
+                            "alpha": 0,
+                            "anims": [
+                              "@pa_artifact_engrave_fx.anim_result_wait"
+                            ]
+                          }
+                        },
+                        {
+                          "pressed@pa_artifact_engrave_fx.confirm_btn_face": {
+                            "$btn_tex": "$fx_btn_pressed",
+                            "alpha": 0,
+                            "anims": [
+                              "@pa_artifact_engrave_fx.anim_result_wait"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "retry_slot": {
+                "type": "panel",
+                "collection_index": 5,
+                "ignored": "(not $fx_show_retry)",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [
+                  "-16%",
+                  "-6%"
+                ],
+                "size": [
+                  "28%",
+                  "11%"
+                ],
+                "layer": 25,
+                "controls": [
+                  {
+                    "btn@common.button": {
+                      "$focus_enabled": false,
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default@pa_artifact_engrave_fx.confirm_btn_face": {
+                            "$btn_tex": "textures/ui/pa_exchange/btn_primary",
+                            "alpha": 0,
+                            "anims": [
+                              "@pa_artifact_engrave_fx.anim_result_wait"
+                            ]
+                          }
+                        },
+                        {
+                          "hover@pa_artifact_engrave_fx.confirm_btn_face": {
+                            "$btn_tex": "textures/ui/pa_exchange/btn_primary_hover",
+                            "alpha": 0,
+                            "anims": [
+                              "@pa_artifact_engrave_fx.anim_result_wait"
+                            ]
+                          }
+                        },
+                        {
+                          "pressed@pa_artifact_engrave_fx.confirm_btn_face": {
+                            "$btn_tex": "textures/ui/pa_exchange/btn_primary_pressed",
+                            "alpha": 0,
+                            "anims": [
+                              "@pa_artifact_engrave_fx.anim_result_wait"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "retry_hint": {
+                "type": "label",
+                "ignored": "(not $fx_show_retry)",
+                "text": "§7( 같은 재료로 소모됩니다. )",
+                "localize": false,
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [
+                  "-16%",
+                  "-0.5%"
+                ],
+                "size": [
+                  "36%",
+                  "default"
+                ],
+                "font_type": "default",
+                "font_scale_factor": 1,
+                "text_alignment": "center",
+                "shadow": true,
+                "alpha": 0,
+                "anims": [
+                  "@pa_artifact_engrave_fx.anim_result_wait"
+                ],
+                "layer": 25
+              }
+            }
+          ]
+        }
+      },
+      {
+        "impact_flash": {
+          "type": "image",
+          "texture": "textures/ui/White",
+          "color": "$fx_flash_color",
+          "alpha": 0,
+          "anims": [
+            "@pa_artifact_engrave_fx.anim_flash_wait"
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 50
+        }
+      }
+    ]
+  },
+  "success_root@pa_artifact_engrave_fx.base_fx_root": {
+    "$fx_flash_color": [
+      1,
+      0.96,
+      0.72
+    ],
+    "$fx_circle_color": [
+      1,
+      1,
+      1
+    ],
+    "$fx_circle_anims": [],
+    "$fx_artifact_anims": [
+      "@pa_artifact_engrave_fx.anim_success_pop_wait"
+    ],
+    "$fx_banner_text": "§e§l✦ 각인 성공! ✦",
+    "$fx_btn_default": "textures/ui/pa_exchange/btn_primary",
+    "$fx_btn_hover": "textures/ui/pa_exchange/btn_primary_hover",
+    "$fx_btn_pressed": "textures/ui/pa_exchange/btn_primary_pressed"
+  },
+  "fail_root@pa_artifact_engrave_fx.base_fx_root": {
+    "$fx_flash_color": [
+      1,
+      0.75,
+      0.75
+    ],
+    "$fx_circle_color": [
+      0.85,
+      0.35,
+      0.35
+    ],
+    "$fx_circle_anims": [
+      "@pa_artifact_engrave_fx.anim_circle_fail_wait"
+    ],
+    "$fx_artifact_anims": [
+      "@pa_artifact_engrave_fx.anim_fail_shake_wait"
+    ],
+    "$fx_banner_text": "§c§l✖ 각인 실패...",
+    "$fx_btn_default": "textures/ui/pa_exchange/tab_selected",
+    "$fx_btn_hover": "textures/ui/pa_exchange/tab_selected_hover",
+    "$fx_btn_pressed": "textures/ui/pa_exchange/tab_idle",
+    "$fx_show_retry": true,
+    "$fx_confirm_offset": [
+      "16%",
+      "-6%"
+    ],
+    "$fx_confirm_size": [
+      "28%",
+      "11%"
+    ]
+  }
+}

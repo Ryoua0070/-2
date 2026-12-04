@@ -17,15 +17,6 @@ const ENHANCED_POTIONS = Object.freeze({
     "pa:potion_healing_3": [
         { effect: "instant_health", duration: 1, amplifier: 2 },          // 즉시 회복 III
     ],
-    "pa:potion_harming_3": [
-        { effect: "instant_damage", duration: 1, amplifier: 2 },          // 즉시 피해 III
-    ],
-    "pa:potion_poison_3": [
-        { effect: "poison", duration: 18 * 20, amplifier: 2 },            // 독 III (0:18)
-    ],
-    "pa:potion_slowness_5": [
-        { effect: "slowness", duration: 17 * 20, amplifier: 4 },          // 구속 V (0:17)
-    ],
     "pa:potion_turtle_master_3": [
         { effect: "slowness", duration: 17 * 20, amplifier: 6 },          // 구속 VII (0:17)
         { effect: "resistance", duration: 17 * 20, amplifier: 4 },        // 저항 V (0:17)

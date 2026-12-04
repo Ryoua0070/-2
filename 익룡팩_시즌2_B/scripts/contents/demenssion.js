@@ -73,7 +73,7 @@ system.runInterval(() => {
     for (const playerId of playersInsidePortal) {
         if (!onlinePlayerIds.has(playerId)) playersInsidePortal.delete(playerId);
     }
-}, 2);
+}, 5);
 
 // mainmap is a protected hub: allow item drops, fireworks, end crystals, armor stands, cushions and NPCs.
 const MAINMAP_ALLOWED_SPAWNS = new Set([

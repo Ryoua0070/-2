@@ -158,9 +158,11 @@ function updateNameTag(player) {
     let level = 0; try { if (objective && player.scoreboardIdentity) level = objective.getScore(player.scoreboardIdentity) ?? 0; } catch { level = 0; }
     const tier = getTierIcon(level);
 
-    player.nameTag =
-    `§b[${town}]
+    const nextTag = `§b[${town}]
    ${tier} §f${getDisplayName(player)}  `;
+    if (player.nameTag !== nextTag) {
+        player.nameTag = nextTag;
+    }
 
 
 }
